@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Lokale Ruffle-Vorschau des Flash-Originals",
+  "dependencies": {
+    "@ruffle-rs/ruffle": "0.8.0"
+  }
+}

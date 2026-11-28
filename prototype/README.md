@@ -1,0 +1,57 @@
+# Erster Prototyp
+
+`index.html` direkt im Browser öffnen. Die Seite benötigt weder Flash noch einen
+Server. Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
+85 % der Fensterbreite skaliert und zentriert. Ist sie höher als das Fenster,
+kann vertikal gescrollt werden. Die vorhandenen Bilder werden dabei mit skaliert;
+ein separates Layout für Hochformat gibt es noch nicht.
+
+Die Hauptseiten Zur Person, Malerei, Grafik und Plastik sind erreichbar.
+Unterseiten sind bis auf Leinwand noch nicht verfügbar; ihre Beschriftungen
+und Vorschaubilder sind Platzhalter. Auf Zur Person lässt sich die Biografie
+mit Mausrad, Pfeiltasten oder dem Schieber lesen.
+Umgesetzt ist auch der Weg Malerei → Leinwand mit Bildbetrachter,
+Galerie- und Einzelbildnavigation. In der Leinwand-Galerie bewegen Hover über
+den seitlichen Pfeilen sowie die linken und rechten Pfeiltasten die Bilder.
+Der Schieber bleibt mit Maus und Tastatur bedienbar. Bilder pendeln bei Hover
+oder Tastaturfokus leicht an ihrer Schnur; bei reduzierter Bewegung entfällt
+das Pendeln. Im Bildbetrachter öffnet Hover oder Tastaturfokus eine
+Kante des Bilderstapels nach oben zur Vorschau; ein Klick darauf wählt das
+Bild. Beim Einstieg ist das ausgewählte Bild bereits aufgeklappt;
+Pfeiltasten schliessen den Stapel.
+Rechts/oben blättert vorwärts, links/unten rückwärts. Während der Diashow ist
+der Stapel ausgeblendet. Die Steuerleiste blendet erst nach einer Interaktion
+und zwei Sekunden Inaktivität aus und erscheint bei Hover, Fokus oder erneuter
+Interaktion wieder.
+Informationen zu Navigation, Gestaltung und
+Copyright erscheinen an den Startseiten-Symbolen; das Briefsymbol öffnet das
+E-Mail-Programm. Die Kontakttafel verwendet den originalen grafischen
+Hintergrund mit aktualisierter Adresse als HTML-Text.
+
+Die verwendeten Bilder und die grafischen Rahmen stammen aus dem vorhandenen
+Flash-Projekt, die Bildbetrachter-Leiste und einige SVGs wurden aus den SWFs
+exportiert. Die Introtexte und Kachelbeschriftungen erscheinen als originale
+statische Schriftumrisse; ihre Texte stehen zusätzlich für Screenreader bereit,
+sind aber nicht sichtbar auswählbar. Die Freigabe zur Veröffentlichung dieses
+Repositorys wurde bestätigt; für eine anderweitige Weiterverwendung der
+enthaltenen Bilder und Schriften sind die jeweiligen Nutzungsrechte separat zu
+beachten. Die Bildreihenfolge entspricht `XML/Leinwand.xml`.
+
+Die Anordnung und manche Interaktionen bleiben Annäherungen an die
+Ruffle-Vorschau. Die Menüschrift und ihre Hover-/Fokus-Unterstreichungen
+verwenden statische SVG-Displacement-Filter. Die originalen Kachelrahmen bleiben
+erhalten und erhalten zusätzlich denselben Filter mit je eigenem Seed.
+Frequenz und Stärke stehen in den Filterdefinitionen in `index.html`; die
+Seeds für die Rahmen werden in `app.js` vergeben. Die Menüschrift bleibt
+echter HTML-Text und ist eine Annäherung an die Schrift des Originals.
+
+Das Menü übernimmt die Farbpaarungen der vorhandenen Seiten aus dem
+Flash-Projekt. Die weichgezeichneten Kontrastflächen hinter der Schrift und
+die verzerrten Hintergründe sind Annäherungen; für den Untermenü-Balgen wird
+die aus `Main.swf` exportierte Originalgrafik als Maske verwendet. Im
+Bildbetrachter verwendet der Prototyp ein festes helles Farbschema statt der
+zufälligen Farbe des Originals.
+
+Insbesondere das weitere dynamisch-organische Verhalten und weitere Animationen
+fehlen noch; der Bildwechsel hat bislang keine Überblendung.
+Referenzbilder und weitere Befunde: [context.md](../context.md).

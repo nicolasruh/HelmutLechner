@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helmut Lechner – Prototyp</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="filter-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="menu-text-distortion" x="-40%" y="-120%" width="180%" height="340%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="12" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="menu-line-distortion" x="-25%" y="-400%" width="150%" height="900%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.055" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="menu-background-distortion" x="-5%" y="-40%" width="110%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.025" numOctaves="3" seed="21" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="submenu-background-distortion" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.012" numOctaves="3" seed="9" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="frame-distortion-template" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="1" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="stack-edge-distortion-template" x="-10%" y="-150%" width="120%" height="400%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="2" seed="1" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="stage-container">
+  <main class="stage" aria-label="Helmut Lechner">
+    <p class="route-error" role="alert" hidden>Diese Seite ist im Prototyp nicht verfügbar.</p>
+    <nav class="menu" aria-label="Hauptnavigation">
+      <div class="menu-bar">
+        <a class="menu-item" href="#/start"><span class="menu-label"><span class="menu-text">Startseite</span></span></a>
+        <div class="menu-group">
+          <a class="menu-item" href="#/person"><span class="menu-label"><span class="menu-text">Zur Person</span></span></a>
+          <div class="submenu">
+            <div class="submenu-backdrop" aria-hidden="true"></div>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Home = Zuhause</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">IN MEMORIAM</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Ausstellungen</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Katalog</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Kontakt</span></span></span>
+          </div>
+        </div>
+        <div class="menu-group">
+          <a class="menu-item" href="#/malerei"><span class="menu-label"><span class="menu-text">Malerei</span></span></a>
+          <div class="submenu">
+            <div class="submenu-backdrop" aria-hidden="true"></div>
+            <a class="menu-item" href="#/leinwand"><span class="menu-label"><span class="menu-text">Leinwand</span></span></a>
+            <span class="menu-item"><span class="menu-label"><span class="menu-text">Figurative</span></span></span>
+            <span class="menu-item"><span class="menu-label"><span class="menu-text">Abstrakta</span></span></span>
+            <span class="menu-item"><span class="menu-label"><span class="menu-text">Akt</span></span></span>
+            <span class="menu-item"><span class="menu-label"><span class="menu-text">Miniaturen</span></span></span>
+          </div>
+        </div>
+        <div class="menu-group">
+          <a class="menu-item" href="#/grafik"><span class="menu-label"><span class="menu-text">Grafik</span></span></a>
+          <div class="submenu">
+            <div class="submenu-backdrop" aria-hidden="true"></div>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Tusche</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Kreide</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Studien</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Portraits</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Drucke</span></span></span>
+          </div>
+        </div>
+        <div class="menu-group">
+          <a class="menu-item" href="#/plastik"><span class="menu-label"><span class="menu-text">Plastik</span></span></a>
+          <div class="submenu">
+            <div class="submenu-backdrop" aria-hidden="true"></div>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Figuren</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Skulpturen</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Relief</span></span></span>
+            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Fundgrube</span></span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page home" data-page="start" aria-label="Startseite">
+      <div class="home-art" aria-hidden="true"></div>
+      <div class="home-tiles">
+        <a class="home-tile" href="#/person" aria-label="Zur Person">
+          <img class="home-thumbnail" src="assets/navigation/zurperson_btn2.png" alt="">
+          <img class="tile-frame" src="assets/original/start-rahmen-person.svg" alt="">
+          <img class="tile-label" src="assets/original/start-titel-person.svg" alt="">
+          <span class="visually-hidden">Zur Person</span>
+        </a>
+        <a class="home-tile" href="#/malerei" aria-label="Malerei">
+          <img class="home-thumbnail" src="assets/navigation/malerei_btn2.png" alt="">
+          <img class="tile-frame" src="assets/original/start-rahmen-malerei.svg" alt="">
+          <img class="tile-label" src="assets/original/start-titel-malerei.svg" alt="">
+          <span class="visually-hidden">Malerei</span>
+        </a>
+        <a class="home-tile" href="#/grafik" aria-label="Grafik">
+          <img class="home-thumbnail" src="assets/navigation/gafik_btn2.png" alt="">
+          <img class="tile-frame" src="assets/original/start-rahmen-grafik.svg" alt="">
+          <img class="tile-label" src="assets/original/start-titel-grafik.svg" alt="">
+          <span class="visually-hidden">Grafik</span>
+        </a>
+        <a class="home-tile" href="#/plastik" aria-label="Plastik">
+          <img class="home-thumbnail" src="assets/navigation/plastik_btn2.png" alt="">
+          <img class="tile-frame" src="assets/original/start-rahmen-plastik.svg" alt="">
+          <img class="tile-label" src="assets/original/start-titel-plastik.svg" alt="">
+          <span class="visually-hidden">Plastik</span>
+        </a>
+      </div>
+      <img class="home-intro" src="assets/original/start-intro.svg" alt="" aria-hidden="true">
+      <p class="visually-hidden">Diese Seiten beherbergen das Lebenswerk des Malers, Grafikers und Bildhauers Helmut Lechner (1924-1993). Seien sie herzlich eingeladen in seiner Bilderwelt zu stöbern.</p>
+      <div class="home-symbols">
+        <div class="home-symbol">
+          <button type="button" aria-label="Navigationshilfe" aria-describedby="navigation-help"><img src="assets/navigation/nav4c.png" alt=""></button>
+          <img class="symbol-panel" src="assets/original/start-hilfe.svg" alt="" aria-hidden="true">
+          <span id="navigation-help" class="visually-hidden">Die Navigationsleiste erscheint, wenn sich der Mauszeiger dem oberen Rand der Seite nähert. Innerhalb der einzelnen Galerien können auch die Pfeiltasten oder das Scrollrad der Maus zur Navigation benutzt werden.</span>
+        </div>
+        <div class="home-symbol">
+          <button type="button" aria-label="Informationen zur Gestaltung" aria-describedby="credits"><img src="assets/navigation/info2c.png" alt=""></button>
+          <img class="symbol-panel" src="assets/original/start-info.svg" alt="" aria-hidden="true">
+          <span id="credits" class="visually-hidden">Verantwortlich für die Gestaltung dieser Seiten sind die Enkel des Künstlers: Nina Ruh (Grafik), Nicolas Ruh (Technik).</span>
+        </div>
+        <div class="home-symbol">
+          <button type="button" aria-label="Copyright" aria-describedby="copyright-note"><img src="assets/navigation/copyright5.png" alt=""></button>
+          <img class="symbol-panel" src="assets/original/start-copyright.svg" alt="" aria-hidden="true">
+          <span id="copyright-note" class="visually-hidden">Das Copyright für die hier gezeigten Inhalte verbleibt bei der Familie des Künstlers.</span>
+        </div>
+        <div class="home-symbol">
+          <a href="mailto:nicolas_ruh@hotmail.com" aria-label="E-Mail an nicolas_ruh@hotmail.com"><img src="assets/navigation/mailto1c.png" alt=""></a>
+          <span class="symbol-panel contact-panel" aria-hidden="true">nicolas_ruh@hotmail.com</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page person" data-page="person" aria-label="Zur Person" hidden>
+      <input class="person-slider" type="range" min="0" max="1000" value="0" aria-label="Position im biografischen Text">
+      <div class="person-text" tabindex="0" role="region" aria-label="Biografie; scrollbarer Text">
+        <img src="assets/original/person-17.svg" alt="" aria-hidden="true">
+        <p class="visually-hidden">Helmut Lechner wurde 1924 in Ulm geboren. Aus seiner Kindheit wissen wir wenig, außer daß er schon immer von den bildenden Künsten begeistert war. Er wurde 1942, dem Jahr, in dem er sein Kunststudium an der „Ulmer Schule“ begann, eingezogen und nach Rußland geschickt. Dort ließ er seinen rechten Arm, seinen linken Zeigefinger und den Großteil seines Gehörsinnes. Er bewahrte jedoch sein Leben und seine Passion: das Malen. Selbst unter den widrigsten Umständen konnte diesen Mann nichts davon abhalten, jeden Fetzen Papier – das er als Funker bei sich tragen durfte – mit Landschaftsskizzen oder eiligen Portraits von geliebten Kameraden oder verhaßten Vorgesetzten zu bedecken.
+        Genauso beeindruckend erscheinen die Zeugnisse aus den Jahren nach seiner Verwundung, in denen seine verzweifelte Suche nach dem richtigen Strich, nunmehr mit der linken Hand, zum Ausdruck kommt. Wenngleich er bis zu seinem Tod nicht mehr lernen sollte eine einzelne gerade Linie zu ziehen, so hat er andere Möglichkeiten gefunden mit seinen Handicaps umzugehen und seine künstlerischen Visionen zu verwirklichen.
+        Das Malen blieb der bestimmende Faktor in seinem Leben, obwohl er nach dem Krieg als Lehrer arbeitete und auch später, als der Druck der Notwendigkeit vielleicht nicht mehr so stark war, nicht hauptberuflich Künstler wurde. „Die Kunst ist eine Hure“ pflegte er zu sagen, und er war nicht bereit sich zu verkaufen. Dennoch glauben wir, daß er mit dieser Entscheidung sein Leben lang haderte und haben uns entschlossen jetzt, über ein Jahrzehnt nach seinem Tod, das Medium des Internets zu nutzen um Helmut Lechners Kunst der interessierten Öffentlichkeit zugänglich zu machen.
+        Unser Großvater war ein sehr intellektueller Mensch. Wir werden es immer bedauern, daß er sterben mußte bevor wir ihm adäquate Gesprächspartner sein konnten. Wir hätten ihn so vieles zu fragen... So bleibt uns nur sein Werk, um etwas über ihn und sein Leben zu erfahren – doch das ist ein reiches Erbe. Wir hoffe sehr, daß seine Kunst auch Ihnen etwas zu sagen hat.</p>
+      </div>
+      <div class="person-links" aria-label="Weitere Bereiche zur Person">
+        <span class="person-link unavailable" style="--x:50px;--y:349px" title="Home = Zuhause: noch nicht verfügbar"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></span>
+        <span class="person-link unavailable" style="--x:49px;--y:389px" title="In Memoriam: noch nicht verfügbar"><img src="assets/original/person-22.svg" alt="In Memoriam"></span>
+        <span class="person-link unavailable" style="--x:50px;--y:428px" title="Ausstellungen: noch nicht verfügbar"><img src="assets/original/person-30.svg" alt="Ausstellungen"></span>
+        <span class="person-link unavailable" style="--x:52px;--y:467px" title="Katalog: noch nicht verfügbar"><img src="assets/original/person-24.svg" alt="Katalog"></span>
+        <span class="person-link unavailable" style="--x:56px;--y:506px" title="Kontakt: noch nicht verfügbar"><img src="assets/original/person-26.svg" alt="Kontakt"></span>
+        <span class="person-link unavailable" style="--x:58px;--y:545px" title="Gästebuch: noch nicht verfügbar"><img src="assets/original/person-28.svg" alt="Gästebuch"></span>
+      </div>
+    </section>
+
+    <section class="page painting" data-page="malerei" aria-label="Malerei" hidden>
+      <img class="painting-intro" src="assets/original/malerei-intro.svg" alt="" aria-hidden="true">
+      <p class="visually-hidden">Helmut Lechners malerisches Schaffen zeichnet sich aus durch eine grosse Vielfalt an Maltechniken, Formaten, Farben und Stilen, wobei der Übergang zum zeichnerischen oft fliessend ist. Unter der Überschrift &quot;Malerei&quot; haben wir daher eine Auswahl seiner bunteren und eher grossformatigen Werke zusammengestellt.</p>
+      <div class="painting-tiles" aria-label="Malerei-Galerien">
+        <span class="painting-tile unavailable" title="Abstrakta: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></span>
+        <a class="painting-tile painting-tile-original" href="#/leinwand" aria-label="Leinwand"><img class="tile-frame" src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
+        <span class="painting-tile unavailable" title="Akt: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></span>
+        <span class="painting-tile unavailable" title="Miniaturen: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></span>
+        <span class="painting-tile unavailable" title="Figurative: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></span>
+      </div>
+    </section>
+
+    <section class="page graphic" data-page="grafik" aria-label="Grafik" hidden>
+      <img class="graphic-intro" src="assets/original/grafik-26.svg" alt="" aria-hidden="true">
+      <p class="visually-hidden">In Helmut Lechners ehemaligem Atelier stapeln sich Zeichnungen aller Arten, Skizzen, Studien, Kritzeleien, sowie mehrere tausend Linoldrucke. Kein Wunder dass er selbst sich gerne als Grafiker bezeichente.</p>
+      <div class="graphic-tiles" aria-label="Grafik-Galerien">
+        <span class="graphic-tile unavailable" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" title="Studien: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt="Studien"><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></span>
+        <span class="graphic-tile unavailable" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" title="Drucke: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt="Drucke"><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></span>
+        <span class="graphic-tile unavailable" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" title="Tusche: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt="Tusche"><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></span>
+        <span class="graphic-tile unavailable" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" title="Kreide: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt="Kreide"><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></span>
+        <span class="graphic-tile unavailable" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" title="Portraits: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt="Portraits"><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></span>
+      </div>
+    </section>
+
+    <section class="page sculpture" data-page="plastik" aria-label="Plastik" hidden>
+      <p class="visually-hidden">Aufgrund seiner Kriegsverletzungen fehlten Helmut Lechner die körperlichen Voraussetzungen für viele bildhauerische Techniken. Umso erstaunlicher scheint es, wie die hier versammelten Skulpturen mithilfe der verbleibenden vier Finger entstehen konnten.</p>
+      <div class="sculpture-tiles" aria-label="Plastik-Galerien">
+        <span class="sculpture-tile unavailable" style="--x:294px;--y:497px;--lx:-148px;--ly:-36px" title="Fundgrube: noch nicht verfügbar"><img src="assets/categories/plastik-7.png" alt="Fundgrube"><img class="sculpture-label" src="assets/original/plastik-26.svg" alt=""></span>
+        <span class="sculpture-tile unavailable" style="--x:373px;--y:477px;--lx:21px;--ly:-58px" title="Relief: noch nicht verfügbar"><img src="assets/categories/plastik-10.png" alt="Relief"><img class="sculpture-label" src="assets/original/plastik-24.svg" alt=""></span>
+        <span class="sculpture-tile unavailable" style="--x:361px;--y:450px;--lx:-84px;--ly:-54px" title="Skulpturen: noch nicht verfügbar"><img src="assets/categories/plastik-13.png" alt="Skulpturen"><img class="sculpture-label" src="assets/original/plastik-22.svg" alt=""></span>
+        <span class="sculpture-tile unavailable" style="--x:425px;--y:500px;--lx:24px;--ly:-50px" title="Figuren: noch nicht verfügbar"><img src="assets/categories/plastik-16.png" alt="Figuren"><img class="sculpture-label" src="assets/original/plastik-20.svg" alt=""></span>
+      </div>
+    </section>
+
+    <section class="page gallery" data-page="leinwand" aria-label="Galerie Leinwand" hidden>
+      <input class="gallery-slider" type="range" min="0" max="1000" step="10" value="0" aria-label="Position in der Bildergalerie">
+      <div class="gallery-window" tabindex="0" aria-label="Bildergalerie; mit Pfeiltasten oder Mausrad blättern">
+        <div class="gallery-track"></div>
+      </div>
+      <div class="gallery-controls">
+        <button type="button" data-scroll="-1" aria-label="Galerie nach links blättern">‹</button>
+        <button type="button" data-scroll="1" aria-label="Galerie nach rechts blättern">›</button>
+      </div>
+    </section>
+
+    <section class="page viewer" data-page="viewer" aria-label="Bildbetrachter" hidden>
+      <nav class="viewer-thumbnails" aria-label="Bild im Stapel auswählen"></nav>
+      <div class="viewer-picture">
+        <img id="viewer-image" alt="">
+        <p id="image-error" role="alert" hidden>Das Bild konnte nicht geladen werden.</p>
+      </div>
+      <div class="viewer-footer">
+        <button type="button" id="previous" class="viewer-previous" aria-label="Vorheriges Bild" title="Vorheriges Bild"></button>
+        <button type="button" id="pause" class="viewer-pause" aria-label="Diashow anhalten" title="Diashow anhalten"></button>
+        <button type="button" id="play" class="viewer-play" aria-label="Diashow starten" title="Diashow starten" aria-pressed="false"></button>
+        <button type="button" id="next" class="viewer-next" aria-label="Nächstes Bild" title="Nächstes Bild"></button>
+        <a class="viewer-back" href="#/leinwand" aria-label="Zurück zur Galerie" title="Zurück zur Galerie"></a>
+        <a class="viewer-home" href="#/start" aria-label="Zur Startseite" title="Zur Startseite"></a>
+        <span id="image-count" class="visually-hidden" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+  </div>
+</body>
+</html>
