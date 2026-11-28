@@ -23,6 +23,9 @@ vollständige Portierung.
 
 - [Prototyp](prototype/index.html): direkt im Browser öffnen; kein Flash und
   kein Server erforderlich. [README](prototype/README.md).
+- [Live-Vorschau auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/):
+  wird aus `prototype/` durch `.github/workflows/pages.yml` bei Pushes auf
+  `main` veröffentlicht.
 - [Ruffle-Vorschau](ruffle-preview/README.md): lokale Vergleichsversion des
   Originals, nach Anleitung mit `python3 server.py` starten. Ruffle ist eine
   hilfreiche Referenz, aber nicht notwendigerweise exakt wie Flash Player.

@@ -1,5 +1,7 @@
 # Erster Prototyp
 
+[Live-Vorschau auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/).
+
 `index.html` direkt im Browser öffnen. Die Seite benötigt weder Flash noch einen
 Server. Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
 85 % der Fensterbreite skaliert und zentriert. Ist sie höher als das Fenster,
