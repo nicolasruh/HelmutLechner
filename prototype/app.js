@@ -3,6 +3,25 @@ const gallery = document.querySelector('.gallery');
 const galleryWindow = document.querySelector('.gallery-window');
 const galleryTrack = document.querySelector('.gallery-track');
 const gallerySlider = document.querySelector('.gallery-slider');
+const figurative = document.querySelector('.figurative');
+const figurativeWindow = document.querySelector('.figurative-window');
+const figurativeTrack = document.querySelector('.figurative-track');
+const figurativeSlider = document.querySelector('.figurative-slider');
+const figurativeError = document.querySelector('.figurative-error');
+const abstrakta = document.querySelector('.abstrakta');
+const abstraktaWindow = document.querySelector('.abstrakta-window');
+const abstraktaTrack = document.querySelector('.abstrakta-track');
+const abstraktaSlider = document.querySelector('.abstrakta-slider');
+const abstraktaError = document.querySelector('.abstrakta-error');
+const akt = document.querySelector('.akt');
+const aktBackground = document.querySelector('.akt-background');
+const aktItems = document.querySelector('.akt-items');
+const aktError = document.querySelector('.akt-error');
+const miniaturen = document.querySelector('.miniaturen');
+const miniaturenWindow = document.querySelector('.miniaturen-window');
+const miniaturenTrack = document.querySelector('.miniaturen-track');
+const miniaturenSlider = document.querySelector('.miniaturen-slider');
+const miniaturenError = document.querySelector('.miniaturen-error');
 const viewer = document.querySelector('.viewer');
 const viewerThumbnails = document.querySelector('.viewer-thumbnails');
 const viewerFooter = document.querySelector('.viewer-footer');
@@ -20,7 +39,32 @@ const personSlider = document.querySelector('.person-slider');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const numbers = [...Array.from({ length: 18 }, (_, i) => i + 1), 20, 19, ...Array.from({ length: 17 }, (_, i) => i + 21)];
 const files = numbers.map((number) => `Leinwand${String(number).padStart(3, '0')}.jpg`);
+const galleries = {
+  leinwand: { title: 'Leinwand', path: 'assets/leinwand', files },
+  figurative: {
+    title: 'Figurative',
+    path: 'assets/figurative',
+    files: Array.from({ length: 56 }, (_, i) => `Figurative${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  abstrakta: {
+    title: 'Abstrakta',
+    path: 'assets/abstrakta',
+    files: Array.from({ length: 42 }, (_, i) => `Abstrakta${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  akt: {
+    title: 'Akt',
+    path: 'assets/akt',
+    files: Array.from({ length: 15 }, (_, i) => `Akt${i + 1}.jpg`),
+  },
+  miniaturen: {
+    title: 'Miniaturen',
+    path: 'assets/miniaturen',
+    files: Array.from({ length: 72 }, (_, i) => `Miniaturen${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+};
 let currentIndex = 0;
+let viewerGallery = null;
+let viewerFilters = [];
 let slideshowTimer = null;
 let viewerIdleTimer = null;
 let openStackItem = null;
@@ -95,7 +139,7 @@ function addGallerySwing(link, string, length) {
       reset();
       return;
     }
-    const angle = Math.sin((time - startTime) / 560) * .045 * strength;
+    const angle = Math.sin((time - startTime) / 470) * .052 * strength;
     const x = length * Math.sin(angle);
     const y = length * (Math.cos(angle) - 1);
     link.style.transform = `translateX(-50%) translate(${x}px, ${y}px) rotate(${-angle}rad)`;
@@ -131,35 +175,49 @@ files.forEach((file, index) => {
     event.currentTarget.alt = `Bild ${index + 1} nicht verfügbar`;
   });
   galleryTrack.append(item);
-
-  const thumbnail = document.createElement('a');
-  thumbnail.href = `#/leinwand/${index + 1}`;
-  thumbnail.setAttribute('aria-label', `Bild ${index + 1} anzeigen`);
-  thumbnail.style.setProperty('--stack-offset', `${stackNoise(index / 5 + .31, 23) * 28 + stackNoise(index / 2.5 + .47, 71) * 8}px`);
-  const filter = stackFilterTemplate.cloneNode(true);
-  filter.id = `stack-edge-distortion-${index + 1}`;
-  filter.querySelector('feTurbulence').setAttribute('seed', index + 1);
-  filterDefinitions.append(filter);
-  const edge = document.createElement('span');
-  edge.className = 'stack-edge';
-  edge.style.setProperty('--stack-distortion', `url(#${filter.id})`);
-  edge.style.backgroundImage = `linear-gradient(rgba(230, 230, 230, .3), rgba(230, 230, 230, .3)), url("assets/leinwand/Thumbs/${file}")`;
-  const image = document.createElement('img');
-  image.alt = '';
-  image.addEventListener('load', () => {
-    thumbnail.style.setProperty('--stack-width', `${80 * image.naturalWidth / image.naturalHeight}px`);
-  });
-  image.addEventListener('error', () => {
-    image.alt = `Bild ${index + 1} nicht verfügbar`;
-  });
-  image.src = `assets/leinwand/Thumbs/${file}`;
-  const preview = document.createElement('span');
-  preview.className = 'stack-preview';
-  preview.append(image);
-  thumbnail.append(edge, preview);
-  viewerThumbnails.append(thumbnail);
 });
 galleryTrack.style.width = `${40 + (files.length - 1) * 85 + 120}px`;
+
+function configureViewer(key) {
+  const config = galleries[key];
+  viewerGallery = key;
+  openStack(null);
+  viewerFilters.forEach((filter) => filter.remove());
+  viewerFilters = [];
+  viewerThumbnails.replaceChildren();
+  viewerThumbnails.style.setProperty('--stack-step', `${Math.min(11, 410 / (config.files.length - 1))}px`);
+  document.querySelector('.viewer-back').href = `#/${key}`;
+
+  config.files.forEach((file, index) => {
+    const thumbnail = document.createElement('a');
+    thumbnail.href = `#/${key}/${index + 1}`;
+    thumbnail.setAttribute('aria-label', `Bild ${index + 1} anzeigen`);
+    thumbnail.style.setProperty('--stack-offset', `${stackNoise(index / 5 + .31, 23) * 28 + stackNoise(index / 2.5 + .47, 71) * 8}px`);
+    const filter = stackFilterTemplate.cloneNode(true);
+    filter.id = `stack-edge-distortion-${index + 1}`;
+    filter.querySelector('feTurbulence').setAttribute('seed', index + 1);
+    filterDefinitions.append(filter);
+    viewerFilters.push(filter);
+    const edge = document.createElement('span');
+    edge.className = 'stack-edge';
+    edge.style.setProperty('--stack-distortion', `url(#${filter.id})`);
+    edge.style.backgroundImage = `linear-gradient(rgba(230, 230, 230, .3), rgba(230, 230, 230, .3)), url("${config.path}/Thumbs/${file}")`;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.addEventListener('load', () => {
+      thumbnail.style.setProperty('--stack-width', `${80 * image.naturalWidth / image.naturalHeight}px`);
+    });
+    image.addEventListener('error', () => {
+      image.alt = `Bild ${index + 1} nicht verfügbar`;
+    });
+    image.src = `${config.path}/Thumbs/${file}`;
+    const preview = document.createElement('span');
+    preview.className = 'stack-preview';
+    preview.append(image);
+    thumbnail.append(edge, preview);
+    viewerThumbnails.append(thumbnail);
+  });
+}
 
 function openStack(item) {
   if (openStackItem === item) return;
@@ -210,30 +268,36 @@ function stopSlideshow() {
 function changeImage(offset) {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const number = Number(parts[1]);
-  if (parts[0] !== 'leinwand' || parts.length !== 2 ||
-      !Number.isInteger(number) || number < 1 || number > files.length) return;
-  currentIndex = (number - 1 + offset + files.length) % files.length;
-  location.hash = `#/leinwand/${currentIndex + 1}`;
+  const config = Object.hasOwn(galleries, parts[0]) ? galleries[parts[0]] : null;
+  if (!config || parts.length !== 2 ||
+      !Number.isInteger(number) || number < 1 || number > config.files.length) return;
+  currentIndex = (number - 1 + offset + config.files.length) % config.files.length;
+  location.hash = `#/${parts[0]}/${currentIndex + 1}`;
 }
 
 function render() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   let page = parts[0] || 'start';
   let valid = true;
-  if (page === 'leinwand' && parts.length === 2) {
+  const galleryKey = Object.hasOwn(galleries, page) ? page : null;
+  if (galleryKey && parts.length === 2) {
     const number = Number(parts[1]);
-    if (Number.isInteger(number) && number >= 1 && number <= files.length) {
+    if (Number.isInteger(number) && number >= 1 && number <= galleries[galleryKey].files.length) {
       currentIndex = number - 1;
       page = 'viewer';
     } else {
       valid = false;
     }
-  } else if (!['start', 'person', 'malerei', 'grafik', 'plastik', 'leinwand'].includes(page) || parts.length > 1) {
+  } else if (!['start', 'person', 'malerei', 'grafik', 'plastik', 'leinwand', 'figurative', 'abstrakta', 'akt', 'miniaturen'].includes(page) || parts.length > 1) {
     valid = false;
   }
 
   if (!valid) page = 'start';
-  const enteringViewer = page === 'viewer' && viewer.hidden;
+  const enteringViewer = page === 'viewer' && (viewer.hidden || viewerGallery !== galleryKey);
+  if (page === 'viewer' && viewerGallery !== galleryKey) {
+    stopSlideshow();
+    configureViewer(galleryKey);
+  }
   if (page !== 'leinwand') {
     galleryHoverDirection = 0;
     galleryKeys.clear();
@@ -248,10 +312,14 @@ function render() {
     stackPointerActive = false;
     openStack(null);
   }
+  if (page !== 'figurative') stopFigurativeScroll();
+  if (page !== 'abstrakta') stopAbstraktaScroll();
+  if (page !== 'akt') resetAktSelection();
+  if (page !== 'miniaturen') stopMiniaturenScroll();
   menu.dataset.theme = page;
   routeError.hidden = valid;
   pages.forEach((section) => { section.hidden = section.dataset.page !== page; });
-  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', viewer: 'Leinwand' };
+  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', viewer: galleryKey ? galleries[galleryKey].title : '' };
   document.title = `Helmut Lechner – ${titles[page]}`;
 
   if (page === 'viewer') {
@@ -262,15 +330,25 @@ function render() {
     if (stackFollowsSelection) openStack(viewerThumbnails.children[currentIndex]);
     imageError.hidden = true;
     viewerImage.hidden = false;
-    viewerImage.alt = `Werk ${currentIndex + 1} aus der Galerie Leinwand`;
-    viewerImage.src = `assets/leinwand/${files[currentIndex]}`;
-    imageCount.textContent = `${currentIndex + 1} / ${files.length}`;
+    const config = galleries[galleryKey];
+    viewerImage.alt = `Werk ${currentIndex + 1} aus der Galerie ${config.title}`;
+    viewerImage.src = `${config.path}/${config.files[currentIndex]}`;
+    imageCount.textContent = `${currentIndex + 1} / ${config.files.length}`;
     viewerThumbnails.querySelectorAll('a').forEach((link, index) => {
       if (index === currentIndex) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
   } else if (page === 'leinwand') {
     syncGallerySlider();
+  } else if (page === 'figurative') {
+    initFigurative();
+    syncFigurativeSlider();
+  } else if (page === 'abstrakta') {
+    initAbstrakta();
+    syncAbstraktaSlider();
+  } else if (page === 'miniaturen') {
+    initMiniaturen();
+    syncMiniaturenSlider();
   } else if (page === 'person') {
     syncPersonSlider();
   }
@@ -436,5 +514,435 @@ galleryWindow.addEventListener('wheel', (event) => {
     galleryWindow.scrollLeft += delta;
   }
 }, { passive: false });
+
+let figurativeInitialized = false;
+let figurativeDirection = 0;
+let figurativeFrame = null;
+let figurativeTime = null;
+
+function initFigurative() {
+  if (figurativeInitialized) return;
+  figurativeInitialized = true;
+  const config = galleries.figurative;
+  const ready = [];
+  const rowX = [20, 20];
+  let next = 0;
+  figurativeTrack.hidden = false;
+
+  function placeReadyImages() {
+    while (ready[next]) {
+      const { link, width, height } = ready[next];
+      const row = rowX[0] < rowX[1] ? 0 : 1;
+      const scale = Math.min(110 / width, 90 / height) + Math.sin(next * 2.4 + 1) * .01;
+      const w = width * scale;
+      const h = height * scale;
+      const offset = stackNoise(next / 8 + .31, 23) * 55;
+      link.style.left = `${rowX[row]}px`;
+      link.style.top = `${(row === 0 ? 135 - h : 165) + offset + 25}px`;
+      link.style.width = `${w}px`;
+      link.style.height = `${h}px`;
+      link.style.visibility = 'visible';
+      rowX[row] += w + 20;
+      next += 1;
+    }
+    figurativeTrack.style.width = `${Math.max(...rowX) + 20}px`;
+    if (!figurative.hidden) syncFigurativeSlider();
+  }
+
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'figurative-item';
+    link.href = `#/figurative/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Figurative öffnen`);
+    const image = document.createElement('img');
+    image.alt = '';
+    link.append(image);
+    figurativeTrack.append(link);
+    image.addEventListener('load', () => {
+      ready[index] = { link, width: image.naturalWidth, height: image.naturalHeight };
+      placeReadyImages();
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      figurativeError.hidden = false;
+      ready[index] = { link, width: 75, height: 90 };
+      placeReadyImages();
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+  });
+}
+
+function syncFigurativeSlider() {
+  const maxScroll = figurativeWindow.scrollWidth - figurativeWindow.clientWidth;
+  figurativeSlider.value = maxScroll > 0 ? Math.round(figurativeWindow.scrollLeft / maxScroll * 1000) : 0;
+}
+
+function stopFigurativeScroll() {
+  figurativeDirection = 0;
+  if (figurativeFrame !== null) cancelAnimationFrame(figurativeFrame);
+  figurativeFrame = null;
+  figurativeTime = null;
+}
+
+function scrollFigurative(time) {
+  figurativeFrame = null;
+  if (figurative.hidden || !figurativeDirection) {
+    figurativeTime = null;
+    return;
+  }
+  if (figurativeTime !== null) {
+    const maxScroll = figurativeWindow.scrollWidth - figurativeWindow.clientWidth;
+    figurativeWindow.scrollLeft += figurativeDirection * maxScroll * .06 * Math.min((time - figurativeTime) / 1000, .1);
+  }
+  figurativeTime = time;
+  figurativeFrame = requestAnimationFrame(scrollFigurative);
+}
+
+figurativeSlider.addEventListener('input', () => {
+  figurativeWindow.scrollLeft = Number(figurativeSlider.value) / 1000 * (figurativeWindow.scrollWidth - figurativeWindow.clientWidth);
+});
+figurativeWindow.addEventListener('scroll', syncFigurativeSlider);
+figurative.addEventListener('wheel', (event) => {
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  const maxScroll = figurativeWindow.scrollWidth - figurativeWindow.clientWidth;
+  if (delta < 0 ? figurativeWindow.scrollLeft > 0 : figurativeWindow.scrollLeft < maxScroll) {
+    event.preventDefault();
+    figurativeWindow.scrollLeft += delta;
+  }
+}, { passive: false });
+document.querySelectorAll('[data-figurative-scroll]').forEach((button) => {
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    figurativeDirection = Number(button.dataset.figurativeScroll);
+    if (figurativeFrame === null) figurativeFrame = requestAnimationFrame(scrollFigurative);
+  });
+  button.addEventListener('pointerleave', stopFigurativeScroll);
+  button.addEventListener('click', () => {
+    figurativeWindow.scrollBy({ left: Number(button.dataset.figurativeScroll) * 340, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  });
+});
+window.addEventListener('keydown', (event) => {
+  if (figurative.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  const maxScroll = figurativeWindow.scrollWidth - figurativeWindow.clientWidth;
+  if (event.key === 'PageUp') figurativeWindow.scrollLeft = 0;
+  else if (event.key === 'PageDown') figurativeWindow.scrollLeft = maxScroll;
+  else if (event.key === 'ArrowLeft') figurativeWindow.scrollLeft -= maxScroll * .08;
+  else if (event.key === 'ArrowRight') figurativeWindow.scrollLeft += maxScroll * .08;
+  else return;
+  event.preventDefault();
+});
+window.addEventListener('blur', stopFigurativeScroll);
+
+let abstraktaInitialized = false;
+let abstraktaDirection = 0;
+let abstraktaFrame = null;
+let abstraktaTime = null;
+
+function initAbstrakta() {
+  if (abstraktaInitialized) return;
+  abstraktaInitialized = true;
+  const config = galleries.abstrakta;
+  const ready = [];
+  const columnY = [20, 20];
+  let next = 0;
+
+  function placeReadyImages() {
+    while (ready[next]) {
+      const { link, width, height } = ready[next];
+      const column = columnY[0] < columnY[1] ? 0 : 1;
+      const h = 80 * height / width;
+      link.style.left = `${column === 0 ? 105 : 285}px`;
+      link.style.top = `${columnY[column]}px`;
+      link.style.height = `${h}px`;
+      link.style.visibility = 'visible';
+      columnY[column] += h + 20;
+      next += 1;
+    }
+    abstraktaTrack.style.height = `${Math.max(...columnY) + 20}px`;
+    if (!abstrakta.hidden) syncAbstraktaSlider();
+  }
+
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'abstrakta-item';
+    link.href = `#/abstrakta/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Abstrakta öffnen`);
+    const image = document.createElement('img');
+    image.alt = '';
+    link.append(image);
+    abstraktaTrack.append(link);
+    image.addEventListener('load', () => {
+      ready[index] = { link, width: image.naturalWidth, height: image.naturalHeight };
+      placeReadyImages();
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      abstraktaError.hidden = false;
+      ready[index] = { link, width: 80, height: 80 };
+      placeReadyImages();
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+  });
+}
+
+function syncAbstraktaSlider() {
+  const maxScroll = abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight;
+  abstraktaSlider.value = maxScroll > 0 ? Math.round(abstraktaWindow.scrollTop / maxScroll * 1000) : 0;
+}
+
+function stopAbstraktaScroll() {
+  abstraktaDirection = 0;
+  if (abstraktaFrame !== null) cancelAnimationFrame(abstraktaFrame);
+  abstraktaFrame = null;
+  abstraktaTime = null;
+}
+
+function scrollAbstrakta(time) {
+  abstraktaFrame = null;
+  if (abstrakta.hidden || !abstraktaDirection) {
+    abstraktaTime = null;
+    return;
+  }
+  if (abstraktaTime !== null) {
+    const maxScroll = abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight;
+    abstraktaWindow.scrollTop += abstraktaDirection * maxScroll * .06 * Math.min((time - abstraktaTime) / 1000, .1);
+    if ((abstraktaDirection < 0 && abstraktaWindow.scrollTop <= 0) ||
+        (abstraktaDirection > 0 && abstraktaWindow.scrollTop >= maxScroll - 1)) {
+      stopAbstraktaScroll();
+      return;
+    }
+  }
+  abstraktaTime = time;
+  abstraktaFrame = requestAnimationFrame(scrollAbstrakta);
+}
+
+abstraktaSlider.addEventListener('input', () => {
+  abstraktaWindow.scrollTop = Number(abstraktaSlider.value) / 1000 * (abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight);
+});
+abstraktaWindow.addEventListener('scroll', syncAbstraktaSlider);
+abstrakta.addEventListener('wheel', (event) => {
+  const maxScroll = abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight;
+  if (event.deltaY < 0 ? abstraktaWindow.scrollTop > 0 : abstraktaWindow.scrollTop < maxScroll) {
+    event.preventDefault();
+    abstraktaWindow.scrollTop += event.deltaY;
+  }
+}, { passive: false });
+document.querySelectorAll('[data-abstrakta-scroll]').forEach((button) => {
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    abstraktaDirection = Number(button.dataset.abstraktaScroll);
+    if (abstraktaFrame === null) abstraktaFrame = requestAnimationFrame(scrollAbstrakta);
+  });
+  button.addEventListener('pointerleave', stopAbstraktaScroll);
+  button.addEventListener('click', () => {
+    const maxScroll = abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight;
+    abstraktaWindow.scrollTop += Number(button.dataset.abstraktaScroll) * maxScroll * .08;
+  });
+});
+window.addEventListener('keydown', (event) => {
+  if (abstrakta.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  const maxScroll = abstraktaWindow.scrollHeight - abstraktaWindow.clientHeight;
+  if (event.key === 'PageUp') abstraktaWindow.scrollTop = 0;
+  else if (event.key === 'PageDown') abstraktaWindow.scrollTop = maxScroll;
+  else if (event.key === 'ArrowUp') abstraktaWindow.scrollTop -= maxScroll * .08;
+  else if (event.key === 'ArrowDown') abstraktaWindow.scrollTop += maxScroll * .08;
+  else return;
+  event.preventDefault();
+});
+window.addEventListener('blur', stopAbstraktaScroll);
+
+let miniaturenInitialized = false;
+let miniaturenDirection = 0;
+let miniaturenFrame = null;
+let miniaturenTime = null;
+
+function selectMiniatur(selected) {
+  [...miniaturenTrack.children].forEach((link, index) => {
+    link.classList.toggle('is-left', index < selected);
+    link.classList.toggle('is-selected', index === selected);
+    link.style.zIndex = galleries.miniaturen.files.length - Math.abs(index - selected);
+  });
+}
+
+function initMiniaturen() {
+  if (miniaturenInitialized) return;
+  miniaturenInitialized = true;
+  const config = galleries.miniaturen;
+  miniaturenTrack.style.width = `${10 + (config.files.length - 1) * 20 + 140}px`;
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'miniaturen-item';
+    link.href = `#/miniaturen/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Miniaturen öffnen`);
+    link.style.left = `${10 + index * 20}px`;
+    link.style.top = `${25 + stackNoise(index / 8 + .31, 23) * 5}px`;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      miniaturenError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.append(image);
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') selectMiniatur(index);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) selectMiniatur(index);
+    });
+    miniaturenTrack.append(link);
+  });
+  selectMiniatur(0);
+}
+
+function syncMiniaturenSlider() {
+  const maxScroll = miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth;
+  miniaturenSlider.value = maxScroll > 0 ? Math.round(miniaturenWindow.scrollLeft / maxScroll * 1000) : 0;
+}
+
+function stopMiniaturenScroll() {
+  miniaturenDirection = 0;
+  if (miniaturenFrame !== null) cancelAnimationFrame(miniaturenFrame);
+  miniaturenFrame = null;
+  miniaturenTime = null;
+}
+
+function scrollMiniaturen(time) {
+  miniaturenFrame = null;
+  if (miniaturen.hidden || !miniaturenDirection) {
+    miniaturenTime = null;
+    return;
+  }
+  if (miniaturenTime !== null) {
+    const maxScroll = miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth;
+    miniaturenWindow.scrollLeft += miniaturenDirection * maxScroll * .24 * Math.min((time - miniaturenTime) / 1000, .1);
+    if ((miniaturenDirection < 0 && miniaturenWindow.scrollLeft <= 0) ||
+        (miniaturenDirection > 0 && miniaturenWindow.scrollLeft >= maxScroll - 1)) {
+      stopMiniaturenScroll();
+      return;
+    }
+  }
+  miniaturenTime = time;
+  miniaturenFrame = requestAnimationFrame(scrollMiniaturen);
+}
+
+miniaturenSlider.addEventListener('input', () => {
+  miniaturenWindow.scrollLeft = Number(miniaturenSlider.value) / 1000 * (miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth);
+});
+miniaturenWindow.addEventListener('scroll', syncMiniaturenSlider);
+miniaturen.addEventListener('wheel', (event) => {
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  const maxScroll = miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth;
+  if (delta < 0 ? miniaturenWindow.scrollLeft > 0 : miniaturenWindow.scrollLeft < maxScroll) {
+    event.preventDefault();
+    miniaturenWindow.scrollLeft += delta;
+  }
+}, { passive: false });
+document.querySelectorAll('[data-miniaturen-scroll]').forEach((button) => {
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    miniaturenDirection = Number(button.dataset.miniaturenScroll);
+    if (miniaturenFrame === null) miniaturenFrame = requestAnimationFrame(scrollMiniaturen);
+  });
+  button.addEventListener('pointerleave', stopMiniaturenScroll);
+  button.addEventListener('click', () => {
+    miniaturenWindow.scrollLeft += Number(button.dataset.miniaturenScroll) *
+      (miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth) * .08;
+  });
+});
+window.addEventListener('keydown', (event) => {
+  if (miniaturen.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  const maxScroll = miniaturenWindow.scrollWidth - miniaturenWindow.clientWidth;
+  if (event.key === 'PageUp') miniaturenWindow.scrollLeft = 0;
+  else if (event.key === 'PageDown') miniaturenWindow.scrollLeft = maxScroll;
+  else if (event.key === 'ArrowLeft') miniaturenWindow.scrollLeft -= maxScroll * .08;
+  else if (event.key === 'ArrowRight') miniaturenWindow.scrollLeft += maxScroll * .08;
+  else return;
+  event.preventDefault();
+});
+window.addEventListener('blur', stopMiniaturenScroll);
+
+const aktRegions = [
+  { hit: [18, 50, 91, 91], frame: [18, 50, 91, 91], color: '#bf4d43' },
+  { hit: [18, 156.9, 91, 81.17], frame: [18.2, 156.9, 91, 82.7], color: '#d02416' },
+  { hit: [18, 251.95, 91, 91], frame: [18.7, 251.25, 91, 91], color: '#c73e2e' },
+  { hit: [19, 354.95, 91, 91], frame: [18.2, 354.25, 91, 91], color: '#ff5f13' },
+  { hit: [129.85, 49.8, 91.32, 155.29], frame: [131.2, 49.4, 91, 157.77], color: '#57321f' },
+  { hit: [247, 50, 91, 99.01], frame: [247.7, 48.5, 91, 102.52], color: '#956a4a' },
+  { hit: [501.35, 121.7, 89.18, 88.54], frame: [500.2, 119.75, 91, 91], color: '#107aa1' },
+  { hit: [618.95, 74.95, 87, 91], frame: [617.2, 74.25, 91, 91], color: '#631b31' },
+  { hit: [629.05, 323.9, 76.78, 103.09], frame: [628.2, 321.75, 80.02, 106.96], color: '#322e51' },
+  { hit: [767.95, 46.95, 91, 91], frame: [767.15, 48.25, 91, 91], color: '#5970b6' },
+  { hit: [779.85, 404.05, 77.17, 106.72], frame: [777.65, 404.05, 80, 106.42], color: '#3a0000' },
+  { hit: [876.8, 41.95, 85.32, 184.95], frame: [875.15, 39.45, 88, 187.64], color: '#3b3865' },
+  { hit: [873.1, 270.95, 91, 91], frame: [873.15, 269.75, 91, 91], color: '#786aa7' },
+  { hit: [873.1, 364.95, 91, 91], frame: [873.15, 365.25, 91, 91], color: '#090834' },
+  { hit: [873.1, 459.95, 91, 126.97], frame: [873.15, 462.1, 91, 124.33], color: '#a19ba5' },
+];
+let aktHovered = null;
+let aktFocused = null;
+let aktActive = null;
+
+function updateAktSelection() {
+  const active = aktHovered || aktFocused;
+  if (aktActive === active) return;
+  if (aktActive) aktActive.classList.remove('is-active');
+  aktActive = active;
+  akt.classList.toggle('has-active', !!active);
+  if (active) {
+    active.classList.add('is-active');
+    akt.style.setProperty('--akt-color', active.dataset.color);
+  }
+}
+
+function resetAktSelection() {
+  aktHovered = null;
+  aktFocused = null;
+  updateAktSelection();
+}
+
+aktRegions.forEach(({ hit, frame, color }, index) => {
+  const [x, y, width, height] = hit;
+  const [frameX, frameY, frameWidth, frameHeight] = frame;
+  const link = document.createElement('a');
+  link.className = 'akt-item';
+  link.href = `#/akt/${index + 1}`;
+  link.setAttribute('aria-label', `Bild ${index + 1} aus Akt öffnen`);
+  link.dataset.color = color;
+  link.style.left = `${x}px`;
+  link.style.top = `${y}px`;
+  link.style.width = `${width}px`;
+  link.style.height = `${height}px`;
+  link.style.setProperty('--image-x', `${-x}px`);
+  link.style.setProperty('--image-y', `${-y}px`);
+  link.style.setProperty('--frame-x', `${frameX - x - 2}px`);
+  link.style.setProperty('--frame-y', `${frameY - y - 2}px`);
+  link.style.setProperty('--frame-width', `${frameWidth + 4}px`);
+  link.style.setProperty('--frame-height', `${frameHeight + 4}px`);
+  link.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    aktHovered = link;
+    updateAktSelection();
+  });
+  link.addEventListener('pointerleave', () => {
+    if (aktHovered === link) aktHovered = null;
+    updateAktSelection();
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) aktFocused = link;
+    updateAktSelection();
+  });
+  link.addEventListener('blur', () => {
+    if (aktFocused === link) aktFocused = null;
+    updateAktSelection();
+  });
+  aktItems.append(link);
+});
+aktBackground.addEventListener('error', () => { aktError.hidden = false; });
+aktBackground.src = 'assets/backgrounds/aktgallerie.jpg';
+
 window.addEventListener('hashchange', render);
 render();

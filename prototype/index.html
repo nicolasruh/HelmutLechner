@@ -58,10 +58,10 @@
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
             <a class="menu-item" href="#/leinwand"><span class="menu-label"><span class="menu-text">Leinwand</span></span></a>
-            <span class="menu-item"><span class="menu-label"><span class="menu-text">Figurative</span></span></span>
-            <span class="menu-item"><span class="menu-label"><span class="menu-text">Abstrakta</span></span></span>
-            <span class="menu-item"><span class="menu-label"><span class="menu-text">Akt</span></span></span>
-            <span class="menu-item"><span class="menu-label"><span class="menu-text">Miniaturen</span></span></span>
+            <a class="menu-item" href="#/figurative"><span class="menu-label"><span class="menu-text">Figurative</span></span></a>
+            <a class="menu-item" href="#/abstrakta"><span class="menu-label"><span class="menu-text">Abstrakta</span></span></a>
+            <a class="menu-item" href="#/akt"><span class="menu-label"><span class="menu-text">Akt</span></span></a>
+            <a class="menu-item" href="#/miniaturen"><span class="menu-label"><span class="menu-text">Miniaturen</span></span></a>
           </div>
         </div>
         <div class="menu-group">
@@ -164,11 +164,11 @@
       <img class="painting-intro" src="assets/original/malerei-intro.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">Helmut Lechners malerisches Schaffen zeichnet sich aus durch eine grosse Vielfalt an Maltechniken, Formaten, Farben und Stilen, wobei der Übergang zum zeichnerischen oft fliessend ist. Unter der Überschrift &quot;Malerei&quot; haben wir daher eine Auswahl seiner bunteren und eher grossformatigen Werke zusammengestellt.</p>
       <div class="painting-tiles" aria-label="Malerei-Galerien">
-        <span class="painting-tile unavailable" title="Abstrakta: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></span>
+        <a class="painting-tile" href="#/abstrakta" aria-label="Abstrakta"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></a>
         <a class="painting-tile painting-tile-original" href="#/leinwand" aria-label="Leinwand"><img class="tile-frame" src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
-        <span class="painting-tile unavailable" title="Akt: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></span>
-        <span class="painting-tile unavailable" title="Miniaturen: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></span>
-        <span class="painting-tile unavailable" title="Figurative: im Prototyp noch nicht verfügbar"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></span>
+        <a class="painting-tile" href="#/akt" aria-label="Akt"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></a>
+        <a class="painting-tile" href="#/miniaturen" aria-label="Miniaturen"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></a>
+        <a class="painting-tile" href="#/figurative" aria-label="Figurative"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></a>
       </div>
     </section>
 
@@ -203,6 +203,45 @@
         <button type="button" data-scroll="-1" aria-label="Galerie nach links blättern">‹</button>
         <button type="button" data-scroll="1" aria-label="Galerie nach rechts blättern">›</button>
       </div>
+    </section>
+
+    <section class="page figurative" data-page="figurative" aria-label="Galerie Figurative" hidden>
+      <div class="figurative-window" tabindex="0" role="region" aria-label="Bildergalerie Figurative; mit Pfeiltasten oder Mausrad blättern">
+        <div class="figurative-track" hidden></div>
+      </div>
+      <button class="figurative-edge figurative-edge-left" type="button" data-figurative-scroll="-1" aria-label="Galerie nach links blättern"></button>
+      <button class="figurative-edge figurative-edge-right" type="button" data-figurative-scroll="1" aria-label="Galerie nach rechts blättern"></button>
+      <div class="figurative-slider-mask">
+        <input class="figurative-slider" type="range" min="0" max="1000" step="10" value="0" aria-label="Position in der Galerie Figurative">
+      </div>
+      <p class="figurative-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page abstrakta" data-page="abstrakta" aria-label="Galerie Abstrakta" hidden>
+      <button class="abstrakta-edge abstrakta-edge-top" type="button" data-abstrakta-scroll="-1" aria-label="Galerie nach oben blättern"></button>
+      <button class="abstrakta-edge abstrakta-edge-bottom" type="button" data-abstrakta-scroll="1" aria-label="Galerie nach unten blättern"></button>
+      <div class="abstrakta-window" tabindex="0" role="region" aria-label="Bildergalerie Abstrakta; mit Pfeiltasten oder Mausrad blättern">
+        <div class="abstrakta-track"></div>
+      </div>
+      <input class="abstrakta-slider" type="range" min="0" max="1000" step="10" value="0" aria-label="Position in der Galerie Abstrakta">
+      <p class="abstrakta-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page akt" data-page="akt" aria-label="Galerie Akt" hidden>
+      <img class="akt-background" alt="">
+      <div class="akt-tint" aria-hidden="true"></div>
+      <div class="akt-items"></div>
+      <p class="akt-error" role="alert" hidden>Die Galerieansicht konnte nicht geladen werden.</p>
+    </section>
+
+    <section class="page miniaturen" data-page="miniaturen" aria-label="Galerie Miniaturen" hidden>
+      <button class="miniaturen-edge miniaturen-edge-left" type="button" data-miniaturen-scroll="-1" aria-label="Galerie nach links blättern"></button>
+      <button class="miniaturen-edge miniaturen-edge-right" type="button" data-miniaturen-scroll="1" aria-label="Galerie nach rechts blättern"></button>
+      <div class="miniaturen-window" tabindex="0" role="region" aria-label="Bildergalerie Miniaturen; mit Pfeiltasten oder Mausrad blättern">
+        <div class="miniaturen-track"></div>
+      </div>
+      <input class="miniaturen-slider" type="range" min="0" max="1000" step="10" value="0" aria-label="Position in der Galerie Miniaturen">
+      <p class="miniaturen-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
     </section>
 
     <section class="page viewer" data-page="viewer" aria-label="Bildbetrachter" hidden>

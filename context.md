@@ -74,12 +74,45 @@ vollständige Portierung.
   `images/More/Scroller1.png` im Archiv.
 - Die Galerie `XML/Leinwand.xml` enthält 37 Bilder. Die Reihenfolge
   `Leinwand020.jpg` vor `Leinwand019.jpg` entspricht dem Original.
+- Die Malerei-Galerien sind jeweils eigenständig gestaltet; die Detailansicht
+  der Bilder ist dagegen gemeinsam. `XML/menu.xml` ordnet ihnen eigene Filme
+  zu: Abstrakta `Abstracta.swf`, Akt `Akt.swf`, Miniaturen `iTunes1.swf` und
+  Figurative `valle.swf`.
+- Figurative enthält 56 Bilder in der Reihenfolge von `XML/Figurative.xml`.
+  Nach dem Laden sind zwei horizontale Reihen sichtbar; die zunächst wenigen
+  Bilder in Ruffle waren ein Ladezustand, kein aufklappender Streifen. Bei Hover
+  vergrössert sich das Bild auf das 1,5-Fache und erhält ein weisses Leuchten.
+  Ein Figurenschieber und unsichtbare Randzonen bewegen die Galerie horizontal.
+  Das Original verteilt die Bilder nach Breite auf die jeweils kürzere Reihe
+  und variiert ihre Grösse und Höhe; die exakte Anordnung ist nicht bei jedem
+  Aufruf gleich.
+- Abstrakta enthält 42 Bilder gemäss `XML/Abstrakta.xml`: zwei vertikal
+  scrollende Spalten, wobei jedes Bild mit 80 Pixeln Breite in der jeweils
+  kürzeren Spalte angeordnet wird. Hover vergrössert das Bild auf das
+  1,3-Fache ohne zusätzlichen Schatten. Ein gesichtsförmiger Schieber liegt
+  zwischen den Spalten; unsichtbare Randzonen, Mausrad und Tastatur scrollen.
+- Akt verwendet eine feste Collage mit 15 Trefferflächen und Bildern gemäss
+  `XML/Akte.xml`. Bei Hover wird die gesamte Collage mit einer vom jeweiligen
+  Bild abhängigen Farbe überblendet; das ausgewählte Bild bleibt unverfärbt
+  und erhält einen schwarzen Rahmen. Die Färbung wird im Original über
+  zehn Frames ein- und ausgeblendet.
+- Miniaturen enthält 72 Bilder gemäss `XML/Miniaturen.xml` in einer
+  horizontalen, perspektivisch gefächerten Reihe auf `tuschengal2.jpg`.
+  Bei Hover richtet sich das jeweilige Bild frontal aus, erhält einen schwarzen
+  Rand und weisses Leuchten; die anderen Bilder kippen nach links bzw. rechts.
+  Die Auswahl bleibt beim Verlassen des Bildes bestehen. Ein Blumenschieber,
+  unsichtbare Randzonen, Mausrad und Tastatur bewegen die Reihe horizontal.
+  Das Original variiert die Bildhöhen leicht mit zufälligem Perlin Noise.
 
 ## Aktueller Prototyp und Asset-Abgleich
 
 - Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik
-  sowie Leinwand → Bildbetrachter, Navigation zurück und per Browser-History.
+  sowie Leinwand, Figurative, Abstrakta, Akt und Miniaturen mit gemeinsamem Bildbetrachter,
+  Navigation zurück und per Browser-History.
   Die weiteren Unterseiten und das Gästebuch sind noch Platzhalter.
+- Ein zwischenzeitlicher Versuch für die vier übrigen Malerei-Galerien wurde
+  verworfen und der Prototyp auf den zuletzt gepushten Stand zurückgesetzt;
+  Figurative, Abstrakta und Akt wurden anschliessend einzeln neu umgesetzt.
 - Bereits für diese Ansichten genutzte Originale: Hintergrundbilder,
   Kachelbilder, Startseiten-Symbole, Galerie-Bilder und Thumbnails. Zusätzlich
   wurden aus den SWFs die Kachelrahmen, Kachel-Schriftzüge, Introtexte und
@@ -99,8 +132,34 @@ vollständige Portierung.
   bewegt sie ebenfalls. Der Schieber behält seine eigene Tastaturbedienung.
   Bei Hover oder Tastaturfokus pendelt ein Thumbnail leicht, während die
   gebogene Schnur am oberen Punkt fixiert und am Bild befestigt bleibt. Bei
-  reduzierter Bewegung   ist das Pendeln deaktiviert. Der Ausschlag und die Geschwindigkeit wurden
-  gegenüber der ersten Version leicht erhöht.
+  reduzierter Bewegung ist das Pendeln deaktiviert. Ausschlag und
+  Geschwindigkeit wurden auf Rückmeldung erneut moderat erhöht.
+- Figurative verwendet den Originalhintergrund, die Originalbilder und die
+  Figurenschieber-Grafik mit aus dem Film exportierter Maske. Die Vorschauen
+  werden beim Laden in zwei Reihen angeordnet und bei Hover oder Tastaturfokus
+  vergrössert und weiss hervorgehoben. Auf Rückmeldung wurden die Reihen um
+  25 Bühnenpixel nach unten versetzt und der Hover-Effekt verstärkt.
+  Rand-Hover, Mausrad, Pfeiltasten und
+  Schieber bewegen die Galerie; nach Rückkehr bleibt ihre Position erhalten.
+  Der gemeinsame Bildbetrachter wird mit dem jeweiligen Bildsatz befüllt;
+  sein Stapelabstand passt sich an 56 statt 37 Bilder an.
+- Abstrakta nutzt den Originalhintergrund und die aus dem Film exportierte
+  Schiebergrafik. Die Vorschaubilder werden entsprechend dem Original in
+  zwei Spalten verteilt und bei Hover oder Fokus vergrössert. Der Schieber,
+  Rand-Hover, Mausrad und Tastatur bewegen die Galerie vertikal; die Position
+  bleibt bei Rückkehr aus dem gemeinsamen Bildbetrachter erhalten.
+- Akt verwendet die aus dem Film exportierte Collage und die dort definierten
+  Trefferflächen, Rahmen und 15 Hover-Farben. Bei Hover oder Tastaturfokus
+  bleibt der gewählte Ausschnitt unverfärbt; die übrige Collage wird
+  eingefärbt. Die Überblendung ist mit CSS angenähert und entfällt bei
+  reduzierter Bewegung. Ein Klick öffnet das zugehörige Bild im gemeinsamen
+  Bildbetrachter.
+- Miniaturen verwendet den Originalhintergrund, alle 72 Bilder und den aus dem
+  Film exportierten Blumenschieber. Perspektivische CSS-Transformationen
+  bilden die gefächerte Reihe und die Hover-/Fokusauswahl nach. Schieber,
+  Randzonen, Mausrad und Tastatur bewegen die Galerie; bei Rückkehr aus dem
+  gemeinsamen Bildbetrachter bleibt ihre Position erhalten. Die vertikale
+  Variation der Bildreihe wurde auf Rückmeldung deutlich reduziert.
 - Zur Person enthält den vollständigen biografischen Originaltext als
   scrollbaren SVG-Schriftumriss mit alternativem Screenreader-Text. Mausrad,
   Pfeiltasten und ein mit der Originalgrafik gestalteter Schieber bewegen den
@@ -158,19 +217,31 @@ vollständige Portierung.
 ## Bekannte Unterschiede und nächste Schritte
 
 - Das weitere dynamische organische Verhalten und die Übergänge sind noch nicht
-  originalgetreu. Galeriebilder sind vereinfacht angeordnet und ihr Pendeln ist
-  eine Annäherung. Auch das obere Menü ist bislang eine Annäherung. Der
-  Galerie-Schieber verwendet die Originalgrafik, aber ein natives Range-Element
+  originalgetreu. Das Pendeln in Leinwand und das obere Menü sind Annäherungen.
+  Figurative verwendet deterministische statt zufälliger Grössen- und
+  Höhenvariationen sowie einen CSS-Schatten statt des Flash-Leuchtfilters.
+  Miniaturen nähert die perspektivische Bildverzerrung und das Leuchten mit CSS
+  an und verwendet deterministische statt zufälliger Höhenvariationen.
+  Die Galerie-Schieber verwenden Originalgrafiken, aber native Range-Elemente
   statt der Flash-Mechanik.
 - Die erste Filterstudie an Menü und Kachelrahmen ist umgesetzt; ihre Stärke
   und Anmutung können nach Rückmeldung weiter abgestimmt werden. Linien und
   ein regelbarer Bild-Displacement-Effekt sind noch offen. Jeweils mit Ruffle
   vergleichen, die Technik vom jeweiligen Originalbefund abhängig wählen und
   reduzierte Bewegung beachten.
-- Danach weitere Unterseiten auf der erprobten gemeinsamen Grundlage ergänzen.
-  Komplexe Animationen, eine mögliche Shader-Implementierung und das
-  Entknüllen eines Bildes können separat folgen; Hochformat bleibt ein
-  eigenständiger Schritt.
+- Später die verbleibenden Galerien schrittweise umsetzen. Jede
+  Galerie soll ihre eigene visuelle Gestaltung und Funktionalität einschliesslich
+  des jeweiligen Hover-Effekts möglichst originalgetreu abbilden; nicht
+  pauschal das Leinwand-Layout auf alle übertragen. Die gemeinsame Detailansicht
+  kann wiederverwendet werden.
+- Vor der Umsetzung jede Originalgalerie einzeln in Ruffle und anhand der
+  Originaldateien untersuchen: Anordnung, Hintergründe, Hover, Navigation,
+  Scrollen, Animationen und Übergang zur Detailansicht. Bei unklaren Konzepten
+  zunächst nachfragen. Die Umsetzung anschliessend pro Galerie mit dem Original
+  vergleichen und ihre Bedienung prüfen.
+- Weitere Unterseiten danach ergänzen. Komplexe Animationen, eine mögliche
+  Shader-Implementierung und das Entknüllen eines Bildes können separat folgen;
+  Hochformat bleibt ein eigenständiger Schritt.
 
 ## Validierung
 
@@ -212,3 +283,24 @@ lokalen HTTP-Server geprüft, ebenso die Ruffle-Vorschau und ihre Ressourcen.
 Das Vorexperiment wurde an seinem bisherigen Ort erneut geladen. Der direkte
 Dateizugriff auf den neuen Ordner war in der integrierten Browserumgebung
 wegen ihrer Ordnerfreigabe nicht möglich.
+Figurative wurde mit dem Original in Ruffle visuell verglichen; Hover,
+Randsteuerung, Mausrad, Schieber, Tastatur, History, ungültige Routen und
+Bildbetrachter einschliesslich Diashow wurden lokal geprüft. Alle 112 Bilder
+und Thumbnails stimmen byteweise mit dem Archiv überein. Viewer-Wechsel zu
+Leinwand und eine Fensterbreite von 390 Pixeln wurden ebenfalls geprüft.
+Abstrakta wurde visuell mit Ruffle und dem Originalcode verglichen; Hover,
+Schieber, Randzonen, Mausrad, Tastatur, Bildbetrachter und Diashow wurden
+geprüft, ebenso der Wechsel zu den anderen Galerien und eine schmale Ansicht.
+Alle 84 Bilder und Thumbnails entsprechen dem Originalarchiv.
+Akt wurde mit Ruffle und den Filmdefinitionen abgeglichen; alle 15
+Trefferflächen, Rahmen und Farben wurden geprüft, ebenso Tastaturfokus,
+Bildbetrachter, Diashow, reduzierte Bewegung und eine schmale Ansicht. Die
+30 Bilder und Thumbnails entsprechen dem Originalarchiv.
+Miniaturen wurde mit Ruffle und dem Originalcode verglichen; Hover, Fokus,
+Schieber, Randsteuerung, Mausrad und Tastatur wurden geprüft. Vier Bilder
+einschliesslich des letzten wurden per Maus in den Bildbetrachter geöffnet;
+Umlauf, Rückkehr, Diashow und Timerstopp wurden kontrolliert. Die 72
+Stapelbilder liegen auch bei 390 Pixeln Fensterbreite innerhalb des Stapels.
+Alle 144 Bilder und Thumbnails entsprechen dem Originalarchiv, ihre Reihenfolge
+dem XML. Die übrigen vier Galerien und ihre Viewer-Routen wurden erneut
+aufgerufen.

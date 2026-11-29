@@ -9,15 +9,26 @@ kann vertikal gescrollt werden. Die vorhandenen Bilder werden dabei mit skaliert
 ein separates Layout für Hochformat gibt es noch nicht.
 
 Die Hauptseiten Zur Person, Malerei, Grafik und Plastik sind erreichbar.
-Unterseiten sind bis auf Leinwand noch nicht verfügbar; ihre Beschriftungen
-und Vorschaubilder sind Platzhalter. Auf Zur Person lässt sich die Biografie
-mit Mausrad, Pfeiltasten oder dem Schieber lesen.
+Unterseiten sind bis auf Leinwand, Figurative, Abstrakta, Akt und Miniaturen noch nicht
+verfügbar; ihre Beschriftungen und Vorschaubilder sind Platzhalter. Auf Zur
+Person lässt sich die Biografie mit Mausrad, Pfeiltasten oder dem Schieber lesen.
 Umgesetzt ist auch der Weg Malerei → Leinwand mit Bildbetrachter,
 Galerie- und Einzelbildnavigation. In der Leinwand-Galerie bewegen Hover über
 den seitlichen Pfeilen sowie die linken und rechten Pfeiltasten die Bilder.
 Der Schieber bleibt mit Maus und Tastatur bedienbar. Bilder pendeln bei Hover
 oder Tastaturfokus leicht an ihrer Schnur; bei reduzierter Bewegung entfällt
-das Pendeln. Im Bildbetrachter öffnet Hover oder Tastaturfokus eine
+das Pendeln. Figurative zeigt 56 Bilder in zwei Reihen: Hover oder Tastaturfokus
+vergrössert die Vorschau und hebt sie weiss hervor. Der Figurenschieber, die
+unsichtbaren Randzonen, Mausrad und Tastatur bewegen die Galerie. Abstrakta
+zeigt 42 Bilder in zwei vertikalen Spalten; bei Hover oder Fokus vergrössert
+sich die Vorschau. Der Gesichtsschieber, Randzonen, Mausrad und Tastatur
+bewegen die Galerie. Akt zeigt eine feste Collage mit 15 Werken: Bei Hover
+oder Fokus wird die Umgebung bildabhängig eingefärbt und das ausgewählte Werk
+schwarz umrahmt. Miniaturen zeigt 72 Bilder in einer perspektivischen Reihe:
+Hover oder Tastaturfokus dreht das jeweilige Bild nach vorne. Blumenschieber,
+Randzonen, Mausrad und Tastatur bewegen die Reihe. Alle fünf Galerien öffnen
+ihre jeweiligen Bilder im gemeinsamen Bildbetrachter.
+Im Bildbetrachter öffnet Hover oder Tastaturfokus eine
 Kante des Bilderstapels nach oben zur Vorschau; ein Klick darauf wählt das
 Bild. Beim Einstieg ist das ausgewählte Bild bereits aufgeklappt;
 Pfeiltasten schliessen den Stapel.
@@ -37,10 +48,16 @@ statische Schriftumrisse; ihre Texte stehen zusätzlich für Screenreader bereit
 sind aber nicht sichtbar auswählbar. Die Freigabe zur Veröffentlichung dieses
 Repositorys wurde bestätigt; für eine anderweitige Weiterverwendung der
 enthaltenen Bilder und Schriften sind die jeweiligen Nutzungsrechte separat zu
-beachten. Die Bildreihenfolge entspricht `XML/Leinwand.xml`.
+beachten. Die Bildreihenfolgen entsprechen `XML/Leinwand.xml`,
+`XML/Figurative.xml`, `XML/Abstrakta.xml`, `XML/Akte.xml` und
+`XML/Miniaturen.xml`.
 
 Die Anordnung und manche Interaktionen bleiben Annäherungen an die
-Ruffle-Vorschau. Die Menüschrift und ihre Hover-/Fokus-Unterstreichungen
+Ruffle-Vorschau. In Figurative sind die im Original zufälligen Grössen- und
+Höhenvariationen deterministisch angenähert; das weisse Leuchten ist ein
+CSS-Schatten. Miniaturen verwendet ebenfalls deterministische Höhenvariationen;
+die perspektivische Verzerrung und das Leuchten sind mit CSS angenähert.
+Die Menüschrift und ihre Hover-/Fokus-Unterstreichungen
 verwenden statische SVG-Displacement-Filter. Die originalen Kachelrahmen bleiben
 erhalten und erhalten zusätzlich denselben Filter mit je eigenem Seed.
 Frequenz und Stärke stehen in den Filterdefinitionen in `index.html`; die
