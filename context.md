@@ -127,6 +127,21 @@ vollständige Portierung.
   gewählte Bild nach vorne; ein Figurenschieber, Randzonen, Mausrad und
   Tastatur bewegen die Reihe. Die XML-Reihenfolge setzt nach Druck043 mit
   Druck056–073 fort und endet mit Druck044–055.
+- Figuren zeigt 14 transparente Skulpturen gemäss `XML/Figuren.xml` auf
+  schwarzem Hintergrund. Mausbewegung verändert den Blickpunkt; bei Hover
+  bewegt sich die gewählte Figur zum Zeiger und leuchtet weiss. Das Mausrad
+  verändert die Tiefe und blendet Figuren vor dem Blickpunkt aus.
+- Skulpturen zeigt 19 transparente Werke gemäss `XML/Skulpturen.xml` als
+  feste Collage auf `skulpturen.jpg`. Bei Hover erscheint links eine grössere
+  Vorschau; ein Klick öffnet den gemeinsamen Bildbetrachter.
+- Relief zeigt 13 Werke gemäss `XML/Relief.xml` in einer festen Wandcollage
+  auf `relief.jpg`. Beim Überfahren bleibt das gewählte Werk durch eine
+  bildspezifische Maske klar, während die Umgebung pixelbasiert verfremdet
+  wird. Ein Klick öffnet den Bildbetrachter.
+- Fundgrube verteilt 51 Bilder gemäss `XML/Fundgrube.xml` zufällig auf
+  weissem Grund. Die Titelkarte bewegt sich in die Collage und verdrängt
+  benachbarte Bilder. Hover vergrössert das Bild; ein Klick auf die Karte
+  mischt die Collage neu.
 - Home = Zuhause kombiniert einen vertikal scrollenden Text mit einem festen
   Mosaik aus zehn Bildern gemäss `XML/HomeZuhause.xml`. Bei Hover erscheint
   das jeweilige Bild mittig in Originalgrösse auf einem abgedunkelten
@@ -143,10 +158,10 @@ vollständige Portierung.
 
 - Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik,
   alle fünf Unterseiten von Zur Person sowie Leinwand, Figurative, Abstrakta,
-  Akt, Miniaturen, Tusche, Kreide, Studien, Portraits und Drucke mit gemeinsamem
-  Bildbetrachter, Navigation zurück und per Browser-History. Das Gästebuch
-  und entsprechende Verweise entfallen bewusst; die Galerien unter Plastik
-  sind noch offen.
+  Akt, Miniaturen, Tusche, Kreide, Studien, Portraits, Drucke, Figuren,
+  Skulpturen, Relief und Fundgrube mit gemeinsamem Bildbetrachter, Navigation
+  zurück und per Browser-History. Das Gästebuch und entsprechende Verweise
+  entfallen bewusst.
 - Ein zwischenzeitlicher Versuch für die vier übrigen Malerei-Galerien wurde
   verworfen und der Prototyp auf den zuletzt gepushten Stand zurückgesetzt;
   Figurative, Abstrakta und Akt wurden anschliessend einzeln neu umgesetzt.
@@ -220,6 +235,25 @@ vollständige Portierung.
   Schatten wird erst danach eingeblendet. Die Noise-Seeds sind deterministisch
   und ändern sich nach dem Glätten; bei reduzierter Bewegung erfolgen die
   Zustandswechsel ohne Animation.
+- Figuren verwendet die Originalbilder und den exportierten Titel. Die
+  zufälligen Positionen des Originals sind deterministisch angenähert; die
+  Tiefenstaffelung und gleitenden Übergänge folgen dem Originalcode. Die
+  Tiefe lässt sich auch per Tastatur oder Touchknöpfen verändern. Tastaturfokus
+  zeigt die gewählte Figur mittig; bei reduzierter Bewegung entfallen Übergänge.
+- Skulpturen verwendet den Originalhintergrund, Originalbilder und die im
+  Film festgelegten Positionen und Grössen. Die Vorschau erscheint auch bei
+  Tastaturfokus; Schatten sind mit CSS angenähert.
+- Relief verwendet den Originalhintergrund und die aus dem Film exportierten
+  Maskenformen für Auswahl und Trefferflächen. Eine leichte Weichzeichnung und
+  Kontraständerung nähern die pixelbasierte Verfremdung des Originals an;
+  Tastaturfokus entspricht Hover, reduzierte Bewegung deaktiviert den Übergang.
+- Fundgrube verwendet die Originalbilder und die aus dem Film exportierte
+  Titelkarte. Zufällige Platzierung, Drehung und Freiräumen der Karte sind an
+  den Originalcode angelehnt; verdrängte Bilder beschleunigen und bremsen
+  danach sanft ab. Bei jedem
+  Einstieg und bei erneuter Auswahl im Untermenü wird neu gemischt und die
+  Anfangsanimation erneut abgespielt. Alle Bilder bleiben auch bei Überlagerung
+  per Tastatur erreichbar; reduzierte Bewegung setzt die Anordnung ohne Animation.
 - Zur Person enthält den vollständigen biografischen Originaltext als
   scrollbaren SVG-Schriftumriss mit alternativem Screenreader-Text. Mausrad,
   Pfeiltasten und ein mit der Originalgrafik gestalteter Schieber bewegen den
@@ -298,12 +332,9 @@ vollständige Portierung.
   ein regelbarer Bild-Displacement-Effekt sind noch offen. Jeweils mit Ruffle
   vergleichen, die Technik vom jeweiligen Originalbefund abhängig wählen und
   reduzierte Bewegung beachten.
-- Später die zurückgestellten Galerien unter Grafik und Plastik schrittweise
-  umsetzen. Jede
-  Galerie soll ihre eigene visuelle Gestaltung und Funktionalität einschliesslich
-  des jeweiligen Hover-Effekts möglichst originalgetreu abbilden; nicht
-  pauschal das Leinwand-Layout auf alle übertragen. Die gemeinsame Detailansicht
-  kann wiederverwendet werden.
+- Die Galerien unter Grafik und Plastik sind inzwischen umgesetzt. Jede
+  verwendet ihre eigene Gestaltung und Interaktion und den gemeinsamen
+  Bildbetrachter.
 - Vor der Umsetzung jede Originalgalerie einzeln in Ruffle und anhand der
   Originaldateien untersuchen: Anordnung, Hintergründe, Hover, Navigation,
   Scrollen, Animationen und Übergang zur Detailansicht. Bei unklaren Konzepten
@@ -400,3 +431,21 @@ Trefferflächen, Hover, Glätten und Rückkehr zur Verformung, Tastaturfokus,
 reduzierte Bewegung, vier Viewer-Einstiege, Umlauf, Diashow, Galerie-Wechsel,
 ungültige Routen und eine schmale Ansicht wurden geprüft. Alle 17 Bilder und
 17 Vorschaubilder sind bytegleich mit dem Originalarchiv.
+Figuren wurde mit Ruffle und dem Originalcode verglichen. Hover, Mausrad,
+Tastaturfokus aller 14 Figuren, reduzierte Bewegung, Viewer-Einstieg und
+Umlauf sowie Touch-Bedienung in einer schmalen Ansicht wurden geprüft. Alle
+14 Bilder und 14 Vorschaubilder sind bytegleich mit dem Originalarchiv.
+Skulpturen wurde mit Ruffle und dem Originalcode verglichen. Alle 19
+Trefferflächen und Tastaturfokus, mehrere Hover-Vorschauen, Viewer-Einstieg,
+Umlauf und Touch-Einstieg in einer schmalen Ansicht wurden geprüft. Alle 19
+Bilder und 19 Vorschaubilder sowie der Hintergrund sind bytegleich mit dem
+Originalarchiv.
+Relief wurde mit Ruffle und dem Originalcode verglichen. Alle 13 Trefferformen
+und Tastaturfokus, der dreiteilige Bereich von Bild 9, Hover, Viewer-Einstieg
+und Umlauf sowie Touch-Einstieg in einer schmalen Ansicht wurden geprüft.
+Alle 13 Bilder und 13 Vorschaubilder sowie der Hintergrund sind bytegleich
+mit dem Originalarchiv.
+Fundgrube wurde mit Ruffle und dem Originalcode verglichen. Neumischen,
+Hover, Tastaturfokus aller 51 Werke, reduzierte Bewegung, Viewer-Einstieg und
+Umlauf sowie Touch-Bedienung in einer schmalen Ansicht wurden geprüft. Alle
+51 Bilder und 51 Vorschaubilder sind bytegleich mit dem Originalarchiv.

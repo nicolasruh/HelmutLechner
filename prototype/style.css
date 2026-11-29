@@ -80,6 +80,10 @@ button, a { cursor: pointer; }
 .menu[data-theme="studien"] { --menu-ink: #6c0b00; --menu-paper: #fafdd1; }
 .menu[data-theme="portraits"] { --menu-ink: #fef1e0; --menu-paper: #691800; }
 .menu[data-theme="drucke"] { --menu-ink: #000; --menu-paper: #f06122; }
+.menu[data-theme="figuren"] { --menu-ink: #000; --menu-paper: #d3130e; }
+.menu[data-theme="skulpturen"] { --menu-ink: #dfe3e6; --menu-paper: #232566; }
+.menu[data-theme="relief"] { --menu-ink: #82866b; --menu-paper: #772412; }
+.menu[data-theme="fundgrube"] { --menu-ink: #6b6d51; --menu-paper: #000; }
 .menu[data-theme="zuhause"] { --menu-ink: #f9f75c; --menu-paper: #3f3f3f; }
 .menu[data-theme="memoriam"] { --menu-ink: #3a477d; --menu-paper: #fffb91; }
 .menu[data-theme="ausstellungen"] { --menu-ink: #fcfcfc; --menu-paper: #001f4f; }
@@ -557,7 +561,7 @@ button, a { cursor: pointer; }
   max-width: none;
   pointer-events: none;
 }
-.graphic-tile:is(:hover, :focus-visible) .graphic-label, .sculpture-tile:hover .sculpture-label { display: block; }
+.graphic-tile:is(:hover, :focus-visible) .graphic-label, .sculpture-tile:is(:hover, :focus-visible) .sculpture-label { display: block; }
 
 .tusche { background: url("assets/backgrounds/zweifigu3.jpg") center / 100% 100% no-repeat; }
 .tusche-grid {
@@ -766,8 +770,54 @@ button, a { cursor: pointer; }
 .sculpture { background: url("assets/original/plastik-6.svg") center / 100% 100% no-repeat; }
 .sculpture-tile { position: absolute; left: var(--x); top: var(--y); line-height: 0; }
 .sculpture-tile > img:first-child { display: block; }
-.sculpture-tile:hover { z-index: 1; }
-.sculpture-tiles:has(.sculpture-tile:hover) .sculpture-tile:not(:hover) > img:first-child { opacity: .3; }
+.sculpture-tile:is(:hover, :focus-visible) { z-index: 1; }
+.sculpture-tiles:has(.sculpture-tile:is(:hover, :focus-visible)) .sculpture-tile:not(:hover, :focus-visible) > img:first-child { opacity: .3; }
+
+.figuren { background: #000; overflow: hidden; }
+.figuren-title { position: absolute; left: 0; top: 0; width: 488px; height: 234px; pointer-events: none; }
+.figuren-items { position: absolute; inset: 0; z-index: 0; }
+.figuren-item { position: absolute; display: block; line-height: 0; transform-origin: center; }
+.figuren-item img { display: block; width: 100%; height: 100%; }
+.figuren-item.is-active { filter: drop-shadow(0 0 15px #fff); }
+.figuren-item:focus-visible { outline: 2px solid #d3130e; outline-offset: 3px; }
+.figuren-zoom { display: none; position: absolute; right: 12px; bottom: 12px; z-index: 2; gap: 6px; }
+.figuren-zoom button { width: 40px; height: 40px; border: 1px solid #aaa; background: #222c; color: #fff; font: 24px sans-serif; }
+.figuren-error { position: absolute; z-index: 3; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
+@media (hover: none) { .figuren-zoom { display: flex; } }
+
+.skulpturen { background: url("assets/backgrounds/skulpturen.jpg") center / 100% 100% no-repeat; overflow: hidden; }
+.skulpturen-items { position: absolute; inset: 0; }
+.skulpturen-item { position: absolute; display: block; line-height: 0; }
+.skulpturen-item img { display: block; width: 100%; height: auto; filter: drop-shadow(2.8px 2.8px 1px #252930cc); }
+.skulpturen-item:focus-visible { outline: 2px solid #232566; outline-offset: 3px; }
+.skulpturen-preview { position: absolute; left: 75px; bottom: 140px; background: #fff; pointer-events: none; }
+.skulpturen-error { position: absolute; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
+
+.relief { overflow: hidden; background: #515151; }
+.relief-gallery { display: block; width: 100%; height: 100%; }
+.relief-background, .relief-selected { pointer-events: none; }
+.relief-background { transition: filter .35s ease; }
+.relief.has-selection .relief-background { filter: blur(.7px) contrast(1.04); }
+.relief-selected { visibility: hidden; }
+.relief.has-selection .relief-selected { visibility: visible; }
+.relief-link { cursor: pointer; }
+.relief-link use { fill: transparent; pointer-events: fill; }
+.relief-link:focus-visible { outline: none; }
+.relief-link:focus-visible use { stroke: #772412; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.relief-error { position: absolute; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
+@media (prefers-reduced-motion: reduce) { .relief-background { transition: none; } }
+
+.fundgrube { background: #fff; overflow: hidden; }
+.fundgrube-items { position: absolute; inset: 0; visibility: hidden; }
+.fundgrube.is-ready .fundgrube-items { visibility: visible; }
+.fundgrube-item { position: absolute; display: block; line-height: 0; transform: translate(-50%, -50%) rotate(var(--angle)); filter: drop-shadow(1.4px 1.4px 1px #111b); }
+.fundgrube-item img { display: block; width: 100%; height: 100%; }
+.fundgrube-item:is(:hover, :focus-visible) { z-index: 3; transform: translate(-50%, -50%) rotate(var(--angle)) scale(1.3); filter: drop-shadow(7px 7px 2px #111b); }
+.fundgrube-item:focus-visible { z-index: 4; outline: 2px solid #6b6d51; outline-offset: 3px; }
+.fundgrube-title { position: absolute; z-index: 2; width: 227px; height: 156px; padding: 0; border: 0; background: none; transform: translate(-50%, -50%); }
+.fundgrube-title img { display: block; width: 100%; height: 100%; }
+.fundgrube-title:focus-visible { outline: 2px solid #6b6d51; outline-offset: 3px; }
+.fundgrube-error { position: absolute; z-index: 5; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
 
 .gallery { background: #fff url("assets/backgrounds/Leinwand.jpg") center / 100% 100% no-repeat; }
 .gallery-slider {

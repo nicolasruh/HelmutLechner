@@ -32,8 +32,21 @@ glätten und vergrössern sie sich; danach erscheint ein weicher Schatten.
 Drucke zeigt 73 Bilder in einer diagonalen, perspektivischen Reihe. Bei Hover
 oder Fokus klappt das Bild nach vorne. Figurenschieber, Randzonen, Mausrad und
 Tastatur bewegen die Reihe bis das letzte Bild vollständig sichtbar ist. Alle
-fünf Galerien öffnen ihre Bilder im gemeinsamen
-Bildbetrachter; die Unterseiten unter Plastik sind noch Platzhalter.
+fünf Galerien öffnen ihre Bilder im gemeinsamen Bildbetrachter.
+Unter Plastik zeigt Figuren 14 transparente Skulpturen in einer beweglichen
+Tiefenstaffelung. Mausbewegung verändert den Blickpunkt; Hover hebt die Figur
+weiss hervor und bewegt sie zum Zeiger. Mausrad, Pfeiltasten und Touchknöpfe
+verändern die Tiefe. Tastaturfokus rückt die gewählte Figur in die Mitte;
+ein Klick oder Enter öffnet sie im gemeinsamen Bildbetrachter. Skulpturen
+zeigt eine feste Collage mit 19 Werken. Hover oder
+Tastaturfokus zeigt links eine grössere Vorschau; ein Klick oder Enter öffnet
+das Werk im Bildbetrachter. Relief zeigt 13 Werke in einer festen Wandcollage.
+Bei Hover oder Tastaturfokus bleibt das gewählte Werk klar, während die Umgebung
+leicht verfremdet wird; ein Klick oder Enter öffnet den Bildbetrachter.
+Fundgrube verteilt 51 Bilder zufällig um die Titelkarte. Hover oder Fokus
+vergrössert das Bild; ein Klick öffnet den Bildbetrachter. Ein Klick auf die
+Titelkarte, ein erneuter Einstieg oder die nochmalige Auswahl im Untermenü
+mischt die Bilder neu und spielt die Anfangsanimation ab.
 Umgesetzt ist auch der Weg Malerei → Leinwand mit Bildbetrachter,
 Galerie- und Einzelbildnavigation. In der Leinwand-Galerie bewegen Hover über
 den seitlichen Pfeilen sowie die linken und rechten Pfeiltasten die Bilder.
@@ -73,7 +86,9 @@ enthaltenen Bilder und Schriften sind die jeweiligen Nutzungsrechte separat zu
 beachten. Die Bildreihenfolgen entsprechen `XML/Leinwand.xml`,
 `XML/Figurative.xml`, `XML/Abstrakta.xml`, `XML/Akte.xml` und
 `XML/Miniaturen.xml`, `XML/Tusche.xml`, `XML/Kreide.xml` und
-`XML/Studien.xml`, `XML/Portraits.xml` und `XML/Drucke.xml`.
+`XML/Studien.xml`, `XML/Portraits.xml`, `XML/Drucke.xml` und
+`XML/Figuren.xml`, `XML/Skulpturen.xml`, `XML/Relief.xml` und
+`XML/Fundgrube.xml`.
 
 Die Anordnung und manche Interaktionen bleiben Annäherungen an die
 Ruffle-Vorschau. In Figurative sind die im Original zufälligen Grössen- und
@@ -93,6 +108,15 @@ des Originals an. Ihre Seeds ändern sich nach der Auswahl deterministisch;
 bei reduzierter Bewegung erfolgt das Glätten ohne Animation.
 In Drucke ist die perspektivische Verformung mit CSS angenähert; bei reduzierter
 Bewegung klappt das Bild ohne Übergang auf.
+In Figuren sind die im Original zufälligen Positionen deterministisch
+angenähert. Die Tiefenbewegung wird zeitbasiert nachgebildet und erfolgt bei
+reduzierter Bewegung ohne Übergang.
+Relief verwendet die originalen Trefferformen; der pixelbasierte
+Hintergrundeffekt ist durch einen CSS-Filter angenähert und erfolgt bei
+reduzierter Bewegung ohne Übergang.
+In Fundgrube sind die zufälligen Positionen und das Freiräumen der Titelkarte
+an das Original angelehnt. Die verdrängten Bilder beschleunigen und bremsen
+danach sanft ab; bei reduzierter Bewegung entfallen die Animationen.
 Die Menüschrift und ihre Hover-/Fokus-Unterstreichungen
 verwenden statische SVG-Displacement-Filter. Die originalen Kachelrahmen bleiben
 erhalten und erhalten zusätzlich denselben Filter mit je eigenem Seed.

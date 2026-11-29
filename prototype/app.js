@@ -35,6 +35,21 @@ const drucke = document.querySelector('.drucke');
 const druckeItems = document.querySelector('.drucke-items');
 const druckeSlider = document.querySelector('.drucke-slider');
 const druckeError = document.querySelector('.drucke-error');
+const figuren = document.querySelector('.figuren');
+const figurenItems = document.querySelector('.figuren-items');
+const figurenError = document.querySelector('.figuren-error');
+const skulpturen = document.querySelector('.skulpturen');
+const skulpturenItems = document.querySelector('.skulpturen-items');
+const skulpturenPreview = document.querySelector('.skulpturen-preview');
+const skulpturenError = document.querySelector('.skulpturen-error');
+const relief = document.querySelector('.relief');
+const reliefGallery = document.querySelector('.relief-gallery');
+const reliefClipUse = document.querySelector('.relief-clip-use');
+const reliefError = document.querySelector('.relief-error');
+const fundgrube = document.querySelector('.fundgrube');
+const fundgrubeItems = document.querySelector('.fundgrube-items');
+const fundgrubeTitle = document.querySelector('.fundgrube-title');
+const fundgrubeError = document.querySelector('.fundgrube-error');
 const viewer = document.querySelector('.viewer');
 const viewerThumbnails = document.querySelector('.viewer-thumbnails');
 const viewerFooter = document.querySelector('.viewer-footer');
@@ -120,6 +135,26 @@ const galleries = {
       ...Array.from({ length: 18 }, (_, i) => i + 56),
       ...Array.from({ length: 12 }, (_, i) => i + 44),
     ].map((number) => `Druck${String(number).padStart(3, '0')}.jpg`),
+  },
+  figuren: {
+    title: 'Figuren',
+    path: 'assets/figuren',
+    files: Array.from({ length: 14 }, (_, i) => `Figuren${String(i + 1).padStart(3, '0')}.png`),
+  },
+  skulpturen: {
+    title: 'Skulpturen',
+    path: 'assets/skulpturen',
+    files: Array.from({ length: 19 }, (_, i) => `Plastik${String(i + 1).padStart(3, '0')}.png`),
+  },
+  relief: {
+    title: 'Relief',
+    path: 'assets/relief',
+    files: Array.from({ length: 13 }, (_, i) => `Relief${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  fundgrube: {
+    title: 'Fundgrube',
+    path: 'assets/fundgrube',
+    files: Array.from({ length: 51 }, (_, i) => `Fundgrube${String(i + 1).padStart(3, '0')}.jpg`),
   },
   zuhause: {
     title: 'Home = Zuhause',
@@ -362,6 +397,7 @@ function render() {
   if (!valid) page = 'start';
   const enteringViewer = page === 'viewer' && (viewer.hidden || viewerGallery !== galleryKey);
   const enteringKatalog = page === 'katalog' && katalog.hidden;
+  const enteringFundgrube = page === 'fundgrube' && fundgrube.hidden;
   if (page === 'viewer' && viewerGallery !== galleryKey) {
     stopSlideshow();
     configureViewer(galleryKey);
@@ -386,6 +422,9 @@ function render() {
   if (page !== 'miniaturen') stopMiniaturenScroll();
   if (page !== 'tusche' && !tusche.hidden) resetTusche();
   if (page !== 'drucke') stopDruckeScroll();
+  if (page !== 'figuren' && !figuren.hidden) stopFiguren();
+  if (page !== 'skulpturen') skulpturenPreview.hidden = true;
+  if (page !== 'relief') relief.classList.remove('has-selection');
   if (page !== 'zuhause') zuhausePreview.hidden = true;
   if (page !== 'katalog') {
     resetKatalogTurn();
@@ -394,7 +433,7 @@ function render() {
   menu.dataset.theme = page;
   routeError.hidden = valid;
   pages.forEach((section) => { section.hidden = section.dataset.page !== page; });
-  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', tusche: 'Tusche', kreide: 'Kreide', studien: 'Studien', portraits: 'Portraits', drucke: 'Drucke', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
+  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', tusche: 'Tusche', kreide: 'Kreide', studien: 'Studien', portraits: 'Portraits', drucke: 'Drucke', figuren: 'Figuren', skulpturen: 'Skulpturen', relief: 'Relief', fundgrube: 'Fundgrube', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
   document.title = `Helmut Lechner – ${titles[page]}`;
 
   if (page === 'viewer') {
@@ -434,6 +473,12 @@ function render() {
     initPortraits();
   } else if (page === 'drucke') {
     initDrucke();
+  } else if (page === 'figuren') {
+    initFiguren();
+  } else if (page === 'skulpturen') {
+    initSkulpturen();
+  } else if (enteringFundgrube) {
+    initFundgrube();
   } else if (page === 'person') {
     syncPersonSlider();
   } else if (page === 'zuhause') {
@@ -1484,6 +1529,386 @@ window.addEventListener('keydown', (event) => {
   event.preventDefault();
 });
 window.addEventListener('blur', stopDruckeScroll);
+
+const figurenEntries = [];
+const figurenCurrent = { x: 0, y: 0, z: 1 };
+const figurenTarget = { x: 0, y: 0, z: 1 };
+let figurenHovered = null;
+let figurenFocused = null;
+let figurenActive = null;
+let figurenPointer = { x: 500, y: 472 };
+let figurenFrame = null;
+let figurenTime = null;
+let figurenStep = 15;
+
+function layoutFiguren() {
+  figurenEntries.forEach(({ link, image, depth, dh, dv }) => {
+    if (!image.naturalWidth) return;
+    const ratio = depth / figurenCurrent.z;
+    const visible = figurenCurrent.z + .00001 >= depth;
+    const scale = 1 - figurenCurrent.z + depth;
+    link.style.left = `${500 + (figurenCurrent.x - dh) * 600 * ratio}px`;
+    link.style.top = `${50 + (figurenCurrent.y - dv) * 300 * ratio}px`;
+    link.style.width = `${image.naturalWidth}px`;
+    link.style.height = `${image.naturalHeight}px`;
+    link.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    link.style.opacity = visible ? Math.min(1, ratio) : 0;
+    link.style.pointerEvents = visible ? '' : 'none';
+  });
+}
+
+function animateFiguren(time) {
+  figurenFrame = null;
+  if (figuren.hidden) return;
+  if (figurenTime !== null) {
+    const elapsed = Math.min(time - figurenTime, 100);
+    const fraction = 1 - Math.pow(1 - 1 / figurenStep, elapsed * 12 / 1000);
+    for (const axis of ['x', 'y', 'z']) {
+      figurenCurrent[axis] += (figurenTarget[axis] - figurenCurrent[axis]) * fraction;
+    }
+    layoutFiguren();
+  }
+  figurenTime = time;
+  if (['x', 'y', 'z'].some((axis) => Math.abs(figurenCurrent[axis] - figurenTarget[axis]) > .0001)) {
+    figurenFrame = requestAnimationFrame(animateFiguren);
+  } else {
+    Object.assign(figurenCurrent, figurenTarget);
+    figurenTime = null;
+    layoutFiguren();
+  }
+}
+
+function moveFiguren() {
+  if (reducedMotion.matches) {
+    if (figurenFrame !== null) cancelAnimationFrame(figurenFrame);
+    figurenFrame = null;
+    figurenTime = null;
+    Object.assign(figurenCurrent, figurenTarget);
+    layoutFiguren();
+  } else if (figurenFrame === null) {
+    figurenTime = null;
+    figurenFrame = requestAnimationFrame(animateFiguren);
+  }
+}
+
+function selectFigur() {
+  const selected = figurenHovered || figurenFocused;
+  if (figurenActive !== selected) {
+    if (figurenActive) figurenActive.link.classList.remove('is-active');
+    figurenActive = selected;
+    if (selected) selected.link.classList.add('is-active');
+  }
+  if (selected) {
+    const point = figurenHovered ? figurenPointer : { x: 500, y: 295 };
+    figurenTarget.x = (point.x - 500) / 600 + selected.dh;
+    figurenTarget.y = (point.y - 50) / 300 + selected.dv;
+    figurenTarget.z = selected.depth;
+    figurenStep = 15;
+  } else {
+    figurenTarget.x = .5 - figurenPointer.x / 1000;
+    figurenTarget.y = .8 - figurenPointer.y / 590;
+    figurenTarget.z = 1;
+    figurenStep = 20;
+  }
+  moveFiguren();
+}
+
+function stopFiguren() {
+  if (figurenFrame !== null) cancelAnimationFrame(figurenFrame);
+  figurenFrame = null;
+  figurenTime = null;
+  if (figurenActive) figurenActive.link.classList.remove('is-active');
+  figurenHovered = null;
+  figurenFocused = null;
+  figurenActive = null;
+  Object.assign(figurenCurrent, { x: 0, y: 0, z: 1 });
+  Object.assign(figurenTarget, figurenCurrent);
+  layoutFiguren();
+}
+
+function initFiguren() {
+  if (figurenEntries.length) return;
+  const config = galleries.figuren;
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'figuren-item';
+    link.href = `#/figuren/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Figuren öffnen`);
+    const image = document.createElement('img');
+    image.alt = '';
+    const dh = (index % 2 ? -1 : 1) * (stackNoise(index * 2.7 + .31, 23) + .5) * .8;
+    const dv = -1 + (stackNoise(index * 3.1 + .47, 71) + .5) * .2;
+    const entry = { link, image, dh, dv, depth: 1 - index * .05 };
+    link.style.zIndex = Math.round(entry.depth * 1000);
+    image.addEventListener('load', layoutFiguren, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      figurenError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.append(image);
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      setFigurenPointer(event);
+      figurenHovered = entry;
+      selectFigur();
+    });
+    link.addEventListener('pointerleave', (event) => {
+      if (figuren.hidden || event.pointerType === 'touch') return;
+      setFigurenPointer(event);
+      if (figurenHovered === entry) figurenHovered = null;
+      selectFigur();
+    });
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      figurenFocused = entry;
+      figurenHovered = null;
+      selectFigur();
+      Object.assign(figurenCurrent, figurenTarget);
+      figuren.scrollLeft = stage.scrollLeft = stageContainer.scrollLeft = 0;
+      figuren.scrollTop = stage.scrollTop = stageContainer.scrollTop = 0;
+      layoutFiguren();
+    });
+    link.addEventListener('blur', () => {
+      if (figurenFocused === entry) figurenFocused = null;
+      if (!figuren.hidden) selectFigur();
+    });
+    figurenEntries.push(entry);
+    figurenItems.append(link);
+  });
+  layoutFiguren();
+}
+
+function setFigurenPointer(event) {
+  const rect = figuren.getBoundingClientRect();
+  figurenPointer = {
+    x: (event.clientX - rect.left) / rect.width * 1000,
+    y: (event.clientY - rect.top) / rect.height * 590,
+  };
+}
+
+figuren.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') return;
+  setFigurenPointer(event);
+  if (!figurenHovered && !figurenFocused) {
+    figurenCurrent.x = figurenTarget.x = .5 - figurenPointer.x / 1000;
+    figurenCurrent.y = figurenTarget.y = .8 - figurenPointer.y / 590;
+    layoutFiguren();
+  }
+});
+
+function zoomFiguren(delta) {
+  figurenCurrent.z = figurenTarget.z = Math.max(.35, Math.min(1, figurenCurrent.z + delta));
+  layoutFiguren();
+}
+
+figuren.addEventListener('wheel', (event) => {
+  if (event.deltaY < 0 ? figurenCurrent.z > .35 : figurenCurrent.z < 1) {
+    event.preventDefault();
+    zoomFiguren(event.deltaY / 8000);
+  }
+}, { passive: false });
+document.querySelectorAll('[data-figuren-zoom]').forEach((button) => {
+  button.addEventListener('click', () => zoomFiguren(Number(button.dataset.figurenZoom) * .1));
+});
+window.addEventListener('keydown', (event) => {
+  if (figuren.hidden || event.altKey || event.ctrlKey || event.metaKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  if (['ArrowUp', 'PageUp', '+', '='].includes(event.key)) zoomFiguren(-.1);
+  else if (['ArrowDown', 'PageDown', '-'].includes(event.key)) zoomFiguren(.1);
+  else return;
+  event.preventDefault();
+});
+reducedMotion.addEventListener('change', () => {
+  if (!figuren.hidden) moveFiguren();
+});
+
+const skulpturenLayout = [
+  [562,257,32], [952,511,25], [589,327,25], [307,306,26], [825,95,47],
+  [19,407,16], [503,440,31], [144,31,25], [600,141,17], [582,142,17],
+  [440,225,46], [304,45,17], [262,45,19], [503,26,39], [343,49,16],
+  [622,467,13], [584,463,13], [677,450,17], [717,437,18],
+];
+
+function showSkulpturenPreview(image) {
+  skulpturenPreview.src = image.src;
+  skulpturenPreview.style.width = `${image.naturalWidth * .9}px`;
+  skulpturenPreview.style.height = `${image.naturalHeight * .9}px`;
+  skulpturenPreview.hidden = false;
+}
+
+function resetSkulpturenPreview() {
+  const link = skulpturen.hidden ? null : skulpturenItems.querySelector('.skulpturen-item:hover, .skulpturen-item:focus-visible');
+  if (link) showSkulpturenPreview(link.querySelector('img'));
+  else skulpturenPreview.hidden = true;
+}
+
+function initSkulpturen() {
+  if (skulpturenItems.children.length) return;
+  const config = galleries.skulpturen;
+  config.files.forEach((file, index) => {
+    const [x, y, scale] = skulpturenLayout[index];
+    const link = document.createElement('a');
+    link.className = 'skulpturen-item';
+    link.href = `#/skulpturen/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Skulpturen öffnen`);
+    link.style.left = `${x}px`;
+    link.style.top = `${y}px`;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.addEventListener('load', () => {
+      link.style.width = `${image.naturalWidth * scale / 100}px`;
+    }, { once: true });
+    image.addEventListener('error', () => {
+      skulpturenError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') showSkulpturenPreview(image);
+    });
+    link.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') resetSkulpturenPreview();
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) showSkulpturenPreview(image);
+    });
+    link.addEventListener('blur', resetSkulpturenPreview);
+    link.append(image);
+    skulpturenItems.append(link);
+  });
+}
+
+function selectRelief(link) {
+  if (link) reliefClipUse.setAttribute('href', `#relief-mask-${link.dataset.index}`);
+  relief.classList.toggle('has-selection', Boolean(link));
+}
+
+function resetReliefSelection() {
+  selectRelief(relief.hidden ? null : reliefGallery.querySelector('.relief-link:hover, .relief-link:focus-visible'));
+}
+
+reliefGallery.querySelectorAll('.relief-link').forEach((link) => {
+  link.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') selectRelief(link);
+  });
+  link.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'touch') resetReliefSelection();
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) selectRelief(link);
+  });
+  link.addEventListener('blur', resetReliefSelection);
+});
+reliefGallery.querySelectorAll('image').forEach((image) => {
+  image.addEventListener('error', () => { reliefError.hidden = false; }, { once: true });
+  image.setAttribute('href', 'assets/backgrounds/relief.jpg');
+});
+
+const fundgrubeEntries = [];
+let fundgrubePending = 0;
+
+function stopFundgrubeAnimations() {
+  [fundgrubeTitle, ...fundgrubeEntries.map(({ link }) => link)].forEach((element) => {
+    element.getAnimations().forEach((animation) => animation.cancel());
+  });
+}
+
+function drawFundgrube() {
+  stopFundgrubeAnimations();
+  const titleX = 200 + Math.random() * 600;
+  const titleY = 120 + Math.random() * 350;
+  fundgrubeTitle.style.left = `${titleX}px`;
+  fundgrubeTitle.style.top = `${titleY}px`;
+  fundgrubeTitle.hidden = false;
+  fundgrube.classList.add('is-ready');
+  if (!reducedMotion.matches) {
+    fundgrubeTitle.animate([
+      { left: `${-Math.random() * 200}px`, top: `${-Math.random() * 100}px`, width: '1500px', height: '800px', opacity: .3 },
+      { left: `${titleX}px`, top: `${titleY}px`, width: '227px', height: '156px', opacity: 1 },
+    ], { duration: 2100, easing: 'ease-in' });
+  }
+  fundgrubeEntries.forEach(({ link, image }) => {
+    const width = image.naturalWidth || 120;
+    const height = image.naturalHeight || 120;
+    const scale = Math.min(120 / width, 120 / height);
+    const scaledWidth = width * scale;
+    const scaledHeight = height * scale;
+    const margin = Math.hypot(scaledWidth, scaledHeight) * .65 + 4;
+    const clampX = (value) => Math.max(margin, Math.min(1000 - margin, value));
+    const clampY = (value) => Math.max(margin, Math.min(590 - margin, value));
+    const startX = clampX(60 + Math.random() * 880);
+    const startY = clampY(60 + Math.random() * 470);
+    let dx = startX - titleX;
+    const dy = startY - titleY;
+    const limitX = 227 / 2 + scaledWidth / 2 + 30;
+    const limitY = 156 / 2 + scaledHeight / 2 + 30;
+    let endX = startX;
+    let endY = startY;
+    if (Math.abs(dx) < limitX && Math.abs(dy) < limitY) {
+      if (!dx && !dy) dx = 1;
+      const ratio = Math.min(dx ? limitX / Math.abs(dx) : Infinity, dy ? limitY / Math.abs(dy) : Infinity);
+      endX = clampX(titleX + dx * ratio);
+      endY = clampY(titleY + dy * ratio);
+    }
+    link.style.width = `${scaledWidth}px`;
+    link.style.height = `${scaledHeight}px`;
+    link.style.left = `${endX}px`;
+    link.style.top = `${endY}px`;
+    link.style.setProperty('--angle', `${(Math.random() - .5) * 30}deg`);
+    if (!reducedMotion.matches && (endX !== startX || endY !== startY)) {
+      link.animate([
+        { left: `${startX}px`, top: `${startY}px` },
+        { left: `${endX}px`, top: `${endY}px` },
+      ], { delay: 1100, duration: 1600, easing: 'ease-in-out', fill: 'backwards' });
+    }
+  });
+}
+
+function initFundgrube() {
+  if (fundgrubeEntries.length) {
+    if (!fundgrubePending) drawFundgrube();
+    return;
+  }
+  const config = galleries.fundgrube;
+  fundgrubePending = config.files.length;
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'fundgrube-item';
+    link.href = `#/fundgrube/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Fundgrube öffnen`);
+    const image = document.createElement('img');
+    image.alt = '';
+    const finished = () => {
+      fundgrubePending -= 1;
+      if (!fundgrubePending && !fundgrube.hidden) drawFundgrube();
+    };
+    image.addEventListener('load', finished, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      fundgrubeError.hidden = false;
+      finished();
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.append(image);
+    fundgrubeItems.append(link);
+    fundgrubeEntries.push({ link, image });
+  });
+}
+
+fundgrubeTitle.addEventListener('click', drawFundgrube);
+menu.querySelector('a[href="#/fundgrube"]').addEventListener('click', (event) => {
+  if (!event.defaultPrevented && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+      !fundgrube.hidden && !fundgrubePending) {
+    drawFundgrube();
+  }
+});
+const fundgrubeTitleImage = fundgrubeTitle.querySelector('img');
+fundgrubeTitleImage.addEventListener('error', () => { fundgrubeError.hidden = false; }, { once: true });
+fundgrubeTitleImage.src = 'assets/original/fundgrube-titel.jpg';
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) stopFundgrubeAnimations();
+});
 
 const zuhausePositions = [
   [783, 0, 80, 60], [863, 0, 130, 165], [783, 60, 80, 105],
