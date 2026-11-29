@@ -1,8 +1,8 @@
 # Projektkontext: Portierung der Flash-Website
 
 Diese Datei bei wesentlichen Entscheidungen, Befunden und Arbeitsschritten
-fortschreiben. Sie beschreibt den aktuellen Prototyp, nicht bereits eine
-vollständige Portierung.
+fortschreiben. Sie beschreibt die Portierung und ihre bekannten Abweichungen
+vom Original.
 
 ## Ziel und Rahmen
 
@@ -21,11 +21,18 @@ vollständige Portierung.
 
 ## Lokale Arbeitsstände
 
-- [Prototyp](prototype/index.html): direkt im Browser öffnen; kein Flash und
-  kein Server erforderlich. [README](prototype/README.md).
-- [Live-Vorschau auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/):
-  wird aus `prototype/` durch `.github/workflows/pages.yml` bei Pushes auf
-  `main` veröffentlicht.
+- Die Website-Quelldateien liegen weiterhin in `prototype/`. Mit
+  `node build.js` wird `dist/` erzeugt; über einen lokalen HTTP-Server kann
+  der Build getestet werden. Anleitung und Testbefehl stehen in der
+  [README](prototype/README.md).
+- [Website auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/):
+  `.github/workflows/pages.yml` testet und baut die Quelldateien und
+  veröffentlicht `dist/` bei Pushes auf `main`.
+- Der Build erzeugt statische Verzeichnisse für alle Seiten und Einzelbilder,
+  damit saubere Pfade direkt und ohne serverseitige Rewrites funktionieren.
+  Die Startseite liegt an der Projektwurzel. JavaScript normalisiert alte
+  `#/`-Links und `index.html` auf die neuen Adressen und übernimmt die
+  Navigation samt Browser-History.
 - [Ruffle-Vorschau](ruffle-preview/README.md): lokale Vergleichsversion des
   Originals, nach Anleitung mit `python3 server.py` starten. Ruffle ist eine
   hilfreiche Referenz, aber nicht notwendigerweise exakt wie Flash Player.
@@ -154,7 +161,7 @@ vollständige Portierung.
   linke Seite. Blättern erfolgt durch Ziehen an der Ecke; eine Lupe zeigt bei
   Mausbewegung einen vergrösserten Ausschnitt.
 
-## Aktueller Prototyp und Asset-Abgleich
+## Aktuelle Website und Asset-Abgleich
 
 - Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik,
   alle fünf Unterseiten von Zur Person sowie Leinwand, Figurative, Abstrakta,

@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Helmut Lechner – Prototyp</title>
+  <title>Helmut Lechner</title>
   <link rel="stylesheet" href="style.css">
+  <script src="gallery-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -45,51 +46,51 @@
   </svg>
   <div class="stage-container">
   <main class="stage" aria-label="Helmut Lechner">
-    <p class="route-error" role="alert" hidden>Diese Seite ist im Prototyp nicht verfügbar.</p>
+    <p class="route-error" role="alert" hidden>Diese Seite ist nicht verfügbar.</p>
     <nav class="menu" aria-label="Hauptnavigation">
       <div class="menu-bar">
-        <a class="menu-item" href="#/start"><span class="menu-label"><span class="menu-text">Startseite</span></span></a>
+        <a class="menu-item" href="./" data-route="start"><span class="menu-label"><span class="menu-text">Startseite</span></span></a>
         <div class="menu-group">
-          <a class="menu-item" href="#/person"><span class="menu-label"><span class="menu-text">Zur Person</span></span></a>
+          <a class="menu-item" href="person/" data-route="person"><span class="menu-label"><span class="menu-text">Zur Person</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <a class="menu-item" href="#/zuhause"><span class="menu-label"><span class="menu-text">Home = Zuhause</span></span></a>
-            <a class="menu-item" href="#/memoriam"><span class="menu-label"><span class="menu-text">IN MEMORIAM</span></span></a>
-            <a class="menu-item" href="#/ausstellungen"><span class="menu-label"><span class="menu-text">Ausstellungen</span></span></a>
-            <a class="menu-item" href="#/katalog"><span class="menu-label"><span class="menu-text">Katalog</span></span></a>
-            <a class="menu-item" href="#/kontakt"><span class="menu-label"><span class="menu-text">Kontakt</span></span></a>
+            <a class="menu-item" href="zuhause/" data-route="zuhause"><span class="menu-label"><span class="menu-text">Home = Zuhause</span></span></a>
+            <a class="menu-item" href="memoriam/" data-route="memoriam"><span class="menu-label"><span class="menu-text">IN MEMORIAM</span></span></a>
+            <a class="menu-item" href="ausstellungen/" data-route="ausstellungen"><span class="menu-label"><span class="menu-text">Ausstellungen</span></span></a>
+            <a class="menu-item" href="katalog/" data-route="katalog"><span class="menu-label"><span class="menu-text">Katalog</span></span></a>
+            <a class="menu-item" href="kontakt/" data-route="kontakt"><span class="menu-label"><span class="menu-text">Kontakt</span></span></a>
           </div>
         </div>
         <div class="menu-group">
-          <a class="menu-item" href="#/malerei"><span class="menu-label"><span class="menu-text">Malerei</span></span></a>
+          <a class="menu-item" href="malerei/" data-route="malerei"><span class="menu-label"><span class="menu-text">Malerei</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <a class="menu-item" href="#/leinwand"><span class="menu-label"><span class="menu-text">Leinwand</span></span></a>
-            <a class="menu-item" href="#/figurative"><span class="menu-label"><span class="menu-text">Figurative</span></span></a>
-            <a class="menu-item" href="#/abstrakta"><span class="menu-label"><span class="menu-text">Abstrakta</span></span></a>
-            <a class="menu-item" href="#/akt"><span class="menu-label"><span class="menu-text">Akt</span></span></a>
-            <a class="menu-item" href="#/miniaturen"><span class="menu-label"><span class="menu-text">Miniaturen</span></span></a>
+            <a class="menu-item" href="leinwand/" data-route="leinwand"><span class="menu-label"><span class="menu-text">Leinwand</span></span></a>
+            <a class="menu-item" href="figurative/" data-route="figurative"><span class="menu-label"><span class="menu-text">Figurative</span></span></a>
+            <a class="menu-item" href="abstrakta/" data-route="abstrakta"><span class="menu-label"><span class="menu-text">Abstrakta</span></span></a>
+            <a class="menu-item" href="akt/" data-route="akt"><span class="menu-label"><span class="menu-text">Akt</span></span></a>
+            <a class="menu-item" href="miniaturen/" data-route="miniaturen"><span class="menu-label"><span class="menu-text">Miniaturen</span></span></a>
           </div>
         </div>
         <div class="menu-group">
-          <a class="menu-item" href="#/grafik"><span class="menu-label"><span class="menu-text">Grafik</span></span></a>
+          <a class="menu-item" href="grafik/" data-route="grafik"><span class="menu-label"><span class="menu-text">Grafik</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <a class="menu-item" href="#/tusche"><span class="menu-label"><span class="menu-text">Tusche</span></span></a>
-            <a class="menu-item" href="#/kreide"><span class="menu-label"><span class="menu-text">Kreide</span></span></a>
-            <a class="menu-item" href="#/studien"><span class="menu-label"><span class="menu-text">Studien</span></span></a>
-            <a class="menu-item" href="#/portraits"><span class="menu-label"><span class="menu-text">Portraits</span></span></a>
-            <a class="menu-item" href="#/drucke"><span class="menu-label"><span class="menu-text">Drucke</span></span></a>
+            <a class="menu-item" href="tusche/" data-route="tusche"><span class="menu-label"><span class="menu-text">Tusche</span></span></a>
+            <a class="menu-item" href="kreide/" data-route="kreide"><span class="menu-label"><span class="menu-text">Kreide</span></span></a>
+            <a class="menu-item" href="studien/" data-route="studien"><span class="menu-label"><span class="menu-text">Studien</span></span></a>
+            <a class="menu-item" href="portraits/" data-route="portraits"><span class="menu-label"><span class="menu-text">Portraits</span></span></a>
+            <a class="menu-item" href="drucke/" data-route="drucke"><span class="menu-label"><span class="menu-text">Drucke</span></span></a>
           </div>
         </div>
         <div class="menu-group">
-          <a class="menu-item" href="#/plastik"><span class="menu-label"><span class="menu-text">Plastik</span></span></a>
+          <a class="menu-item" href="plastik/" data-route="plastik"><span class="menu-label"><span class="menu-text">Plastik</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <a class="menu-item" href="#/figuren"><span class="menu-label"><span class="menu-text">Figuren</span></span></a>
-            <a class="menu-item" href="#/skulpturen"><span class="menu-label"><span class="menu-text">Skulpturen</span></span></a>
-            <a class="menu-item" href="#/relief"><span class="menu-label"><span class="menu-text">Relief</span></span></a>
-            <a class="menu-item" href="#/fundgrube"><span class="menu-label"><span class="menu-text">Fundgrube</span></span></a>
+            <a class="menu-item" href="figuren/" data-route="figuren"><span class="menu-label"><span class="menu-text">Figuren</span></span></a>
+            <a class="menu-item" href="skulpturen/" data-route="skulpturen"><span class="menu-label"><span class="menu-text">Skulpturen</span></span></a>
+            <a class="menu-item" href="relief/" data-route="relief"><span class="menu-label"><span class="menu-text">Relief</span></span></a>
+            <a class="menu-item" href="fundgrube/" data-route="fundgrube"><span class="menu-label"><span class="menu-text">Fundgrube</span></span></a>
           </div>
         </div>
       </div>
@@ -98,25 +99,25 @@
     <section class="page home" data-page="start" aria-label="Startseite">
       <div class="home-art" aria-hidden="true"></div>
       <div class="home-tiles">
-        <a class="home-tile" href="#/person" aria-label="Zur Person">
+        <a class="home-tile" href="person/" data-route="person" aria-label="Zur Person">
           <img class="home-thumbnail" src="assets/navigation/zurperson_btn2.png" alt="">
           <img class="tile-frame" src="assets/original/start-rahmen-person.svg" alt="">
           <img class="tile-label" src="assets/original/start-titel-person.svg" alt="">
           <span class="visually-hidden">Zur Person</span>
         </a>
-        <a class="home-tile" href="#/malerei" aria-label="Malerei">
+        <a class="home-tile" href="malerei/" data-route="malerei" aria-label="Malerei">
           <img class="home-thumbnail" src="assets/navigation/malerei_btn2.png" alt="">
           <img class="tile-frame" src="assets/original/start-rahmen-malerei.svg" alt="">
           <img class="tile-label" src="assets/original/start-titel-malerei.svg" alt="">
           <span class="visually-hidden">Malerei</span>
         </a>
-        <a class="home-tile" href="#/grafik" aria-label="Grafik">
+        <a class="home-tile" href="grafik/" data-route="grafik" aria-label="Grafik">
           <img class="home-thumbnail" src="assets/navigation/gafik_btn2.png" alt="">
           <img class="tile-frame" src="assets/original/start-rahmen-grafik.svg" alt="">
           <img class="tile-label" src="assets/original/start-titel-grafik.svg" alt="">
           <span class="visually-hidden">Grafik</span>
         </a>
-        <a class="home-tile" href="#/plastik" aria-label="Plastik">
+        <a class="home-tile" href="plastik/" data-route="plastik" aria-label="Plastik">
           <img class="home-thumbnail" src="assets/navigation/plastik_btn2.png" alt="">
           <img class="tile-frame" src="assets/original/start-rahmen-plastik.svg" alt="">
           <img class="tile-label" src="assets/original/start-titel-plastik.svg" alt="">
@@ -158,11 +159,11 @@
         Unser Großvater war ein sehr intellektueller Mensch. Wir werden es immer bedauern, daß er sterben mußte bevor wir ihm adäquate Gesprächspartner sein konnten. Wir hätten ihn so vieles zu fragen... So bleibt uns nur sein Werk, um etwas über ihn und sein Leben zu erfahren – doch das ist ein reiches Erbe. Wir hoffe sehr, daß seine Kunst auch Ihnen etwas zu sagen hat.</p>
       </div>
       <div class="person-links" aria-label="Weitere Bereiche zur Person">
-        <a class="person-link" href="#/zuhause" style="--x:50px;--y:349px"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></a>
-        <a class="person-link" href="#/memoriam" style="--x:49px;--y:389px"><img src="assets/original/person-22.svg" alt="In Memoriam"></a>
-        <a class="person-link" href="#/ausstellungen" style="--x:50px;--y:428px"><img src="assets/original/person-30.svg" alt="Ausstellungen"></a>
-        <a class="person-link" href="#/katalog" style="--x:52px;--y:467px"><img src="assets/original/person-24.svg" alt="Katalog"></a>
-        <a class="person-link" href="#/kontakt" style="--x:56px;--y:506px"><img src="assets/original/person-26.svg" alt="Kontakt"></a>
+        <a class="person-link" href="zuhause/" data-route="zuhause" style="--x:50px;--y:349px"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></a>
+        <a class="person-link" href="memoriam/" data-route="memoriam" style="--x:49px;--y:389px"><img src="assets/original/person-22.svg" alt="In Memoriam"></a>
+        <a class="person-link" href="ausstellungen/" data-route="ausstellungen" style="--x:50px;--y:428px"><img src="assets/original/person-30.svg" alt="Ausstellungen"></a>
+        <a class="person-link" href="katalog/" data-route="katalog" style="--x:52px;--y:467px"><img src="assets/original/person-24.svg" alt="Katalog"></a>
+        <a class="person-link" href="kontakt/" data-route="kontakt" style="--x:56px;--y:506px"><img src="assets/original/person-26.svg" alt="Kontakt"></a>
       </div>
     </section>
 
@@ -220,11 +221,11 @@
       <img class="painting-intro" src="assets/original/malerei-intro.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">Helmut Lechners malerisches Schaffen zeichnet sich aus durch eine grosse Vielfalt an Maltechniken, Formaten, Farben und Stilen, wobei der Übergang zum zeichnerischen oft fliessend ist. Unter der Überschrift &quot;Malerei&quot; haben wir daher eine Auswahl seiner bunteren und eher grossformatigen Werke zusammengestellt.</p>
       <div class="painting-tiles" aria-label="Malerei-Galerien">
-        <a class="painting-tile" href="#/abstrakta" aria-label="Abstrakta"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></a>
-        <a class="painting-tile painting-tile-original" href="#/leinwand" aria-label="Leinwand"><img class="tile-frame" src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
-        <a class="painting-tile" href="#/akt" aria-label="Akt"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></a>
-        <a class="painting-tile" href="#/miniaturen" aria-label="Miniaturen"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></a>
-        <a class="painting-tile" href="#/figurative" aria-label="Figurative"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></a>
+        <a class="painting-tile" href="abstrakta/" data-route="abstrakta" aria-label="Abstrakta"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></a>
+        <a class="painting-tile painting-tile-original" href="leinwand/" data-route="leinwand" aria-label="Leinwand"><img class="tile-frame" src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
+        <a class="painting-tile" href="akt/" data-route="akt" aria-label="Akt"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></a>
+        <a class="painting-tile" href="miniaturen/" data-route="miniaturen" aria-label="Miniaturen"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></a>
+        <a class="painting-tile" href="figurative/" data-route="figurative" aria-label="Figurative"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></a>
       </div>
     </section>
 
@@ -232,11 +233,11 @@
       <img class="graphic-intro" src="assets/original/grafik-26.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">In Helmut Lechners ehemaligem Atelier stapeln sich Zeichnungen aller Arten, Skizzen, Studien, Kritzeleien, sowie mehrere tausend Linoldrucke. Kein Wunder dass er selbst sich gerne als Grafiker bezeichente.</p>
       <div class="graphic-tiles" aria-label="Grafik-Galerien">
-        <a class="graphic-tile" href="#/studien" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" aria-label="Studien"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></a>
-        <a class="graphic-tile" href="#/drucke" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" aria-label="Drucke"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></a>
-        <a class="graphic-tile" href="#/tusche" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" aria-label="Tusche"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></a>
-        <a class="graphic-tile" href="#/kreide" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" aria-label="Kreide"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></a>
-        <a class="graphic-tile" href="#/portraits" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" aria-label="Portraits"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></a>
+        <a class="graphic-tile" href="studien/" data-route="studien" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" aria-label="Studien"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></a>
+        <a class="graphic-tile" href="drucke/" data-route="drucke" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" aria-label="Drucke"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></a>
+        <a class="graphic-tile" href="tusche/" data-route="tusche" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" aria-label="Tusche"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></a>
+        <a class="graphic-tile" href="kreide/" data-route="kreide" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" aria-label="Kreide"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></a>
+        <a class="graphic-tile" href="portraits/" data-route="portraits" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" aria-label="Portraits"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></a>
       </div>
     </section>
 
@@ -274,10 +275,10 @@
     <section class="page sculpture" data-page="plastik" aria-label="Plastik" hidden>
       <p class="visually-hidden">Aufgrund seiner Kriegsverletzungen fehlten Helmut Lechner die körperlichen Voraussetzungen für viele bildhauerische Techniken. Umso erstaunlicher scheint es, wie die hier versammelten Skulpturen mithilfe der verbleibenden vier Finger entstehen konnten.</p>
       <div class="sculpture-tiles" aria-label="Plastik-Galerien">
-        <a class="sculpture-tile" href="#/fundgrube" style="--x:294px;--y:497px;--lx:-148px;--ly:-36px" aria-label="Fundgrube"><img src="assets/categories/plastik-7.png" alt=""><img class="sculpture-label" src="assets/original/plastik-26.svg" alt=""></a>
-        <a class="sculpture-tile" href="#/relief" style="--x:373px;--y:477px;--lx:21px;--ly:-58px" aria-label="Relief"><img src="assets/categories/plastik-10.png" alt=""><img class="sculpture-label" src="assets/original/plastik-24.svg" alt=""></a>
-        <a class="sculpture-tile" href="#/skulpturen" style="--x:361px;--y:450px;--lx:-84px;--ly:-54px" aria-label="Skulpturen"><img src="assets/categories/plastik-13.png" alt=""><img class="sculpture-label" src="assets/original/plastik-22.svg" alt=""></a>
-        <a class="sculpture-tile" href="#/figuren" style="--x:425px;--y:500px;--lx:24px;--ly:-50px" aria-label="Figuren"><img src="assets/categories/plastik-16.png" alt=""><img class="sculpture-label" src="assets/original/plastik-20.svg" alt=""></a>
+        <a class="sculpture-tile" href="fundgrube/" data-route="fundgrube" style="--x:294px;--y:497px;--lx:-148px;--ly:-36px" aria-label="Fundgrube"><img src="assets/categories/plastik-7.png" alt=""><img class="sculpture-label" src="assets/original/plastik-26.svg" alt=""></a>
+        <a class="sculpture-tile" href="relief/" data-route="relief" style="--x:373px;--y:477px;--lx:21px;--ly:-58px" aria-label="Relief"><img src="assets/categories/plastik-10.png" alt=""><img class="sculpture-label" src="assets/original/plastik-24.svg" alt=""></a>
+        <a class="sculpture-tile" href="skulpturen/" data-route="skulpturen" style="--x:361px;--y:450px;--lx:-84px;--ly:-54px" aria-label="Skulpturen"><img src="assets/categories/plastik-13.png" alt=""><img class="sculpture-label" src="assets/original/plastik-22.svg" alt=""></a>
+        <a class="sculpture-tile" href="figuren/" data-route="figuren" style="--x:425px;--y:500px;--lx:24px;--ly:-50px" aria-label="Figuren"><img src="assets/categories/plastik-16.png" alt=""><img class="sculpture-label" src="assets/original/plastik-20.svg" alt=""></a>
       </div>
     </section>
 
@@ -323,19 +324,19 @@
         </defs>
         <image class="relief-background" width="1000" height="590"></image>
         <image class="relief-selected" width="1000" height="590" clip-path="url(#relief-selected-clip)"></image>
-        <a class="relief-link" href="#/relief/1" data-index="1" aria-label="Bild 1 aus Relief öffnen"><use href="#relief-mask-1"></use></a>
-        <a class="relief-link" href="#/relief/2" data-index="2" aria-label="Bild 2 aus Relief öffnen"><use href="#relief-mask-2"></use></a>
-        <a class="relief-link" href="#/relief/3" data-index="3" aria-label="Bild 3 aus Relief öffnen"><use href="#relief-mask-3"></use></a>
-        <a class="relief-link" href="#/relief/4" data-index="4" aria-label="Bild 4 aus Relief öffnen"><use href="#relief-mask-4"></use></a>
-        <a class="relief-link" href="#/relief/5" data-index="5" aria-label="Bild 5 aus Relief öffnen"><use href="#relief-mask-5"></use></a>
-        <a class="relief-link" href="#/relief/6" data-index="6" aria-label="Bild 6 aus Relief öffnen"><use href="#relief-mask-6"></use></a>
-        <a class="relief-link" href="#/relief/7" data-index="7" aria-label="Bild 7 aus Relief öffnen"><use href="#relief-mask-7"></use></a>
-        <a class="relief-link" href="#/relief/8" data-index="8" aria-label="Bild 8 aus Relief öffnen"><use href="#relief-mask-8"></use></a>
-        <a class="relief-link" href="#/relief/9" data-index="9" aria-label="Bild 9 aus Relief öffnen"><use href="#relief-mask-9"></use></a>
-        <a class="relief-link" href="#/relief/10" data-index="10" aria-label="Bild 10 aus Relief öffnen"><use href="#relief-mask-10"></use></a>
-        <a class="relief-link" href="#/relief/11" data-index="11" aria-label="Bild 11 aus Relief öffnen"><use href="#relief-mask-11"></use></a>
-        <a class="relief-link" href="#/relief/12" data-index="12" aria-label="Bild 12 aus Relief öffnen"><use href="#relief-mask-12"></use></a>
-        <a class="relief-link" href="#/relief/13" data-index="13" aria-label="Bild 13 aus Relief öffnen"><use href="#relief-mask-13"></use></a>
+        <a class="relief-link" href="relief/1/" data-route="relief/1" data-index="1" aria-label="Bild 1 aus Relief öffnen"><use href="#relief-mask-1"></use></a>
+        <a class="relief-link" href="relief/2/" data-route="relief/2" data-index="2" aria-label="Bild 2 aus Relief öffnen"><use href="#relief-mask-2"></use></a>
+        <a class="relief-link" href="relief/3/" data-route="relief/3" data-index="3" aria-label="Bild 3 aus Relief öffnen"><use href="#relief-mask-3"></use></a>
+        <a class="relief-link" href="relief/4/" data-route="relief/4" data-index="4" aria-label="Bild 4 aus Relief öffnen"><use href="#relief-mask-4"></use></a>
+        <a class="relief-link" href="relief/5/" data-route="relief/5" data-index="5" aria-label="Bild 5 aus Relief öffnen"><use href="#relief-mask-5"></use></a>
+        <a class="relief-link" href="relief/6/" data-route="relief/6" data-index="6" aria-label="Bild 6 aus Relief öffnen"><use href="#relief-mask-6"></use></a>
+        <a class="relief-link" href="relief/7/" data-route="relief/7" data-index="7" aria-label="Bild 7 aus Relief öffnen"><use href="#relief-mask-7"></use></a>
+        <a class="relief-link" href="relief/8/" data-route="relief/8" data-index="8" aria-label="Bild 8 aus Relief öffnen"><use href="#relief-mask-8"></use></a>
+        <a class="relief-link" href="relief/9/" data-route="relief/9" data-index="9" aria-label="Bild 9 aus Relief öffnen"><use href="#relief-mask-9"></use></a>
+        <a class="relief-link" href="relief/10/" data-route="relief/10" data-index="10" aria-label="Bild 10 aus Relief öffnen"><use href="#relief-mask-10"></use></a>
+        <a class="relief-link" href="relief/11/" data-route="relief/11" data-index="11" aria-label="Bild 11 aus Relief öffnen"><use href="#relief-mask-11"></use></a>
+        <a class="relief-link" href="relief/12/" data-route="relief/12" data-index="12" aria-label="Bild 12 aus Relief öffnen"><use href="#relief-mask-12"></use></a>
+        <a class="relief-link" href="relief/13/" data-route="relief/13" data-index="13" aria-label="Bild 13 aus Relief öffnen"><use href="#relief-mask-13"></use></a>
       </svg>
       <p class="relief-error" role="alert" hidden>Das Galeriebild konnte nicht geladen werden.</p>
     </section>
@@ -401,8 +402,8 @@
         <button type="button" id="pause" class="viewer-pause" aria-label="Diashow anhalten" title="Diashow anhalten"></button>
         <button type="button" id="play" class="viewer-play" aria-label="Diashow starten" title="Diashow starten" aria-pressed="false"></button>
         <button type="button" id="next" class="viewer-next" aria-label="Nächstes Bild" title="Nächstes Bild"></button>
-        <a class="viewer-back" href="#/leinwand" aria-label="Zurück zur Galerie" title="Zurück zur Galerie"></a>
-        <a class="viewer-home" href="#/start" aria-label="Zur Startseite" title="Zur Startseite"></a>
+        <a class="viewer-back" href="leinwand/" data-route="leinwand" aria-label="Zurück zur Galerie" title="Zurück zur Galerie"></a>
+        <a class="viewer-home" href="./" data-route="start" aria-label="Zur Startseite" title="Zur Startseite"></a>
         <span id="image-count" class="visually-hidden" aria-live="polite"></span>
       </div>
     </section>

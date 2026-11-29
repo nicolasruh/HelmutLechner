@@ -83,86 +83,77 @@ const katalogHint = document.querySelector('.katalog-hint');
 const katalogCount = document.querySelector('.katalog-count');
 const katalogError = document.querySelector('.katalog-error');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const numbers = [...Array.from({ length: 18 }, (_, i) => i + 1), 20, 19, ...Array.from({ length: 17 }, (_, i) => i + 21)];
-const files = numbers.map((number) => `Leinwand${String(number).padStart(3, '0')}.jpg`);
-const galleries = {
-  leinwand: { title: 'Leinwand', path: 'assets/leinwand', files },
-  figurative: {
-    title: 'Figurative',
-    path: 'assets/figurative',
-    files: Array.from({ length: 56 }, (_, i) => `Figurative${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  abstrakta: {
-    title: 'Abstrakta',
-    path: 'assets/abstrakta',
-    files: Array.from({ length: 42 }, (_, i) => `Abstrakta${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  akt: {
-    title: 'Akt',
-    path: 'assets/akt',
-    files: Array.from({ length: 15 }, (_, i) => `Akt${i + 1}.jpg`),
-  },
-  miniaturen: {
-    title: 'Miniaturen',
-    path: 'assets/miniaturen',
-    files: Array.from({ length: 72 }, (_, i) => `Miniaturen${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  tusche: {
-    title: 'Tusche',
-    path: 'assets/tusche',
-    files: Array.from({ length: 45 }, (_, i) => `Tusche${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  kreide: {
-    title: 'Kreide',
-    path: 'assets/kreide',
-    files: Array.from({ length: 28 }, (_, i) => `Kreide${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  studien: {
-    title: 'Studien',
-    path: 'assets/studien',
-    files: Array.from({ length: 28 }, (_, i) => `Studien${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  portraits: {
-    title: 'Portraits',
-    path: 'assets/portraits',
-    files: Array.from({ length: 17 }, (_, i) => `Portraits${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  drucke: {
-    title: 'Drucke',
-    path: 'assets/drucke',
-    files: [
-      ...Array.from({ length: 43 }, (_, i) => i + 1),
-      ...Array.from({ length: 18 }, (_, i) => i + 56),
-      ...Array.from({ length: 12 }, (_, i) => i + 44),
-    ].map((number) => `Druck${String(number).padStart(3, '0')}.jpg`),
-  },
-  figuren: {
-    title: 'Figuren',
-    path: 'assets/figuren',
-    files: Array.from({ length: 14 }, (_, i) => `Figuren${String(i + 1).padStart(3, '0')}.png`),
-  },
-  skulpturen: {
-    title: 'Skulpturen',
-    path: 'assets/skulpturen',
-    files: Array.from({ length: 19 }, (_, i) => `Plastik${String(i + 1).padStart(3, '0')}.png`),
-  },
-  relief: {
-    title: 'Relief',
-    path: 'assets/relief',
-    files: Array.from({ length: 13 }, (_, i) => `Relief${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  fundgrube: {
-    title: 'Fundgrube',
-    path: 'assets/fundgrube',
-    files: Array.from({ length: 51 }, (_, i) => `Fundgrube${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-  zuhause: {
-    title: 'Home = Zuhause',
-    path: 'assets/zuhause',
-    thumbnailPath: 'assets/zuhause',
-    files: Array.from({ length: 10 }, (_, i) => `pic${String(i + 1).padStart(3, '0')}.jpg`),
-  },
-};
+const siteRoot = new URL('.', document.currentScript.src);
+
+function routeUrl(route) {
+  return new URL(route && route !== 'start' ? `${route}/` : '.', siteRoot).href;
+}
+
+function assetUrl(path) {
+  return new URL(path, siteRoot).href;
+}
+
+function setRoute(link, route) {
+  link.dataset.route = route;
+  link.setAttribute('href', routeUrl(route));
+}
+
+document.querySelectorAll('[src], [href]').forEach((element) => {
+  const attribute = element.hasAttribute('src') ? 'src' : 'href';
+  const value = element.getAttribute(attribute);
+  if (/^(?:\.\.?\/)*assets\//.test(value)) {
+    element.setAttribute(attribute, new URL(value, location.href).href);
+  }
+});
+document.querySelectorAll('a[data-route]').forEach((link) => {
+  setRoute(link, link.dataset.route);
+});
+Object.values(galleries).forEach((config) => {
+  config.path = assetUrl(config.path);
+  if (config.thumbnailPath) config.thumbnailPath = assetUrl(config.thumbnailPath);
+});
+
+function routeParts() {
+  const path = location.pathname.slice(siteRoot.pathname.length).replace(/(?:^|\/)index\.html$/, '');
+  return path.split('/').filter(Boolean);
+}
+
+function normalizeLocation() {
+  const hashRoute = location.hash.slice(1).replace(/^\/+|\/+$/g, '');
+  const hashPage = hashRoute.split('/')[0];
+  if (location.hash.startsWith('#/') ||
+      (location.hash && (hashPage === 'start' || pageRoutes.includes(hashPage) || Object.hasOwn(galleries, hashPage)))) {
+    let route = hashRoute;
+    if (/^[a-z0-9/-]*$/i.test(route)) {
+      const parts = route.split('/');
+      const gallery = Object.hasOwn(galleries, parts[0]) ? galleries[parts[0]] : null;
+      const number = Number(parts[1]);
+      if (gallery && parts.length === 2 && Number.isInteger(number) && number >= 1 && number <= gallery.files.length) {
+        route = `${parts[0]}/${number}`;
+      }
+      history.replaceState(null, '', `${routeUrl(route)}${location.search}`);
+    }
+  } else if (location.pathname.endsWith('/index.html')) {
+    const path = location.pathname.slice(0, -'index.html'.length);
+    history.replaceState(null, '', `${path}${location.search}${location.hash}`);
+  }
+}
+
+function navigate(route) {
+  const target = routeUrl(route);
+  if (location.href === target) return;
+  history.pushState(null, '', target);
+  render();
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[data-route]') : null;
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      link.hasAttribute('download') || (link.getAttribute('target') && link.getAttribute('target') !== '_self')) return;
+  event.preventDefault();
+  navigate(link.dataset.route);
+});
 let currentIndex = 0;
 let viewerGallery = null;
 let viewerFilters = [];
@@ -268,8 +259,8 @@ files.forEach((file, index) => {
     <svg class="gallery-string" viewBox="0 0 110 ${top + 6}" width="110" height="${top + 6}" aria-hidden="true">
       <path d="M 55 0 Q 55.7 ${top / 2} 55 ${top}" />
     </svg>
-    <a href="#/leinwand/${index + 1}" style="top: ${top}px" aria-label="Bild ${index + 1} öffnen">
-      <img src="assets/leinwand/Thumbs/${file}" alt="" loading="lazy">
+    <a href="${routeUrl(`leinwand/${index + 1}`)}" data-route="leinwand/${index + 1}" style="top: ${top}px" aria-label="Bild ${index + 1} öffnen">
+      <img src="${assetUrl(`assets/leinwand/Thumbs/${file}`)}" alt="" loading="lazy">
     </a>`;
   addGallerySwing(item.querySelector('a'), item.querySelector('.gallery-string path'), top);
   item.querySelector('img').addEventListener('error', (event) => {
@@ -287,12 +278,12 @@ function configureViewer(key) {
   viewerFilters = [];
   viewerThumbnails.replaceChildren();
   viewerThumbnails.style.setProperty('--stack-step', `${Math.min(11, 410 / (config.files.length - 1))}px`);
-  document.querySelector('.viewer-back').href = `#/${key}`;
+  setRoute(document.querySelector('.viewer-back'), key);
   const thumbnailPath = config.thumbnailPath || `${config.path}/Thumbs`;
 
   config.files.forEach((file, index) => {
     const thumbnail = document.createElement('a');
-    thumbnail.href = `#/${key}/${index + 1}`;
+    setRoute(thumbnail, `${key}/${index + 1}`);
     thumbnail.setAttribute('aria-label', `Bild ${index + 1} anzeigen`);
     thumbnail.style.setProperty('--stack-offset', `${stackNoise(index / 5 + .31, 23) * 28 + stackNoise(index / 2.5 + .47, 71) * 8}px`);
     const filter = stackFilterTemplate.cloneNode(true);
@@ -368,17 +359,17 @@ function stopSlideshow() {
 }
 
 function changeImage(offset) {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const parts = routeParts();
   const number = Number(parts[1]);
   const config = Object.hasOwn(galleries, parts[0]) ? galleries[parts[0]] : null;
   if (!config || parts.length !== 2 ||
       !Number.isInteger(number) || number < 1 || number > config.files.length) return;
   currentIndex = (number - 1 + offset + config.files.length) % config.files.length;
-  location.hash = `#/${parts[0]}/${currentIndex + 1}`;
+  navigate(`${parts[0]}/${currentIndex + 1}`);
 }
 
 function render() {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const parts = routeParts();
   let page = parts[0] || 'start';
   let valid = true;
   const galleryKey = Object.hasOwn(galleries, page) ? page : null;
@@ -390,7 +381,7 @@ function render() {
     } else {
       valid = false;
     }
-  } else if (!['start', 'person', 'malerei', 'grafik', 'plastik', 'memoriam', 'ausstellungen', 'katalog', 'kontakt', ...Object.keys(galleries)].includes(page) || parts.length > 1) {
+  } else if (!['start', ...pageRoutes, ...Object.keys(galleries)].includes(page) || parts.length > 1) {
     valid = false;
   }
 
@@ -686,7 +677,7 @@ function initFigurative() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'figurative-item';
-    link.href = `#/figurative/${index + 1}`;
+    setRoute(link, `figurative/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Figurative öffnen`);
     const image = document.createElement('img');
     image.alt = '';
@@ -800,7 +791,7 @@ function initAbstrakta() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'abstrakta-item';
-    link.href = `#/abstrakta/${index + 1}`;
+    setRoute(link, `abstrakta/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Abstrakta öffnen`);
     const image = document.createElement('img');
     image.alt = '';
@@ -908,7 +899,7 @@ function initMiniaturen() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'miniaturen-item';
-    link.href = `#/miniaturen/${index + 1}`;
+    setRoute(link, `miniaturen/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Miniaturen öffnen`);
     link.style.left = `${10 + index * 20}px`;
     link.style.top = `${25 + stackNoise(index / 8 + .31, 23) * 5}px`;
@@ -1043,7 +1034,7 @@ aktRegions.forEach(({ hit, frame, color }, index) => {
   const [frameX, frameY, frameWidth, frameHeight] = frame;
   const link = document.createElement('a');
   link.className = 'akt-item';
-  link.href = `#/akt/${index + 1}`;
+  setRoute(link, `akt/${index + 1}`);
   link.setAttribute('aria-label', `Bild ${index + 1} aus Akt öffnen`);
   link.dataset.color = color;
   link.style.left = `${x}px`;
@@ -1076,7 +1067,7 @@ aktRegions.forEach(({ hit, frame, color }, index) => {
   aktItems.append(link);
 });
 aktBackground.addEventListener('error', () => { aktError.hidden = false; });
-aktBackground.src = 'assets/backgrounds/aktgallerie.jpg';
+aktBackground.src = assetUrl('assets/backgrounds/aktgallerie.jpg');
 
 const tuscheItems = [];
 let tuscheSelection = null;
@@ -1134,7 +1125,7 @@ function initTusche() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'tusche-item';
-    link.href = `#/tusche/${index + 1}`;
+    setRoute(link, `tusche/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Tusche öffnen`);
     const image = document.createElement('img');
     image.alt = '';
@@ -1177,7 +1168,7 @@ function initKreide() {
     const rowY = rows[Math.floor(index / 7)];
     const link = document.createElement('a');
     link.className = 'kreide-item';
-    link.href = `#/kreide/${index + 1}`;
+    setRoute(link, `kreide/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Kreide öffnen`);
     link.style.left = `${155 + index % 7 * 740 / 7}px`;
     link.style.top = `${rowY}px`;
@@ -1225,7 +1216,7 @@ function initStudien() {
     const [x, y, scale, alpha] = studienLayout[index];
     const link = document.createElement('a');
     link.className = 'studien-item';
-    link.href = `#/studien/${index + 1}`;
+    setRoute(link, `studien/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Studien öffnen`);
     link.style.setProperty('--x', `${x}px`);
     link.style.setProperty('--y', `${y}px`);
@@ -1292,7 +1283,7 @@ function initPortraits() {
 
     const link = document.createElement('a');
     link.className = 'portraits-item';
-    link.href = `#/portraits/${index + 1}`;
+    setRoute(link, `portraits/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Portraits öffnen`);
     link.style.left = `${portraitsPositions[index][0]}px`;
     link.style.top = `${portraitsPositions[index][1]}px`;
@@ -1411,7 +1402,7 @@ function initDrucke() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'drucke-item';
-    link.href = `#/drucke/${index + 1}`;
+    setRoute(link, `drucke/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Drucke öffnen`);
     link.style.zIndex = index + 1;
     const image = document.createElement('img');
@@ -1632,7 +1623,7 @@ function initFiguren() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'figuren-item';
-    link.href = `#/figuren/${index + 1}`;
+    setRoute(link, `figuren/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Figuren öffnen`);
     const image = document.createElement('img');
     image.alt = '';
@@ -1750,7 +1741,7 @@ function initSkulpturen() {
     const [x, y, scale] = skulpturenLayout[index];
     const link = document.createElement('a');
     link.className = 'skulpturen-item';
-    link.href = `#/skulpturen/${index + 1}`;
+    setRoute(link, `skulpturen/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Skulpturen öffnen`);
     link.style.left = `${x}px`;
     link.style.top = `${y}px`;
@@ -1801,7 +1792,7 @@ reliefGallery.querySelectorAll('.relief-link').forEach((link) => {
 });
 reliefGallery.querySelectorAll('image').forEach((image) => {
   image.addEventListener('error', () => { reliefError.hidden = false; }, { once: true });
-  image.setAttribute('href', 'assets/backgrounds/relief.jpg');
+  image.setAttribute('href', assetUrl('assets/backgrounds/relief.jpg'));
 });
 
 const fundgrubeEntries = [];
@@ -1874,7 +1865,7 @@ function initFundgrube() {
   config.files.forEach((file, index) => {
     const link = document.createElement('a');
     link.className = 'fundgrube-item';
-    link.href = `#/fundgrube/${index + 1}`;
+    setRoute(link, `fundgrube/${index + 1}`);
     link.setAttribute('aria-label', `Bild ${index + 1} aus Fundgrube öffnen`);
     const image = document.createElement('img');
     image.alt = '';
@@ -1896,7 +1887,7 @@ function initFundgrube() {
 }
 
 fundgrubeTitle.addEventListener('click', drawFundgrube);
-menu.querySelector('a[href="#/fundgrube"]').addEventListener('click', (event) => {
+menu.querySelector('a[data-route="fundgrube"]').addEventListener('click', (event) => {
   if (!event.defaultPrevented && event.button === 0 &&
       !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
       !fundgrube.hidden && !fundgrubePending) {
@@ -1905,7 +1896,7 @@ menu.querySelector('a[href="#/fundgrube"]').addEventListener('click', (event) =>
 });
 const fundgrubeTitleImage = fundgrubeTitle.querySelector('img');
 fundgrubeTitleImage.addEventListener('error', () => { fundgrubeError.hidden = false; }, { once: true });
-fundgrubeTitleImage.src = 'assets/original/fundgrube-titel.jpg';
+fundgrubeTitleImage.src = assetUrl('assets/original/fundgrube-titel.jpg');
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) stopFundgrubeAnimations();
 });
@@ -1937,7 +1928,7 @@ zuhause.addEventListener('wheel', (event) => {
 zuhausePositions.forEach(([x, y, width, height], index) => {
   const link = document.createElement('a');
   link.className = 'zuhause-item';
-  link.href = `#/zuhause/${index + 1}`;
+  setRoute(link, `zuhause/${index + 1}`);
   link.setAttribute('aria-label', `Bild ${index + 1} aus Home = Zuhause öffnen`);
   link.style.cssText = `--x:${x}px;--y:${y}px;--w:${width}px;--h:${height}px`;
   const image = document.createElement('img');
@@ -1973,7 +1964,7 @@ function setKatalogPage(side, pageNumber) {
   const page = katalogPages[side];
   page.hidden = pageNumber === null;
   if (pageNumber === null) return;
-  const src = `assets/katalog/${katalogFiles[pageNumber]}`;
+  const src = assetUrl(`assets/katalog/${katalogFiles[pageNumber]}`);
   page.href = src;
   page.querySelector('img').src = src;
   page.querySelector('img').alt = `Katalogseite ${pageNumber + 1}`;
@@ -2009,8 +2000,8 @@ function startKatalogTurn(direction) {
   katalogTurn = { next, direction, angle: 0 };
   katalogLupe.hidden = true;
   katalogHint.hidden = true;
-  katalogSheetFront.src = `assets/katalog/${katalogFiles[front]}`;
-  katalogSheetBack.src = `assets/katalog/${katalogFiles[back]}`;
+  katalogSheetFront.src = assetUrl(`assets/katalog/${katalogFiles[front]}`);
+  katalogSheetBack.src = assetUrl(`assets/katalog/${katalogFiles[back]}`);
   katalogSheet.className = `katalog-sheet ${direction > 0 ? 'forward' : 'backward'}`;
   katalogSheet.style.transform = 'rotateY(0deg)';
   katalogSheet.hidden = false;
@@ -2105,5 +2096,10 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('hashchange', render);
+window.addEventListener('popstate', render);
+window.addEventListener('hashchange', () => {
+  normalizeLocation();
+  render();
+});
+normalizeLocation();
 render();

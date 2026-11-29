@@ -1,9 +1,30 @@
-# Erster Prototyp
+# Helmut Lechner
 
-[Live-Vorschau auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/).
+[Website auf GitHub Pages](https://nicolasruh.github.io/HelmutLechner/).
 
-`index.html` direkt im Browser öffnen. Die Seite benötigt weder Flash noch einen
-Server. Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
+Die Quelldateien liegen weiterhin in `prototype/`. Für die Veröffentlichung
+erzeugt `build.js` im Projektverzeichnis statische Seiten für alle Galerien und
+Einzelbilder. Lokal mit Node.js ab Version 18 erstellen und über HTTP ansehen:
+
+```sh
+node --test tests/build.test.js
+node build.js
+python3 -m http.server 8000 --directory dist
+```
+
+Danach `http://localhost:8000/` öffnen. Das Ausgabeverzeichnis `dist/` muss vor
+dem Build nicht existieren; für einen weiteren Build ein neues Ausgabeverzeichnis
+als Argument angeben oder das erzeugte `dist/` vorher entfernen. Der
+GitHub-Actions-Workflow testet und baut die Seite bei Pushes auf `main` und
+veröffentlicht `dist/` auf GitHub Pages.
+
+Die Startseite liegt an der Projektwurzel; Galerien und Bilder haben direkt
+aufrufbare Pfade wie `fundgrube/` und `fundgrube/1/`. Bisherige Links mit
+`#/` und Aufrufe von `index.html` werden im Browser auf die sauberen Adressen
+umgestellt. Diese Umstellung und die interaktive Website benötigen JavaScript.
+Ein direkter Aufruf per `file://` wird nicht unterstützt.
+
+Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
 85 % der Fensterbreite skaliert und zentriert. Ist sie höher als das Fenster,
 kann vertikal gescrollt werden. Die vorhandenen Bilder werden dabei mit skaliert;
 ein separates Layout für Hochformat gibt es noch nicht.
@@ -128,7 +149,7 @@ Das Menü übernimmt die Farbpaarungen der vorhandenen Seiten aus dem
 Flash-Projekt. Die weichgezeichneten Kontrastflächen hinter der Schrift und
 die verzerrten Hintergründe sind Annäherungen; für den Untermenü-Balgen wird
 die aus `Main.swf` exportierte Originalgrafik als Maske verwendet. Im
-Bildbetrachter verwendet der Prototyp ein festes helles Farbschema statt der
+Bildbetrachter verwendet die Website ein festes helles Farbschema statt der
 zufälligen Farbe des Originals.
 
 Insbesondere das weitere dynamisch-organische Verhalten und weitere Animationen
