@@ -103,6 +103,30 @@ vollständige Portierung.
   Die Auswahl bleibt beim Verlassen des Bildes bestehen. Ein Blumenschieber,
   unsichtbare Randzonen, Mausrad und Tastatur bewegen die Reihe horizontal.
   Das Original variiert die Bildhöhen leicht mit zufälligem Perlin Noise.
+- Tusche zeigt 45 Bilder gemäss `XML/Tusche.xml` in einem 9×5-Raster auf
+  `zweifigu3.jpg`. Bei Hover vergrössert sich die jeweilige Rasterzelle
+  bildabhängig; die ganze Zeile und Spalte wachsen, die übrigen Zellen
+  verkleinern sich. Die Bilder sind schwarz gerahmt und leicht versetzt.
+  Beim Verlassen des Rasters kehrt es zur Ausgangsform zurück.
+- Kreide zeigt 28 Bilder gemäss `XML/Kreide.xml` in vier Reihen zu sieben
+  quadratischen, schwarz gerahmten Ausschnitten auf `iPod.jpg`. Bei Hover
+  entfällt die Maske des gewählten Bildes und sein vollständiges Vorschaubild
+  erscheint; die Umgebung wird durch eine weisse Überblendung aufgehellt.
+- Studien zeigt 28 Bilder gemäss `XML/Studien.xml` als überlagerte Collage
+  auf `AktBG.jpg`. Die Vorschauen sind unterschiedlich positioniert, skaliert
+  und durch bildabhängige Schwellenwerte teilweise freigestellt. Bei Hover
+  wachsen sie auf Originalgrösse, treten nach vorne und werden vollständig
+  sichtbar; ihre Position wird dabei innerhalb der Bühne gehalten.
+- Portraits zeigt 17 Bilder gemäss `XML/Portraits.xml` als feste, überlappende
+  Collage auf `Portraits.jpg`. Die Vorschaubilder sind durch Perlin Noise
+  individuell verformt. Bei Hover glättet sich das gewählte Bild, tritt nach
+  vorne und erhält einen dunklen Schatten; beim Verlassen verformt es sich
+  wieder.
+- Drucke zeigt 73 Bilder gemäss `XML/Drucke.xml` auf `blaue-steige3.jpg` als
+  diagonal angeordnete, perspektivisch gestaffelte Reihe. Bei Hover klappt das
+  gewählte Bild nach vorne; ein Figurenschieber, Randzonen, Mausrad und
+  Tastatur bewegen die Reihe. Die XML-Reihenfolge setzt nach Druck043 mit
+  Druck056–073 fort und endet mit Druck044–055.
 - Home = Zuhause kombiniert einen vertikal scrollenden Text mit einem festen
   Mosaik aus zehn Bildern gemäss `XML/HomeZuhause.xml`. Bei Hover erscheint
   das jeweilige Bild mittig in Originalgrösse auf einem abgedunkelten
@@ -119,9 +143,10 @@ vollständige Portierung.
 
 - Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik,
   alle fünf Unterseiten von Zur Person sowie Leinwand, Figurative, Abstrakta,
-  Akt und Miniaturen mit gemeinsamem Bildbetrachter, Navigation zurück und
-  per Browser-History. Das Gästebuch und entsprechende Verweise entfallen
-  bewusst; weitere Galerien unter Grafik und Plastik sind zunächst zurückgestellt.
+  Akt, Miniaturen, Tusche, Kreide, Studien, Portraits und Drucke mit gemeinsamem
+  Bildbetrachter, Navigation zurück und per Browser-History. Das Gästebuch
+  und entsprechende Verweise entfallen bewusst; die Galerien unter Plastik
+  sind noch offen.
 - Ein zwischenzeitlicher Versuch für die vier übrigen Malerei-Galerien wurde
   verworfen und der Prototyp auf den zuletzt gepushten Stand zurückgesetzt;
   Figurative, Abstrakta und Akt wurden anschliessend einzeln neu umgesetzt.
@@ -172,6 +197,29 @@ vollständige Portierung.
   Randzonen, Mausrad und Tastatur bewegen die Galerie; bei Rückkehr aus dem
   gemeinsamen Bildbetrachter bleibt ihre Position erhalten. Die vertikale
   Variation der Bildreihe wurde auf Rückmeldung deutlich reduziert.
+- Tusche verwendet die Originalbilder und den Originalhintergrund. Hover
+  und Tastaturfokus verändern das Raster nach den Abmessungen des gewählten
+  Vorschaubildes; Klick öffnet den gemeinsamen Bildbetrachter. Die zufälligen
+  Perlin-Verschiebungen und die Bewegung zwischen Rasterzuständen sind durch
+  deterministische Variationen und CSS angenähert; bei reduzierter Bewegung
+  entfällt die Animation.
+- Kreide verwendet den Originalhintergrund und die Originalbilder. Hover und
+  Tastaturfokus geben den Bildausschnitt frei und blenden die Umgebung weiss
+  ab; bei reduzierter Bewegung erfolgt die Aufhellung ohne Übergang. Klick
+  öffnet den gemeinsamen Bildbetrachter.
+- Studien verwendet den Originalhintergrund und die Originalbilder. Für die
+  Ruheansicht wurden transparente Vorschauen anhand der Schwellenwerte und
+  Faltungsmatrix des Originalcodes erstellt. Hover und Tastaturfokus zeigen
+  das vollständige Bild mit Schatten; CSS überblendet und bewegt die Bilder
+  als Annäherung an die dynamische Flash-Freistellung. Bei reduzierter
+  Bewegung erfolgen die Änderungen ohne Animation.
+- Portraits verwendet Originalhintergrund, Originalbilder und die im Film
+  festgelegten Positionen. Individuelle SVG-Displacement-Filter nähern das
+  Perlin-Noise und den überlagerten Farbverlauf an. Auf Rückmeldung vergrössert
+  Hover oder Tastaturfokus das Bild beim Glätten leicht; der rechteckige
+  Schatten wird erst danach eingeblendet. Die Noise-Seeds sind deterministisch
+  und ändern sich nach dem Glätten; bei reduzierter Bewegung erfolgen die
+  Zustandswechsel ohne Animation.
 - Zur Person enthält den vollständigen biografischen Originaltext als
   scrollbaren SVG-Schriftumriss mit alternativem Screenreader-Text. Mausrad,
   Pfeiltasten und ein mit der Originalgrafik gestalteter Schieber bewegen den
@@ -334,3 +382,21 @@ Abbruch einer kurzen Ziehbewegung, Tastatur, Lupe, Rückkehr während einer
 Blattbewegung und reduzierte Bewegung geprüft. Die Katalognavigation
 funktionierte auch bei 390 Pixeln Fensterbreite. Kontakt und die fünf
 Personenlinks enthalten keine Gästebuchverweise.
+Tusche wurde mit Ruffle und dem Originalcode verglichen. Rastergeometrie,
+Hover, Fokus, reduzierte Bewegung, Rücksetzen, Bildbetrachter einschliesslich
+Diashow und Wechsel zu Figurative sowie eine schmale Ansicht wurden geprüft.
+Alle 45 Bilder und 45 Vorschaubilder sind bytegleich mit dem Originalarchiv.
+Kreide wurde visuell und anhand des Originalcodes verglichen; Hover, Fokus,
+reduzierte Bewegung, vier Viewer-Einstiege, Umlauf, Diashow, Galerie-Wechsel,
+ungültige Routen und eine schmale Ansicht wurden geprüft. Alle 28 Bilder und
+28 Vorschaubilder entsprechen dem Originalarchiv und der XML-Reihenfolge.
+Studien wurde visuell und anhand des Originalcodes verglichen. Alle 28
+Trefferflächen, Hover, Fokus, reduzierte Bewegung, vier Viewer-Einstiege,
+Umlauf, Diashow, Galerie-Wechsel, ungültige Routen und eine schmale Ansicht
+wurden geprüft. Die 28 Bilder und 28 Vorschaubilder entsprechen dem Archiv
+und der XML-Reihenfolge.
+Portraits wurde mit Ruffle und dem Originalcode verglichen. Alle 17
+Trefferflächen, Hover, Glätten und Rückkehr zur Verformung, Tastaturfokus,
+reduzierte Bewegung, vier Viewer-Einstiege, Umlauf, Diashow, Galerie-Wechsel,
+ungültige Routen und eine schmale Ansicht wurden geprüft. Alle 17 Bilder und
+17 Vorschaubilder sind bytegleich mit dem Originalarchiv.

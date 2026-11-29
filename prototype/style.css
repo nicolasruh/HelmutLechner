@@ -75,6 +75,11 @@ button, a { cursor: pointer; }
 .menu[data-theme="abstrakta"] { --menu-ink: #ffbe04; --menu-paper: #e72f0b; }
 .menu[data-theme="akt"] { --menu-ink: #851f47; --menu-paper: #000; }
 .menu[data-theme="miniaturen"] { --menu-ink: #60070d; --menu-paper: #c39d72; }
+.menu[data-theme="tusche"] { --menu-ink: #ffb15a; --menu-paper: #35002e; }
+.menu[data-theme="kreide"] { --menu-ink: #fff; --menu-paper: #e30000; }
+.menu[data-theme="studien"] { --menu-ink: #6c0b00; --menu-paper: #fafdd1; }
+.menu[data-theme="portraits"] { --menu-ink: #fef1e0; --menu-paper: #691800; }
+.menu[data-theme="drucke"] { --menu-ink: #000; --menu-paper: #f06122; }
 .menu[data-theme="zuhause"] { --menu-ink: #f9f75c; --menu-paper: #3f3f3f; }
 .menu[data-theme="memoriam"] { --menu-ink: #3a477d; --menu-paper: #fffb91; }
 .menu[data-theme="ausstellungen"] { --menu-ink: #fcfcfc; --menu-paper: #001f4f; }
@@ -227,7 +232,7 @@ button, a { cursor: pointer; }
 }
 .home-tile:hover .tile-frame, .home-tile:focus-visible .tile-frame,
 .painting-tile:hover .tile-frame, .painting-tile:focus-visible .tile-frame,
-.graphic-tile:hover .tile-frame {
+.graphic-tile:is(:hover, :focus-visible) .tile-frame {
   filter: var(--frame-distortion, opacity(1));
 }
 .home-tile .tile-label {
@@ -525,8 +530,8 @@ button, a { cursor: pointer; }
 }
 
 .graphic::before { background-image: url("assets/backgrounds/grafik.jpg"); }
-.graphic:has(.graphic-tile:hover)::before { filter: grayscale(1); }
-.graphic:has(.graphic-tile:hover) .graphic-intro { filter: grayscale(1) drop-shadow(0 0 5px #fff); }
+.graphic:has(.graphic-tile:is(:hover, :focus-visible))::before { filter: grayscale(1); }
+.graphic:has(.graphic-tile:is(:hover, :focus-visible)) .graphic-intro { filter: grayscale(1) drop-shadow(0 0 5px #fff); }
 .graphic-intro { position: absolute; left: 128px; top: 180px; width: 410px; filter: drop-shadow(0 0 5px #fff); }
 .graphic-tile {
   position: absolute;
@@ -543,7 +548,7 @@ button, a { cursor: pointer; }
   transform: matrix(var(--matrix), 0, 0);
   filter: grayscale(1);
 }
-.graphic-tile:hover .graphic-image { filter: none; }
+.graphic-tile:is(:hover, :focus-visible) .graphic-image { filter: none; }
 .graphic-label, .sculpture-label {
   display: none;
   position: absolute;
@@ -552,7 +557,211 @@ button, a { cursor: pointer; }
   max-width: none;
   pointer-events: none;
 }
-.graphic-tile:hover .graphic-label, .sculpture-tile:hover .sculpture-label { display: block; }
+.graphic-tile:is(:hover, :focus-visible) .graphic-label, .sculpture-tile:hover .sculpture-label { display: block; }
+
+.tusche { background: url("assets/backgrounds/zweifigu3.jpg") center / 100% 100% no-repeat; }
+.tusche-grid {
+  position: absolute;
+  left: 160px;
+  top: 40px;
+  width: 630px;
+  height: 500px;
+  filter: drop-shadow(0 0 8px #99000033) drop-shadow(0 0 16px #ffffb04d);
+}
+.tusche-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 500ms ease-out, top 500ms ease-out, width 500ms ease-out, height 500ms ease-out;
+}
+.tusche-item img {
+  display: block;
+  box-sizing: content-box;
+  max-width: none;
+  border: solid #000;
+  pointer-events: none;
+  transition: width 500ms ease-out, height 500ms ease-out, border-width 500ms ease-out;
+}
+.tusche-item:focus-visible { z-index: 1; outline-color: #35002e; }
+.tusche-error {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  color: #900;
+  font: 14px sans-serif;
+}
+
+.kreide { background: url("assets/backgrounds/iPod.jpg") center / 100% 100% no-repeat; }
+.kreide-items { position: absolute; inset: 0; }
+.kreide-item {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+}
+.kreide-crop { position: absolute; inset: 0; overflow: hidden; }
+.kreide-item img { position: absolute; max-width: none; pointer-events: none; }
+.kreide-item::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border: 3px solid #000;
+  pointer-events: none;
+}
+.kreide-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease-in;
+}
+.kreide:has(.kreide-item:is(:hover, :focus-visible)) .kreide-veil {
+  opacity: .8;
+  transition: opacity 500ms ease-out;
+}
+.kreide-item:is(:hover, :focus-visible) { z-index: 2; }
+.kreide-item:is(:hover, :focus-visible) .kreide-crop { overflow: visible; }
+.kreide-item:is(:hover, :focus-visible)::after { display: none; }
+.kreide-item:focus-visible { outline-color: #e30000; }
+.kreide-error {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  color: #900;
+  font: 14px sans-serif;
+}
+
+.studien { background: url("assets/backgrounds/AktBG.jpg") center / 100% 100% no-repeat; }
+.studien-items { position: absolute; inset: 0; }
+.studien-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--width);
+  height: var(--height);
+  transform: scale(var(--scale));
+  transform-origin: top left;
+  transition: left 233ms linear 467ms, top 233ms linear 467ms, transform 233ms linear 467ms;
+}
+.studien-item img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.studien-item:nth-child(16) { z-index: 1; }
+.studien-cutout {
+  opacity: var(--alpha);
+  filter: drop-shadow(0 0 1px #aaaaaae6);
+  transition: opacity 700ms linear;
+}
+.studien-original { opacity: 0; transition: opacity 700ms linear; }
+.studien-original-shadow { filter: drop-shadow(7px 7px 1px #997642cc); }
+.studien-item:is(:hover, :focus-visible) {
+  z-index: 2;
+  left: var(--expanded-x);
+  top: var(--expanded-y);
+  transform: scale(1);
+  transition: left 467ms linear, top 467ms linear, transform 467ms linear;
+}
+.studien-item:is(:hover, :focus-visible) .studien-cutout { opacity: 0; transition-duration: 1417ms; }
+.studien-item:is(:hover, :focus-visible) .studien-original { opacity: 1; transition-duration: 1417ms; }
+.studien-item:focus-visible { outline-color: #6c0b00; }
+.studien-error {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  color: #900;
+  font: 14px sans-serif;
+}
+
+.portraits { background: url("assets/backgrounds/Portraits.jpg") center / 100% 100% no-repeat; }
+.portraits-items { position: absolute; inset: 0; z-index: 0; }
+.portraits-item { position: absolute; display: block; transition: transform 250ms linear; }
+.portraits-item.is-active { transform: scale(1.1); }
+.portraits-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111;
+  opacity: 0;
+  transform: translate(4px, 5px);
+  filter: blur(5px);
+}
+.portraits-item.is-unfolded::before { opacity: .7; transition: opacity 500ms ease 250ms; }
+.portraits-image-clip { position: absolute; inset: 0; overflow: hidden; }
+.portraits-item img { position: relative; display: block; width: 100%; height: 100%; }
+.portraits-item:focus-visible { outline-color: #691800; }
+.portraits-error {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  color: #900;
+  font: 14px sans-serif;
+}
+
+.drucke { background: #000 url("assets/backgrounds/blaue-steige3.jpg") center / 100% 100% no-repeat; }
+.drucke-window { position: absolute; left: 126.8px; top: 79.1px; width: 827px; height: 507px; overflow: clip; }
+.drucke-items { position: absolute; inset: 0; }
+.drucke-item {
+  position: absolute;
+  display: block;
+  line-height: 0;
+  transform-origin: 0 0;
+  transform: var(--closed);
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .7));
+  transition: transform 250ms linear;
+}
+.drucke-item.is-active { z-index: 100 !important; transform: var(--opened); }
+.drucke-item img { display: block; width: 100%; height: 100%; }
+.drucke-item:focus-visible { outline: 2px solid #f06122; }
+.drucke-edge { position: absolute; padding: 0; border: 0; background: transparent; }
+.drucke-edge-left { left: 20px; top: 21px; width: 90px; height: 275px; }
+.drucke-edge-right { left: 954px; top: 325px; width: 46px; height: 265px; }
+.drucke-edge:focus-visible { outline-color: #f06122; }
+.drucke-slider {
+  position: absolute;
+  left: 162px;
+  top: 7px;
+  width: 800px;
+  height: 85px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  transform: rotate(13.72deg);
+  transform-origin: 0 0;
+}
+.drucke-slider::-webkit-slider-runnable-track { height: 85px; background: transparent; }
+.drucke-slider::-webkit-slider-thumb {
+  width: var(--thumb-size, 34px);
+  height: var(--thumb-size, 34px);
+  margin-top: calc((85px - var(--thumb-size, 34px)) / 2);
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: url("assets/original/drucke-schieber.png") center / contain no-repeat;
+  transform: rotate(-13.72deg);
+}
+.drucke-slider::-moz-range-track { height: 85px; background: transparent; }
+.drucke-slider::-moz-range-thumb {
+  width: var(--thumb-size, 34px);
+  height: var(--thumb-size, 34px);
+  border: 0;
+  border-radius: 0;
+  background: url("assets/original/drucke-schieber.png") center / contain no-repeat;
+  transform: rotate(-13.72deg);
+}
+.drucke-slider:focus-visible { outline-color: #f06122; }
+.drucke-error { position: absolute; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
 
 .sculpture { background: url("assets/original/plastik-6.svg") center / 100% 100% no-repeat; }
 .sculpture-tile { position: absolute; left: var(--x); top: var(--y); line-height: 0; }
@@ -1062,5 +1271,11 @@ button, a { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .menu-bar, .viewer-footer, .viewer.controls-idle .viewer-footer:hover,
   .viewer.controls-idle .viewer-footer:focus-within, .viewer-thumbnails a,
-  .stack-edge, .stack-preview, .akt-tint { transition: none; }
+  .stack-edge, .stack-preview, .akt-tint, .tusche-item, .tusche-item img, .kreide-veil { transition: none; }
+  .kreide:has(.kreide-item:is(:hover, :focus-visible)) .kreide-veil { transition: none; }
+  .studien-item, .studien-item img,
+  .studien-item:is(:hover, :focus-visible),
+  .studien-item:is(:hover, :focus-visible) img { transition: none; }
+  .portraits-item, .portraits-item::before, .portraits-item.is-unfolded::before { transition: none; }
+  .drucke-item { transition: none; }
 }

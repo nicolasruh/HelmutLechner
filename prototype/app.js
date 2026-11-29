@@ -22,6 +22,19 @@ const miniaturenWindow = document.querySelector('.miniaturen-window');
 const miniaturenTrack = document.querySelector('.miniaturen-track');
 const miniaturenSlider = document.querySelector('.miniaturen-slider');
 const miniaturenError = document.querySelector('.miniaturen-error');
+const tusche = document.querySelector('.tusche');
+const tuscheGrid = document.querySelector('.tusche-grid');
+const tuscheError = document.querySelector('.tusche-error');
+const kreideItems = document.querySelector('.kreide-items');
+const kreideError = document.querySelector('.kreide-error');
+const studienItems = document.querySelector('.studien-items');
+const studienError = document.querySelector('.studien-error');
+const portraitsItems = document.querySelector('.portraits-items');
+const portraitsError = document.querySelector('.portraits-error');
+const drucke = document.querySelector('.drucke');
+const druckeItems = document.querySelector('.drucke-items');
+const druckeSlider = document.querySelector('.drucke-slider');
+const druckeError = document.querySelector('.drucke-error');
 const viewer = document.querySelector('.viewer');
 const viewerThumbnails = document.querySelector('.viewer-thumbnails');
 const viewerFooter = document.querySelector('.viewer-footer');
@@ -78,6 +91,35 @@ const galleries = {
     title: 'Miniaturen',
     path: 'assets/miniaturen',
     files: Array.from({ length: 72 }, (_, i) => `Miniaturen${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  tusche: {
+    title: 'Tusche',
+    path: 'assets/tusche',
+    files: Array.from({ length: 45 }, (_, i) => `Tusche${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  kreide: {
+    title: 'Kreide',
+    path: 'assets/kreide',
+    files: Array.from({ length: 28 }, (_, i) => `Kreide${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  studien: {
+    title: 'Studien',
+    path: 'assets/studien',
+    files: Array.from({ length: 28 }, (_, i) => `Studien${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  portraits: {
+    title: 'Portraits',
+    path: 'assets/portraits',
+    files: Array.from({ length: 17 }, (_, i) => `Portraits${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  drucke: {
+    title: 'Drucke',
+    path: 'assets/drucke',
+    files: [
+      ...Array.from({ length: 43 }, (_, i) => i + 1),
+      ...Array.from({ length: 18 }, (_, i) => i + 56),
+      ...Array.from({ length: 12 }, (_, i) => i + 44),
+    ].map((number) => `Druck${String(number).padStart(3, '0')}.jpg`),
   },
   zuhause: {
     title: 'Home = Zuhause',
@@ -342,6 +384,8 @@ function render() {
   if (page !== 'abstrakta') stopAbstraktaScroll();
   if (page !== 'akt') resetAktSelection();
   if (page !== 'miniaturen') stopMiniaturenScroll();
+  if (page !== 'tusche' && !tusche.hidden) resetTusche();
+  if (page !== 'drucke') stopDruckeScroll();
   if (page !== 'zuhause') zuhausePreview.hidden = true;
   if (page !== 'katalog') {
     resetKatalogTurn();
@@ -350,7 +394,7 @@ function render() {
   menu.dataset.theme = page;
   routeError.hidden = valid;
   pages.forEach((section) => { section.hidden = section.dataset.page !== page; });
-  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
+  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', tusche: 'Tusche', kreide: 'Kreide', studien: 'Studien', portraits: 'Portraits', drucke: 'Drucke', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
   document.title = `Helmut Lechner – ${titles[page]}`;
 
   if (page === 'viewer') {
@@ -380,6 +424,16 @@ function render() {
   } else if (page === 'miniaturen') {
     initMiniaturen();
     syncMiniaturenSlider();
+  } else if (page === 'tusche') {
+    initTusche();
+  } else if (page === 'kreide') {
+    initKreide();
+  } else if (page === 'studien') {
+    initStudien();
+  } else if (page === 'portraits') {
+    initPortraits();
+  } else if (page === 'drucke') {
+    initDrucke();
   } else if (page === 'person') {
     syncPersonSlider();
   } else if (page === 'zuhause') {
@@ -978,6 +1032,458 @@ aktRegions.forEach(({ hit, frame, color }, index) => {
 });
 aktBackground.addEventListener('error', () => { aktError.hidden = false; });
 aktBackground.src = 'assets/backgrounds/aktgallerie.jpg';
+
+const tuscheItems = [];
+let tuscheSelection = null;
+let tuscheNoiseSeed = 0;
+
+function layoutTusche() {
+  const selected = tuscheItems[tuscheSelection];
+  const extraWidth = selected ? selected.width * .8 : 0;
+  const extraHeight = selected ? selected.height * .8 : 0;
+  const cellWidth = (620 - 8 * 17 - extraWidth) / 9;
+  const cellHeight = (490 - 4 * 15 - extraHeight) / 5;
+
+  tuscheItems.forEach((item, index) => {
+    const column = index % 9;
+    const row = Math.floor(index / 9);
+    const selectedColumn = selected && column === tuscheSelection % 9;
+    const selectedRow = selected && row === Math.floor(tuscheSelection / 9);
+    const width = cellWidth + (selectedColumn ? extraWidth : 0);
+    const height = cellHeight + (selectedRow ? extraHeight : 0);
+    const x = column * (cellWidth + 17) + (selected && column > tuscheSelection % 9 ? extraWidth : 0) + item.dx;
+    const y = row * (cellHeight + 15) + (selected && row > Math.floor(tuscheSelection / 9) ? extraHeight : 0) + item.dy;
+    const scale = Math.min(width / item.width, height / item.height);
+    item.link.style.left = `${x}px`;
+    item.link.style.top = `${y}px`;
+    item.link.style.width = `${width}px`;
+    item.link.style.height = `${height}px`;
+    item.image.style.width = `${item.width * scale}px`;
+    item.image.style.height = `${item.height * scale}px`;
+    item.image.style.borderWidth = `${6 * scale}px`;
+  });
+}
+
+function resetTusche() {
+  if (!tuscheItems.length) return;
+  tuscheSelection = null;
+  tuscheNoiseSeed += 1;
+  tuscheItems.forEach((item, index) => {
+    const column = index % 9;
+    const row = Math.floor(index / 9);
+    item.dx = Math.max(0, Math.min(10, (stackNoise(column / 4 + row / 7 + .31, 23 + tuscheNoiseSeed) + .5) * 10));
+    item.dy = Math.max(0, Math.min(10, (stackNoise(row / 3 + column / 9 + .47, 71 + tuscheNoiseSeed) + .5) * 10));
+  });
+  layoutTusche();
+}
+
+function selectTusche(index) {
+  if (tuscheSelection === index) return;
+  tuscheSelection = index;
+  layoutTusche();
+}
+
+function initTusche() {
+  if (tuscheItems.length) return;
+  const config = galleries.tusche;
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'tusche-item';
+    link.href = `#/tusche/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Tusche öffnen`);
+    const image = document.createElement('img');
+    image.alt = '';
+    const item = { link, image, width: 128, height: 180, dx: 0, dy: 0 };
+    tuscheItems.push(item);
+    image.addEventListener('load', () => {
+      item.width = image.naturalWidth;
+      item.height = image.naturalHeight;
+      layoutTusche();
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      tuscheError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') selectTusche(index);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) selectTusche(index);
+    });
+    link.append(image);
+    tuscheGrid.append(link);
+  });
+  resetTusche();
+}
+
+tuscheGrid.addEventListener('pointerleave', () => {
+  if (!tuscheGrid.querySelector(':focus-visible')) resetTusche();
+});
+tuscheGrid.addEventListener('focusout', (event) => {
+  if (!tuscheGrid.contains(event.relatedTarget) && !tuscheGrid.matches(':hover')) resetTusche();
+});
+
+function initKreide() {
+  if (kreideItems.children.length) return;
+  const config = galleries.kreide;
+  const rows = [30, 130, 350, 450];
+  config.files.forEach((file, index) => {
+    const rowY = rows[Math.floor(index / 7)];
+    const link = document.createElement('a');
+    link.className = 'kreide-item';
+    link.href = `#/kreide/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Kreide öffnen`);
+    link.style.left = `${155 + index % 7 * 740 / 7}px`;
+    link.style.top = `${rowY}px`;
+    const crop = document.createElement('span');
+    crop.className = 'kreide-crop';
+    const image = document.createElement('img');
+    image.alt = '';
+    image.hidden = true;
+    image.addEventListener('load', () => {
+      const scale = Math.max((740 / 7) / image.naturalWidth, 100 / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      image.style.width = `${width}px`;
+      image.style.height = `${height}px`;
+      image.style.left = `${40 - width / 2}px`;
+      image.style.top = `${Math.min(Math.max(rowY + 40 - height / 2, 10), 580 - height) - rowY}px`;
+      image.hidden = false;
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      image.hidden = false;
+      kreideError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    crop.append(image);
+    link.append(crop);
+    kreideItems.append(link);
+  });
+}
+
+const studienLayout = [
+  [580,93,46,74], [364,300,40,13], [293,62,50,81], [208,28,50,100],
+  [472,41,61,69], [240,356,50,31.25], [375,29,43,44], [347,124,40,56],
+  [426,157,43,78], [506,238,53,65], [235,178,40,31], [637,21,47,44],
+  [202,289,50,37], [875,24,38,82], [893,331,30,65], [761,304,28,39],
+  [698,125,66,52], [638,174,91,82], [766,105,102,65], [706,384,61,91],
+  [820,410,60,100], [278,460,61,95], [366,430,57,87], [427,469,59,82],
+  [540,471,56,91], [612,414,57,91], [680,451,69,91], [848,487,50,85],
+];
+
+function initStudien() {
+  if (studienItems.children.length) return;
+  const config = galleries.studien;
+  config.files.forEach((file, index) => {
+    const [x, y, scale, alpha] = studienLayout[index];
+    const link = document.createElement('a');
+    link.className = 'studien-item';
+    link.href = `#/studien/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Studien öffnen`);
+    link.style.setProperty('--x', `${x}px`);
+    link.style.setProperty('--y', `${y}px`);
+    link.style.setProperty('--scale', scale / 100);
+    link.style.setProperty('--alpha', alpha / 100);
+    const cutout = document.createElement('img');
+    cutout.className = 'studien-cutout';
+    cutout.alt = '';
+    cutout.addEventListener('error', () => { studienError.hidden = false; }, { once: true });
+    cutout.src = `${config.path}/cutouts/${file.replace('.jpg', '.png')}`;
+    const image = document.createElement('img');
+    image.className = 'studien-original studien-original-shadow';
+    image.alt = '';
+    image.addEventListener('load', () => {
+      const { naturalWidth: width, naturalHeight: height } = image;
+      const halfWidth = width * (1 - scale / 100) / 2;
+      const halfHeight = height * (1 - scale / 100) / 2;
+      const expandedX = x + width > 980 ? 980 - width : x < halfWidth + 20 ? 20 : x - halfWidth;
+      const expandedY = y + height > 570 ? 570 - height : y < halfHeight + 20 ? 20 : y - halfHeight;
+      link.style.setProperty('--width', `${width}px`);
+      link.style.setProperty('--height', `${height}px`);
+      link.style.setProperty('--expanded-x', `${expandedX}px`);
+      link.style.setProperty('--expanded-y', `${expandedY}px`);
+    }, { once: true });
+    image.addEventListener('error', () => { studienError.hidden = false; }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    const foreground = document.createElement('img');
+    foreground.className = 'studien-original';
+    foreground.alt = '';
+    foreground.src = image.src;
+    link.append(cutout, image, foreground);
+    studienItems.append(link);
+  });
+}
+
+const portraitsPositions = [
+  [130,180], [17,88], [7,225], [568,117], [482,245], [699,140],
+  [459,103], [628,209], [794,195], [386,306], [257,240], [158,297],
+  [238,108], [32,339], [886,136], [800,113], [364,140],
+];
+let portraitsDepth = portraitsPositions.length + 1;
+
+function initPortraits() {
+  if (portraitsItems.children.length) return;
+  const config = galleries.portraits;
+  const gradient = `<svg xmlns="http://www.w3.org/2000/svg" width="141" height="181">
+    <defs>
+      <linearGradient id="r"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
+      <linearGradient id="g" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
+    </defs>
+    <rect width="141" height="181" fill="url(#r)"/>
+    <rect width="141" height="181" fill="url(#g)" style="mix-blend-mode:screen"/>
+  </svg>`;
+  const gradientUrl = `data:image/svg+xml,${encodeURIComponent(gradient)}`;
+  config.files.forEach((file, index) => {
+    const filter = document.querySelector('#portrait-distortion-template').cloneNode(true);
+    filter.id = `portrait-distortion-${index + 1}`;
+    const noise = filter.querySelector('feTurbulence');
+    let seed = index + 1;
+    noise.setAttribute('seed', seed);
+    filter.querySelector('feImage').setAttribute('href', gradientUrl);
+    const displacement = filter.querySelector('feDisplacementMap');
+    filterDefinitions.append(filter);
+
+    const link = document.createElement('a');
+    link.className = 'portraits-item';
+    link.href = `#/portraits/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Portraits öffnen`);
+    link.style.left = `${portraitsPositions[index][0]}px`;
+    link.style.top = `${portraitsPositions[index][1]}px`;
+    link.style.zIndex = index === 8 ? portraitsDepth : index + 1;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.style.filter = `url(#${filter.id})`;
+    image.addEventListener('load', () => {
+      const scale = Math.min(140 / image.naturalWidth, 180 / image.naturalHeight);
+      link.style.width = `${image.naturalWidth * scale}px`;
+      link.style.height = `${image.naturalHeight * scale}px`;
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      portraitsError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    const clip = document.createElement('span');
+    clip.className = 'portraits-image-clip';
+    clip.append(image);
+    link.append(clip);
+    portraitsItems.append(link);
+
+    let hovered = false;
+    let focused = false;
+    let level = 3;
+    let frame = null;
+    let previousTime = null;
+
+    function setLevel(value) {
+      level = value;
+      displacement.setAttribute('scale', level * 20);
+    }
+
+    function animate(time) {
+      frame = null;
+      if (previousTime === null) previousTime = time;
+      const step = Math.min(time - previousTime, 250) * 12 / 1000;
+      previousTime = time;
+      const target = hovered || focused ? 0 : 3;
+      setLevel(target === 0 ? Math.max(0, level - step) : Math.min(3, level + step));
+      if (level !== target) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        previousTime = null;
+        if (target === 0) {
+          link.classList.add('is-unfolded');
+          noise.setAttribute('seed', seed += portraitsPositions.length);
+        }
+      }
+    }
+
+    function update() {
+      const active = hovered || focused;
+      link.classList.toggle('is-active', active);
+      if (!active) link.classList.remove('is-unfolded');
+      if (active) link.style.zIndex = ++portraitsDepth;
+      if (reducedMotion.matches) {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null;
+        previousTime = null;
+        setLevel(active ? 0 : 3);
+        link.classList.toggle('is-unfolded', active);
+      } else if (frame === null) {
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      hovered = true;
+      update();
+    });
+    link.addEventListener('pointerleave', () => { hovered = false; update(); });
+    link.addEventListener('focus', () => { focused = link.matches(':focus-visible'); update(); });
+    link.addEventListener('blur', () => { focused = false; update(); });
+    reducedMotion.addEventListener('change', update);
+  });
+}
+
+let druckePosition = 0;
+let druckeDistance = 393;
+let druckeDirection = 0;
+let druckeFrame = null;
+let druckeTime = null;
+
+function layoutDrucke() {
+  const offset = druckePosition * druckeDistance;
+  [...druckeItems.children].forEach((link, index) => {
+    const image = link.querySelector('img');
+    if (!image.naturalWidth) return;
+    const x = 100 + 15 * index - offset;
+    const y = 20 + x / 2.3;
+    const scale = (126.8 + x) / 1000 + .2;
+    link.style.left = `${x}px`;
+    link.style.top = `${y}px`;
+    link.style.width = `${image.naturalWidth}px`;
+    link.style.height = `${image.naturalHeight}px`;
+    link.style.setProperty('--closed', `matrix(${scale / 3}, ${-40 * scale / image.naturalWidth}, 0, ${scale}, 0, 0)`);
+    const openX = Number(link.dataset.openX || 0);
+    const openY = Number(link.dataset.openY || 0);
+    link.style.setProperty('--opened', `matrix(${scale}, 0, 0, ${scale}, ${openX}, ${openY})`);
+  });
+  druckeSlider.value = Math.round(druckePosition * 1000);
+  druckeSlider.style.setProperty('--thumb-size', `${34 + 51 * druckePosition}px`);
+}
+
+function setDruckePosition(position) {
+  druckePosition = Math.max(0, Math.min(1, position));
+  layoutDrucke();
+}
+
+function initDrucke() {
+  if (druckeItems.children.length) return;
+  const config = galleries.drucke;
+  config.files.forEach((file, index) => {
+    const link = document.createElement('a');
+    link.className = 'drucke-item';
+    link.href = `#/drucke/${index + 1}`;
+    link.setAttribute('aria-label', `Bild ${index + 1} aus Drucke öffnen`);
+    link.style.zIndex = index + 1;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.addEventListener('load', () => {
+      if (index === config.files.length - 1) {
+        const lastX = 100 + 15 * index;
+        // Fit the fully opened last image inside the diagonal gallery window.
+        const maxXByWidth = (827 - 8 - image.naturalWidth * .3268) / (1 + image.naturalWidth / 1000);
+        const maxXByHeight = (507 - 8 - 20 - image.naturalHeight * .3268) / (1 / 2.3 + image.naturalHeight / 1000);
+        druckeDistance = Math.max(0, lastX - Math.min(maxXByWidth, maxXByHeight));
+      }
+      layoutDrucke();
+    }, { once: true });
+    image.addEventListener('error', () => {
+      image.alt = `Vorschaubild ${index + 1} nicht verfügbar`;
+      druckeError.hidden = false;
+    }, { once: true });
+    image.src = `${config.path}/Thumbs/${file}`;
+    link.append(image);
+
+    function open(event) {
+      if (!image.naturalWidth) return;
+      const x = 100 + 15 * index - druckePosition * druckeDistance;
+      const y = 20 + x / 2.3;
+      const scale = (126.8 + x) / 1000 + .2;
+      let openX = -image.naturalWidth * scale * 2 / 3 + 10;
+      let openY = 0;
+      if (event && event.pointerType !== 'touch') {
+        const rect = druckeItems.getBoundingClientRect();
+        const stageScale = rect.width / 827;
+        const mouseX = (event.clientX - rect.left) / stageScale;
+        const mouseY = (event.clientY - rect.top) / stageScale;
+        openX = mouseX - x - image.naturalWidth * scale + 10;
+        openY = Math.min(0, mouseY - y - 5);
+      } else {
+        openX = Math.max(-x, Math.min(openX, 827 - x - image.naturalWidth * scale));
+        openY = Math.max(-y, Math.min(openY, 507 - y - image.naturalHeight * scale));
+      }
+      link.dataset.openX = openX;
+      link.dataset.openY = openY;
+      layoutDrucke();
+      link.classList.add('is-active');
+    }
+
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') open(event);
+    });
+    link.addEventListener('pointerleave', () => {
+      if (!link.matches(':focus-visible')) link.classList.remove('is-active');
+    });
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      const x = 100 + 15 * index - druckePosition * druckeDistance;
+      if (x < 40 || x > 750) setDruckePosition((100 + 15 * index - 500) / druckeDistance);
+      open();
+    });
+    link.addEventListener('blur', () => {
+      if (!link.matches(':hover')) link.classList.remove('is-active');
+    });
+    druckeItems.append(link);
+  });
+  layoutDrucke();
+}
+
+function stopDruckeScroll() {
+  druckeDirection = 0;
+  if (druckeFrame !== null) cancelAnimationFrame(druckeFrame);
+  druckeFrame = null;
+  druckeTime = null;
+}
+
+function scrollDrucke(time) {
+  druckeFrame = null;
+  if (drucke.hidden || !druckeDirection) {
+    druckeTime = null;
+    return;
+  }
+  if (druckeTime !== null) {
+    setDruckePosition(druckePosition + druckeDirection * .24 * Math.min((time - druckeTime) / 1000, .1));
+    if (druckePosition === 0 || druckePosition === 1) {
+      stopDruckeScroll();
+      return;
+    }
+  }
+  druckeTime = time;
+  druckeFrame = requestAnimationFrame(scrollDrucke);
+}
+
+druckeSlider.addEventListener('input', () => setDruckePosition(Number(druckeSlider.value) / 1000));
+drucke.addEventListener('wheel', (event) => {
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  if (delta < 0 ? druckePosition > 0 : druckePosition < 1) {
+    event.preventDefault();
+    setDruckePosition(druckePosition + delta / 5000);
+  }
+}, { passive: false });
+document.querySelectorAll('[data-drucke-scroll]').forEach((button) => {
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    druckeDirection = Number(button.dataset.druckeScroll);
+    if (druckeFrame === null) druckeFrame = requestAnimationFrame(scrollDrucke);
+  });
+  button.addEventListener('pointerleave', stopDruckeScroll);
+  button.addEventListener('click', () => setDruckePosition(druckePosition + Number(button.dataset.druckeScroll) * .08));
+});
+window.addEventListener('keydown', (event) => {
+  if (drucke.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  if (event.key === 'PageUp') setDruckePosition(0);
+  else if (event.key === 'PageDown') setDruckePosition(1);
+  else if (event.key === 'ArrowLeft') setDruckePosition(druckePosition - .08);
+  else if (event.key === 'ArrowRight') setDruckePosition(druckePosition + .08);
+  else return;
+  event.preventDefault();
+});
+window.addEventListener('blur', stopDruckeScroll);
 
 const zuhausePositions = [
   [783, 0, 80, 60], [863, 0, 130, 165], [783, 60, 80, 105],

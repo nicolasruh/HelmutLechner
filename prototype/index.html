@@ -34,6 +34,13 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="2" seed="1" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <filter id="portrait-distortion-template" filterUnits="userSpaceOnUse" x="-30" y="-30" width="201" height="241">
+        <feTurbulence type="fractalNoise" baseFrequency="0.00417 0.00325" numOctaves="4" seed="1" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="mono-noise"/>
+        <feImage x="0" y="0" width="141" height="181" preserveAspectRatio="none" result="gradient"/>
+        <feComposite in="mono-noise" in2="gradient" operator="arithmetic" k2=".453125" k3=".546875" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
     </defs>
   </svg>
   <div class="stage-container">
@@ -68,11 +75,11 @@
           <a class="menu-item" href="#/grafik"><span class="menu-label"><span class="menu-text">Grafik</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Tusche</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Kreide</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Studien</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Portraits</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Drucke</span></span></span>
+            <a class="menu-item" href="#/tusche"><span class="menu-label"><span class="menu-text">Tusche</span></span></a>
+            <a class="menu-item" href="#/kreide"><span class="menu-label"><span class="menu-text">Kreide</span></span></a>
+            <a class="menu-item" href="#/studien"><span class="menu-label"><span class="menu-text">Studien</span></span></a>
+            <a class="menu-item" href="#/portraits"><span class="menu-label"><span class="menu-text">Portraits</span></span></a>
+            <a class="menu-item" href="#/drucke"><span class="menu-label"><span class="menu-text">Drucke</span></span></a>
           </div>
         </div>
         <div class="menu-group">
@@ -225,12 +232,43 @@
       <img class="graphic-intro" src="assets/original/grafik-26.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">In Helmut Lechners ehemaligem Atelier stapeln sich Zeichnungen aller Arten, Skizzen, Studien, Kritzeleien, sowie mehrere tausend Linoldrucke. Kein Wunder dass er selbst sich gerne als Grafiker bezeichente.</p>
       <div class="graphic-tiles" aria-label="Grafik-Galerien">
-        <span class="graphic-tile unavailable" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" title="Studien: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt="Studien"><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></span>
-        <span class="graphic-tile unavailable" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" title="Drucke: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt="Drucke"><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></span>
-        <span class="graphic-tile unavailable" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" title="Tusche: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt="Tusche"><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></span>
-        <span class="graphic-tile unavailable" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" title="Kreide: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt="Kreide"><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></span>
-        <span class="graphic-tile unavailable" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" title="Portraits: noch nicht verfügbar"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt="Portraits"><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></span>
+        <a class="graphic-tile" href="#/studien" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" aria-label="Studien"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></a>
+        <a class="graphic-tile" href="#/drucke" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" aria-label="Drucke"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></a>
+        <a class="graphic-tile" href="#/tusche" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" aria-label="Tusche"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></a>
+        <a class="graphic-tile" href="#/kreide" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" aria-label="Kreide"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></a>
+        <a class="graphic-tile" href="#/portraits" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" aria-label="Portraits"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></a>
       </div>
+    </section>
+
+    <section class="page tusche" data-page="tusche" aria-label="Galerie Tusche" hidden>
+      <div class="tusche-grid" role="region" aria-label="Bildergalerie Tusche"></div>
+      <p class="tusche-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page kreide" data-page="kreide" aria-label="Galerie Kreide" hidden>
+      <div class="kreide-items" role="region" aria-label="Bildergalerie Kreide"></div>
+      <div class="kreide-veil" aria-hidden="true"></div>
+      <p class="kreide-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page studien" data-page="studien" aria-label="Galerie Studien" hidden>
+      <div class="studien-items" role="region" aria-label="Bildergalerie Studien"></div>
+      <p class="studien-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page portraits" data-page="portraits" aria-label="Galerie Portraits" hidden>
+      <div class="portraits-items" role="region" aria-label="Bildergalerie Portraits"></div>
+      <p class="portraits-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page drucke" data-page="drucke" aria-label="Galerie Drucke" hidden>
+      <div class="drucke-window" role="region" aria-label="Bildergalerie Drucke">
+        <div class="drucke-items"></div>
+      </div>
+      <button class="drucke-edge drucke-edge-left" type="button" data-drucke-scroll="-1" aria-label="Galerie zurückblättern"></button>
+      <button class="drucke-edge drucke-edge-right" type="button" data-drucke-scroll="1" aria-label="Galerie vorwärtsblättern"></button>
+      <input class="drucke-slider" type="range" min="0" max="1000" step="10" value="0" aria-label="Position in der Bildergalerie">
+      <p class="drucke-error" role="alert" hidden>Einige Vorschaubilder konnten nicht geladen werden.</p>
     </section>
 
     <section class="page sculpture" data-page="plastik" aria-label="Plastik" hidden>

@@ -20,7 +20,20 @@ entsprechenden Schaltflächen oder die linken und rechten Pfeiltasten. Bei
 Mausbewegung über einer Seite erscheint eine Lupe; die Seite lässt sich auch
 in Originalgrösse öffnen. Die Blattbewegung ist eine CSS-Annäherung an das
 Original und entfällt bei reduzierter Bewegung.
-Die weiteren Unterseiten unter Grafik und Plastik sind noch Platzhalter.
+Unter Grafik zeigt Tusche 45 Bilder in fünf Reihen und neun Spalten. Bei
+Hover oder Tastaturfokus vergrössert sich das ausgewählte Bild, während sich
+die übrigen Bilder entsprechend ihrer Zeile und Spalte neu anordnen.
+Kreide zeigt 28 quadratische Bildausschnitte in vier Reihen. Bei Hover oder
+Tastaturfokus erscheint das vollständige Vorschaubild und die Umgebung
+verblasst. Studien zeigt 28 überlagerte, teilweise freigestellte Zeichnungen;
+bei Hover oder Fokus entfalten sie sich zum vollständigen Vorschaubild.
+Portraits zeigt 17 überlappende, verformte Bilder: Bei Hover oder Fokus
+glätten und vergrössern sie sich; danach erscheint ein weicher Schatten.
+Drucke zeigt 73 Bilder in einer diagonalen, perspektivischen Reihe. Bei Hover
+oder Fokus klappt das Bild nach vorne. Figurenschieber, Randzonen, Mausrad und
+Tastatur bewegen die Reihe bis das letzte Bild vollständig sichtbar ist. Alle
+fünf Galerien öffnen ihre Bilder im gemeinsamen
+Bildbetrachter; die Unterseiten unter Plastik sind noch Platzhalter.
 Umgesetzt ist auch der Weg Malerei → Leinwand mit Bildbetrachter,
 Galerie- und Einzelbildnavigation. In der Leinwand-Galerie bewegen Hover über
 den seitlichen Pfeilen sowie die linken und rechten Pfeiltasten die Bilder.
@@ -59,13 +72,27 @@ Repositorys wurde bestätigt; für eine anderweitige Weiterverwendung der
 enthaltenen Bilder und Schriften sind die jeweiligen Nutzungsrechte separat zu
 beachten. Die Bildreihenfolgen entsprechen `XML/Leinwand.xml`,
 `XML/Figurative.xml`, `XML/Abstrakta.xml`, `XML/Akte.xml` und
-`XML/Miniaturen.xml`.
+`XML/Miniaturen.xml`, `XML/Tusche.xml`, `XML/Kreide.xml` und
+`XML/Studien.xml`, `XML/Portraits.xml` und `XML/Drucke.xml`.
 
 Die Anordnung und manche Interaktionen bleiben Annäherungen an die
 Ruffle-Vorschau. In Figurative sind die im Original zufälligen Grössen- und
 Höhenvariationen deterministisch angenähert; das weisse Leuchten ist ein
 CSS-Schatten. Miniaturen verwendet ebenfalls deterministische Höhenvariationen;
 die perspektivische Verzerrung und das Leuchten sind mit CSS angenähert.
+In Tusche sind die zufälligen Perlin-Verschiebungen und die Bewegung zwischen
+den Rasterzuständen durch deterministische Variationen und CSS angenähert;
+bei reduzierter Bewegung erfolgen die Grössenänderungen ohne Übergang.
+Die Überblendung in Kreide ist mit CSS angenähert; bei reduzierter Bewegung
+erfolgt die Aufhellung ohne Übergang.
+Studien verwendet vorab freigestellte Vorschaubilder; das dynamische
+Freistellen des Originals wird durch CSS-Bewegung und Überblendung angenähert
+und entfällt bei reduzierter Bewegung.
+In Portraits nähern individuelle SVG-Displacement-Filter das Perlin Noise
+des Originals an. Ihre Seeds ändern sich nach der Auswahl deterministisch;
+bei reduzierter Bewegung erfolgt das Glätten ohne Animation.
+In Drucke ist die perspektivische Verformung mit CSS angenähert; bei reduzierter
+Bewegung klappt das Bild ohne Übergang auf.
 Die Menüschrift und ihre Hover-/Fokus-Unterstreichungen
 verwenden statische SVG-Displacement-Filter. Die originalen Kachelrahmen bleiben
 erhalten und erhalten zusätzlich denselben Filter mit je eigenem Seed.
