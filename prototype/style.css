@@ -12,9 +12,31 @@ body {
 
 .stage-container {
   position: relative;
-  width: 85vw;
+  width: min(85vw, calc(95vh * 1000 / 590));
   aspect-ratio: 1000 / 590;
   overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  body { min-height: 100dvh; }
+  .stage-container { width: min(85vw, calc(95dvh * 1000 / 590)); }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  body {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    min-height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+  .stage-container { width: min(85vh, calc(95vw * 1000 / 590)); }
+  @supports (height: 100dvh) {
+    body { width: 100dvh; }
+    .stage-container { width: min(85dvh, calc(95vw * 1000 / 590)); }
+  }
 }
 
 .stage {

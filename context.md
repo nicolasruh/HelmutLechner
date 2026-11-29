@@ -10,9 +10,10 @@ vom Original.
   Webtechnologien nachbilden. Besonders wichtig ist ihr handgemachter,
   organischer Charakter.
 - Basis: Bühne von intern 1000 × 590 Pixeln, ohne responsives Redesign.
-  Sie wird proportional auf 85 % der Fensterbreite skaliert und zentriert.
-  Ist sie höher als das Fenster, ist sie vertikal scrollbar; stark abweichende
-  Formate wie Hochformat sollen später gesondert behandelt werden.
+  Sie wird proportional auf höchstens 85 % der Fensterbreite und 95 % der
+  Fensterhöhe skaliert und zentriert. Bei Geräten mit primärer Touch-Bedienung
+  im Hochformat wird die Ansicht seitlich als Querformat dargestellt; eine
+  separate Hochformatansicht gibt es nicht.
 - Die ursprünglichen Filme haben 1000 × 590 Pixel; die ursprüngliche Einbettung
   nutzte 100 % × 100 % und Flash `Stage.scaleMode = "noScale"`. Die feste Bühne
   ist eine bewusste Vereinfachung für den ersten Prototyp.
@@ -347,11 +348,16 @@ vom Original.
   Scrollen, Animationen und Übergang zur Detailansicht. Bei unklaren Konzepten
   zunächst nachfragen. Die Umsetzung anschliessend pro Galerie mit dem Original
   vergleichen und ihre Bedienung prüfen.
-- Weitere noch offene Unterseiten danach ergänzen. Komplexe Animationen, eine mögliche
-  Shader-Implementierung und das Entknüllen eines Bildes können separat folgen;
-  Hochformat bleibt ein eigenständiger Schritt.
+- Komplexe Animationen, eine mögliche Shader-Implementierung und das
+  Entknüllen eines Bildes können separat folgen; eine eigene Hochformatansicht
+  ist derzeit nicht vorgesehen.
 
 ## Validierung
+
+Die höhenbegrenzte Skalierung und die gedrehte Touch-Ansicht wurden in
+verschiedenen Fenstergrössen und Geräteausrichtungen geprüft. Touch-Navigation,
+Fundgrube und das Ziehen im Katalog funktionieren auch in der gedrehten
+Ansicht.
 
 Der Prototyp wurde lokal direkt per `file://` im Browser geprüft: Navigation,
 37 Bilder, Bildwechsel inklusive Umlauf, Galerie-Schieber mit Maus und

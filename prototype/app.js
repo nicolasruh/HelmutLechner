@@ -83,6 +83,7 @@ const katalogHint = document.querySelector('.katalog-hint');
 const katalogCount = document.querySelector('.katalog-count');
 const katalogError = document.querySelector('.katalog-error');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const rotatedScreen = window.matchMedia('(pointer: coarse) and (orientation: portrait)');
 const siteRoot = new URL('.', document.currentScript.src);
 
 function routeUrl(route) {
@@ -164,10 +165,11 @@ let stackFollowsSelection = false;
 let stackPointerActive = false;
 
 function scaleStage() {
-  stage.style.setProperty('--stage-scale', stageContainer.getBoundingClientRect().width / 1000);
+  stage.style.setProperty('--stage-scale', parseFloat(getComputedStyle(stageContainer).width) / 1000);
 }
 
 window.addEventListener('resize', scaleStage);
+new ResizeObserver(scaleStage).observe(stageContainer);
 scaleStage();
 
 menu.addEventListener('click', (event) => {
@@ -2054,19 +2056,21 @@ katalogPages.forEach((page) => {
     const direction = button === katalogNext ? 1 : -1;
     if (event.button !== 0 || !startKatalogTurn(direction)) return;
     katalogTurn.pointerId = event.pointerId;
-    katalogTurn.startX = event.clientX;
-    katalogTurn.scale = katalog.getBoundingClientRect().width / 1000;
+    katalogTurn.startX = rotatedScreen.matches ? event.clientY : event.clientX;
+    katalogTurn.scale = parseFloat(getComputedStyle(stage).getPropertyValue('--stage-scale'));
     button.setPointerCapture(event.pointerId);
   });
   button.addEventListener('pointermove', (event) => {
     if (!katalogTurn || katalogTurn.pointerId !== event.pointerId) return;
-    const distance = (katalogTurn.startX - event.clientX) * katalogTurn.direction / katalogTurn.scale;
+    const position = rotatedScreen.matches ? event.clientY : event.clientX;
+    const distance = (katalogTurn.startX - position) * katalogTurn.direction / katalogTurn.scale;
     katalogTurn.angle = Math.max(0, Math.min(180, distance / 378 * 180));
     if (!reducedMotion.matches) katalogSheet.style.transform = `rotateY(${-katalogTurn.angle * katalogTurn.direction}deg)`;
   });
   button.addEventListener('pointerup', (event) => {
     if (!katalogTurn || katalogTurn.pointerId !== event.pointerId) return;
-    const distance = Math.abs(event.clientX - katalogTurn.startX);
+    const position = rotatedScreen.matches ? event.clientY : event.clientX;
+    const distance = Math.abs(position - katalogTurn.startX);
     finishKatalogTurn(distance < 5 || katalogTurn.angle >= 45);
   });
   button.addEventListener('pointercancel', (event) => {

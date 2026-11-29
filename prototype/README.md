@@ -25,9 +25,12 @@ umgestellt. Diese Umstellung und die interaktive Website benötigen JavaScript.
 Ein direkter Aufruf per `file://` wird nicht unterstützt.
 
 Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
-85 % der Fensterbreite skaliert und zentriert. Ist sie höher als das Fenster,
-kann vertikal gescrollt werden. Die vorhandenen Bilder werden dabei mit skaliert;
-ein separates Layout für Hochformat gibt es noch nicht.
+höchstens 85 % der Fensterbreite und 95 % der Fensterhöhe skaliert und
+zentriert. Auf Geräten mit primärer Touch-Bedienung wird die Ansicht im
+Hochformat seitlich gedreht, sodass sie beim Drehen des Geräts im Querformat
+lesbar ist. Eine Bildschirm-Ausrichtungssperre wird nicht benötigt. Die
+vorhandenen Bilder werden mit skaliert; ein separates Hochformat-Layout gibt es
+nicht.
 
 Die Hauptseiten Zur Person, Malerei, Grafik und Plastik sind erreichbar.
 Unter Zur Person sind Home = Zuhause, IN MEMORIAM, Ausstellungen, Katalog und
