@@ -9,9 +9,18 @@ kann vertikal gescrollt werden. Die vorhandenen Bilder werden dabei mit skaliert
 ein separates Layout für Hochformat gibt es noch nicht.
 
 Die Hauptseiten Zur Person, Malerei, Grafik und Plastik sind erreichbar.
-Unterseiten sind bis auf Leinwand, Figurative, Abstrakta, Akt und Miniaturen noch nicht
-verfügbar; ihre Beschriftungen und Vorschaubilder sind Platzhalter. Auf Zur
-Person lässt sich die Biografie mit Mausrad, Pfeiltasten oder dem Schieber lesen.
+Unter Zur Person sind Home = Zuhause, IN MEMORIAM, Ausstellungen, Katalog und
+Kontakt umgesetzt; das Gästebuch entfällt bewusst. Auf Zur Person und Home =
+Zuhause lassen sich die Texte mit Mausrad, Pfeiltasten oder dem Schieber lesen.
+Die zehn Bilder auf Home = Zuhause zeigen bei Hover oder Tastaturfokus eine
+grössere Vorschau und öffnen den gemeinsamen Bildbetrachter. Der vollständige
+Text ist zusätzlich über einen Screenreader-Link als Textdatei verfügbar.
+Im Katalog blättern Ziehen oder Klicken an der unteren Seitenecke, die
+entsprechenden Schaltflächen oder die linken und rechten Pfeiltasten. Bei
+Mausbewegung über einer Seite erscheint eine Lupe; die Seite lässt sich auch
+in Originalgrösse öffnen. Die Blattbewegung ist eine CSS-Annäherung an das
+Original und entfällt bei reduzierter Bewegung.
+Die weiteren Unterseiten unter Grafik und Plastik sind noch Platzhalter.
 Umgesetzt ist auch der Weg Malerei → Leinwand mit Bildbetrachter,
 Galerie- und Einzelbildnavigation. In der Leinwand-Galerie bewegen Hover über
 den seitlichen Pfeilen sowie die linken und rechten Pfeiltasten die Bilder.

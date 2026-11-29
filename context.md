@@ -103,13 +103,25 @@ vollständige Portierung.
   Die Auswahl bleibt beim Verlassen des Bildes bestehen. Ein Blumenschieber,
   unsichtbare Randzonen, Mausrad und Tastatur bewegen die Reihe horizontal.
   Das Original variiert die Bildhöhen leicht mit zufälligem Perlin Noise.
+- Home = Zuhause kombiniert einen vertikal scrollenden Text mit einem festen
+  Mosaik aus zehn Bildern gemäss `XML/HomeZuhause.xml`. Bei Hover erscheint
+  das jeweilige Bild mittig in Originalgrösse auf einem abgedunkelten
+  Textbereich; ein Klick öffnet den gemeinsamen Bildbetrachter.
+- IN MEMORIAM verwendet ein einzelnes Hintergrundbild, Ausstellungen eine
+  statische Ansicht. Kontakt zeigt Texte und ein Briefsymbol; auf das
+  Gästebuch wird auf ausdrücklichen Wunsch verzichtet.
+- Der Katalog verwendet die vier Seiten aus `XML/pages.xml`. Das Original
+  zeigt zunächst eine rechte Seite, dann eine Doppelseite und zuletzt eine
+  linke Seite. Blättern erfolgt durch Ziehen an der Ecke; eine Lupe zeigt bei
+  Mausbewegung einen vergrösserten Ausschnitt.
 
 ## Aktueller Prototyp und Asset-Abgleich
 
-- Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik
-  sowie Leinwand, Figurative, Abstrakta, Akt und Miniaturen mit gemeinsamem Bildbetrachter,
-  Navigation zurück und per Browser-History.
-  Die weiteren Unterseiten und das Gästebuch sind noch Platzhalter.
+- Umgesetzt: die vier Hauptseiten Zur Person, Malerei, Grafik und Plastik,
+  alle fünf Unterseiten von Zur Person sowie Leinwand, Figurative, Abstrakta,
+  Akt und Miniaturen mit gemeinsamem Bildbetrachter, Navigation zurück und
+  per Browser-History. Das Gästebuch und entsprechende Verweise entfallen
+  bewusst; weitere Galerien unter Grafik und Plastik sind zunächst zurückgestellt.
 - Ein zwischenzeitlicher Versuch für die vier übrigen Malerei-Galerien wurde
   verworfen und der Prototyp auf den zuletzt gepushten Stand zurückgesetzt;
   Figurative, Abstrakta und Akt wurden anschliessend einzeln neu umgesetzt.
@@ -167,6 +179,15 @@ vollständige Portierung.
   Vorschaubilder und, auf Grafik, die Originalrahmen. Die Hover-Effekte sind
   angenähert; auf Grafik wurde ein fehlerhaft rechteckig beschnittener
   Export-Filter durch einen CSS-Textschatten ersetzt.
+- Home = Zuhause verwendet die ursprünglichen Textumrisse, Hintergründe und
+  Bildpositionen. Die zehn Bilder zeigen bei Hover oder Fokus eine Vorschau
+  und öffnen ihren eigenen Bildsatz im gemeinsamen Bildbetrachter. Der Text
+  ist auch als verlinkte Textdatei zugänglich.
+- IN MEMORIAM und Ausstellungen nutzen die Originalgrafiken. Kontakt
+  kombiniert das Original ohne Gästebuch und veraltete Mailadresse mit dem
+  vorhandenen aktuellen Mailto-Link. Der Katalog verwendet die vier
+  Originalseiten, eine Lupe und eine per Ecke, Klick oder Tastatur bedienbare
+  Blattbewegung; die CSS-Perspektive nähert die Flash-Faltung an.
 - Dies ist eine Prüfung der bisher bearbeiteten Ansichten, keine vollständige
   Inventarisierung aller noch nicht portierten Unterseiten. Die
   Startseiten-Symbole zeigen ihre Infotafeln bei Hover/Fokus; der Brief öffnet
@@ -229,7 +250,8 @@ vollständige Portierung.
   ein regelbarer Bild-Displacement-Effekt sind noch offen. Jeweils mit Ruffle
   vergleichen, die Technik vom jeweiligen Originalbefund abhängig wählen und
   reduzierte Bewegung beachten.
-- Später die verbleibenden Galerien schrittweise umsetzen. Jede
+- Später die zurückgestellten Galerien unter Grafik und Plastik schrittweise
+  umsetzen. Jede
   Galerie soll ihre eigene visuelle Gestaltung und Funktionalität einschliesslich
   des jeweiligen Hover-Effekts möglichst originalgetreu abbilden; nicht
   pauschal das Leinwand-Layout auf alle übertragen. Die gemeinsame Detailansicht
@@ -239,7 +261,7 @@ vollständige Portierung.
   Scrollen, Animationen und Übergang zur Detailansicht. Bei unklaren Konzepten
   zunächst nachfragen. Die Umsetzung anschliessend pro Galerie mit dem Original
   vergleichen und ihre Bedienung prüfen.
-- Weitere Unterseiten danach ergänzen. Komplexe Animationen, eine mögliche
+- Weitere noch offene Unterseiten danach ergänzen. Komplexe Animationen, eine mögliche
   Shader-Implementierung und das Entknüllen eines Bildes können separat folgen;
   Hochformat bleibt ein eigenständiger Schritt.
 
@@ -304,3 +326,11 @@ Stapelbilder liegen auch bei 390 Pixeln Fensterbreite innerhalb des Stapels.
 Alle 144 Bilder und Thumbnails entsprechen dem Originalarchiv, ihre Reihenfolge
 dem XML. Die übrigen vier Galerien und ihre Viewer-Routen wurden erneut
 aufgerufen.
+Die fünf Personenseiten wurden lokal geprüft; Home = Zuhause, Kontakt,
+Ausstellungen und der Katalog auch visuell mit Ruffle verglichen. Getestet
+wurden die Routen, alle zehn Zuhause-Bilder und Stapelvorschauen, Hover,
+Textschieber, Bildwechsel und Diashowstopp. Beim Katalog wurden Ziehen,
+Abbruch einer kurzen Ziehbewegung, Tastatur, Lupe, Rückkehr während einer
+Blattbewegung und reduzierte Bewegung geprüft. Die Katalognavigation
+funktionierte auch bei 390 Pixeln Fensterbreite. Kontakt und die fünf
+Personenlinks enthalten keine Gästebuchverweise.

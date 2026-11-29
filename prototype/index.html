@@ -46,11 +46,11 @@
           <a class="menu-item" href="#/person"><span class="menu-label"><span class="menu-text">Zur Person</span></span></a>
           <div class="submenu">
             <div class="submenu-backdrop" aria-hidden="true"></div>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Home = Zuhause</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">IN MEMORIAM</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Ausstellungen</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Katalog</span></span></span>
-            <span class="menu-item" title="Noch nicht verfügbar"><span class="menu-label"><span class="menu-text">Kontakt</span></span></span>
+            <a class="menu-item" href="#/zuhause"><span class="menu-label"><span class="menu-text">Home = Zuhause</span></span></a>
+            <a class="menu-item" href="#/memoriam"><span class="menu-label"><span class="menu-text">IN MEMORIAM</span></span></a>
+            <a class="menu-item" href="#/ausstellungen"><span class="menu-label"><span class="menu-text">Ausstellungen</span></span></a>
+            <a class="menu-item" href="#/katalog"><span class="menu-label"><span class="menu-text">Katalog</span></span></a>
+            <a class="menu-item" href="#/kontakt"><span class="menu-label"><span class="menu-text">Kontakt</span></span></a>
           </div>
         </div>
         <div class="menu-group">
@@ -151,13 +151,62 @@
         Unser Großvater war ein sehr intellektueller Mensch. Wir werden es immer bedauern, daß er sterben mußte bevor wir ihm adäquate Gesprächspartner sein konnten. Wir hätten ihn so vieles zu fragen... So bleibt uns nur sein Werk, um etwas über ihn und sein Leben zu erfahren – doch das ist ein reiches Erbe. Wir hoffe sehr, daß seine Kunst auch Ihnen etwas zu sagen hat.</p>
       </div>
       <div class="person-links" aria-label="Weitere Bereiche zur Person">
-        <span class="person-link unavailable" style="--x:50px;--y:349px" title="Home = Zuhause: noch nicht verfügbar"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></span>
-        <span class="person-link unavailable" style="--x:49px;--y:389px" title="In Memoriam: noch nicht verfügbar"><img src="assets/original/person-22.svg" alt="In Memoriam"></span>
-        <span class="person-link unavailable" style="--x:50px;--y:428px" title="Ausstellungen: noch nicht verfügbar"><img src="assets/original/person-30.svg" alt="Ausstellungen"></span>
-        <span class="person-link unavailable" style="--x:52px;--y:467px" title="Katalog: noch nicht verfügbar"><img src="assets/original/person-24.svg" alt="Katalog"></span>
-        <span class="person-link unavailable" style="--x:56px;--y:506px" title="Kontakt: noch nicht verfügbar"><img src="assets/original/person-26.svg" alt="Kontakt"></span>
-        <span class="person-link unavailable" style="--x:58px;--y:545px" title="Gästebuch: noch nicht verfügbar"><img src="assets/original/person-28.svg" alt="Gästebuch"></span>
+        <a class="person-link" href="#/zuhause" style="--x:50px;--y:349px"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></a>
+        <a class="person-link" href="#/memoriam" style="--x:49px;--y:389px"><img src="assets/original/person-22.svg" alt="In Memoriam"></a>
+        <a class="person-link" href="#/ausstellungen" style="--x:50px;--y:428px"><img src="assets/original/person-30.svg" alt="Ausstellungen"></a>
+        <a class="person-link" href="#/katalog" style="--x:52px;--y:467px"><img src="assets/original/person-24.svg" alt="Katalog"></a>
+        <a class="person-link" href="#/kontakt" style="--x:56px;--y:506px"><img src="assets/original/person-26.svg" alt="Kontakt"></a>
       </div>
+    </section>
+
+    <section class="page zuhause" data-page="zuhause" aria-label="Home = Zuhause" hidden>
+      <img class="zuhause-background" src="assets/original/zuhause-buehne.svg" alt="">
+      <div class="zuhause-text" tabindex="0" role="region" aria-label="Home = Zuhause; scrollbarer Text">
+        <img src="assets/original/zuhause-text.svg" alt="" aria-hidden="true">
+        <a class="visually-hidden" href="assets/zuhause/text.txt">Den vollständigen Text als Textdatei lesen</a>
+      </div>
+      <input class="zuhause-slider" type="range" min="0" max="1000" value="0" aria-label="Position im Text Home = Zuhause">
+      <div class="zuhause-preview" aria-hidden="true" hidden><img alt=""></div>
+      <div class="zuhause-items" aria-label="Bilder zu Home = Zuhause"></div>
+      <p class="zuhause-error" role="alert" hidden>Einige Bilder konnten nicht geladen werden.</p>
+    </section>
+
+    <section class="page memoriam" data-page="memoriam" aria-label="In Memoriam" hidden>
+      <p class="visually-hidden">In Memoriam: Helmut Lechner, 1924–1993.</p>
+    </section>
+
+    <section class="page ausstellungen" data-page="ausstellungen" aria-label="Ausstellungen" hidden>
+      <img src="assets/original/ausstellungen.svg" alt="" aria-hidden="true">
+      <div class="visually-hidden">
+        <p>Helmut Lechner stellte zu seinen Lebzeiten relativ wenig aus; eigentlich nur, wenn jemand mit einer expliziten Bitte auf ihn zukam. Einem größeren Publikum zugänglich waren seine Werke bisher hauptsächlich in der Umgebung seines Wohnsitzes:</p>
+        <p>Karlsruhe (1965), Gaggenau (1972), Rastatt (1973), Nancy (1974), Staßbourg (1974), Schloß Ettlingen (1981), Linkenheim (1982). Retrospektive: Montpellier (2000).</p>
+      </div>
+    </section>
+
+    <section class="page katalog" data-page="katalog" aria-label="Ausstellungskatalog Montpellier 2000" hidden>
+      <div class="katalog-spread" aria-label="Katalogseiten">
+        <a class="katalog-page katalog-page-left" target="_blank" rel="noopener" aria-label="Linke Katalogseite in Originalgrösse öffnen" hidden><img alt=""></a>
+        <a class="katalog-page katalog-page-right" target="_blank" rel="noopener" aria-label="Rechte Katalogseite in Originalgrösse öffnen"><img alt=""></a>
+        <div class="katalog-sheet" aria-hidden="true" hidden>
+          <img class="katalog-sheet-front" alt="">
+          <img class="katalog-sheet-back" alt="">
+        </div>
+        <div class="katalog-lupe" aria-hidden="true" hidden></div>
+        <button class="katalog-turn katalog-previous" type="button" aria-label="Vorherige Katalogseiten" hidden></button>
+        <button class="katalog-turn katalog-next" type="button" aria-label="Nächste Katalogseiten"></button>
+      </div>
+      <img class="katalog-hint" src="assets/original/katalog-blaettern.svg" alt="" aria-hidden="true">
+      <p class="katalog-count visually-hidden" aria-live="polite"></p>
+      <p class="katalog-error" role="alert" hidden>Eine Katalogseite konnte nicht geladen werden.</p>
+    </section>
+
+    <section class="page kontakt" data-page="kontakt" aria-label="Kontakt" hidden>
+      <img class="kontakt-background" src="assets/original/kontakt-buehne.svg" alt="" aria-hidden="true">
+      <div class="visually-hidden">
+        <p>Dies ist unser Großvater, Helmut Lechner. Gerade wegen seiner Abstraktheit trifft dieses Selbstportrait sehr genau, was wir noch von ihm in Erinnerung behalten haben, überlagert vom Eindruck seines Werkes.</p>
+        <p>Falls auch Ihnen Helmut Lechners Kunst und/oder diese Webseite gefallen hat, würden wir uns riesig über eine Rückmeldung freuen. Sollten sie gar Interesse am Erwerb eines Bildes haben werden wir Ihre Anfrage gern im Kreise der Familie besprechen. Nicolas &amp; Nina Ruh</p>
+      </div>
+      <a class="kontakt-mail" href="mailto:nicolas_ruh@hotmail.com"><img src="assets/original/kontakt-brief.png" alt="">nicolas_ruh@hotmail.com</a>
     </section>
 
     <section class="page painting" data-page="malerei" aria-label="Malerei" hidden>

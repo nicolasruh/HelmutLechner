@@ -36,6 +36,24 @@ const playButton = document.querySelector('#play');
 const person = document.querySelector('.person');
 const personText = document.querySelector('.person-text');
 const personSlider = document.querySelector('.person-slider');
+const zuhause = document.querySelector('.zuhause');
+const zuhauseText = document.querySelector('.zuhause-text');
+const zuhauseSlider = document.querySelector('.zuhause-slider');
+const zuhausePreview = document.querySelector('.zuhause-preview');
+const zuhausePreviewImage = zuhausePreview.querySelector('img');
+const zuhauseItems = document.querySelector('.zuhause-items');
+const zuhauseError = document.querySelector('.zuhause-error');
+const katalog = document.querySelector('.katalog');
+const katalogPages = [...document.querySelectorAll('.katalog-page')];
+const katalogPrevious = document.querySelector('.katalog-previous');
+const katalogNext = document.querySelector('.katalog-next');
+const katalogSheet = document.querySelector('.katalog-sheet');
+const katalogSheetFront = document.querySelector('.katalog-sheet-front');
+const katalogSheetBack = document.querySelector('.katalog-sheet-back');
+const katalogLupe = document.querySelector('.katalog-lupe');
+const katalogHint = document.querySelector('.katalog-hint');
+const katalogCount = document.querySelector('.katalog-count');
+const katalogError = document.querySelector('.katalog-error');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const numbers = [...Array.from({ length: 18 }, (_, i) => i + 1), 20, 19, ...Array.from({ length: 17 }, (_, i) => i + 21)];
 const files = numbers.map((number) => `Leinwand${String(number).padStart(3, '0')}.jpg`);
@@ -60,6 +78,12 @@ const galleries = {
     title: 'Miniaturen',
     path: 'assets/miniaturen',
     files: Array.from({ length: 72 }, (_, i) => `Miniaturen${String(i + 1).padStart(3, '0')}.jpg`),
+  },
+  zuhause: {
+    title: 'Home = Zuhause',
+    path: 'assets/zuhause',
+    thumbnailPath: 'assets/zuhause',
+    files: Array.from({ length: 10 }, (_, i) => `pic${String(i + 1).padStart(3, '0')}.jpg`),
   },
 };
 let currentIndex = 0;
@@ -187,6 +211,7 @@ function configureViewer(key) {
   viewerThumbnails.replaceChildren();
   viewerThumbnails.style.setProperty('--stack-step', `${Math.min(11, 410 / (config.files.length - 1))}px`);
   document.querySelector('.viewer-back').href = `#/${key}`;
+  const thumbnailPath = config.thumbnailPath || `${config.path}/Thumbs`;
 
   config.files.forEach((file, index) => {
     const thumbnail = document.createElement('a');
@@ -201,7 +226,7 @@ function configureViewer(key) {
     const edge = document.createElement('span');
     edge.className = 'stack-edge';
     edge.style.setProperty('--stack-distortion', `url(#${filter.id})`);
-    edge.style.backgroundImage = `linear-gradient(rgba(230, 230, 230, .3), rgba(230, 230, 230, .3)), url("${config.path}/Thumbs/${file}")`;
+    edge.style.backgroundImage = `linear-gradient(rgba(230, 230, 230, .3), rgba(230, 230, 230, .3)), url("${thumbnailPath}/${file}")`;
     const image = document.createElement('img');
     image.alt = '';
     image.addEventListener('load', () => {
@@ -210,7 +235,7 @@ function configureViewer(key) {
     image.addEventListener('error', () => {
       image.alt = `Bild ${index + 1} nicht verfügbar`;
     });
-    image.src = `${config.path}/Thumbs/${file}`;
+    image.src = `${thumbnailPath}/${file}`;
     const preview = document.createElement('span');
     preview.className = 'stack-preview';
     preview.append(image);
@@ -288,12 +313,13 @@ function render() {
     } else {
       valid = false;
     }
-  } else if (!['start', 'person', 'malerei', 'grafik', 'plastik', 'leinwand', 'figurative', 'abstrakta', 'akt', 'miniaturen'].includes(page) || parts.length > 1) {
+  } else if (!['start', 'person', 'malerei', 'grafik', 'plastik', 'memoriam', 'ausstellungen', 'katalog', 'kontakt', ...Object.keys(galleries)].includes(page) || parts.length > 1) {
     valid = false;
   }
 
   if (!valid) page = 'start';
   const enteringViewer = page === 'viewer' && (viewer.hidden || viewerGallery !== galleryKey);
+  const enteringKatalog = page === 'katalog' && katalog.hidden;
   if (page === 'viewer' && viewerGallery !== galleryKey) {
     stopSlideshow();
     configureViewer(galleryKey);
@@ -316,10 +342,15 @@ function render() {
   if (page !== 'abstrakta') stopAbstraktaScroll();
   if (page !== 'akt') resetAktSelection();
   if (page !== 'miniaturen') stopMiniaturenScroll();
+  if (page !== 'zuhause') zuhausePreview.hidden = true;
+  if (page !== 'katalog') {
+    resetKatalogTurn();
+    katalogLupe.hidden = true;
+  }
   menu.dataset.theme = page;
   routeError.hidden = valid;
   pages.forEach((section) => { section.hidden = section.dataset.page !== page; });
-  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', viewer: galleryKey ? galleries[galleryKey].title : '' };
+  const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
   document.title = `Helmut Lechner – ${titles[page]}`;
 
   if (page === 'viewer') {
@@ -351,6 +382,10 @@ function render() {
     syncMiniaturenSlider();
   } else if (page === 'person') {
     syncPersonSlider();
+  } else if (page === 'zuhause') {
+    syncZuhauseSlider();
+  } else if (enteringKatalog) {
+    showKatalogSpread(0);
   }
 }
 
@@ -943,6 +978,201 @@ aktRegions.forEach(({ hit, frame, color }, index) => {
 });
 aktBackground.addEventListener('error', () => { aktError.hidden = false; });
 aktBackground.src = 'assets/backgrounds/aktgallerie.jpg';
+
+const zuhausePositions = [
+  [783, 0, 80, 60], [863, 0, 130, 165], [783, 60, 80, 105],
+  [783, 165, 110, 240], [893, 165, 100, 100], [893, 265, 100, 80],
+  [893, 345, 45, 60], [938, 345, 55, 175], [783, 405, 155, 115], [783, 520, 210, 70],
+];
+
+function syncZuhauseSlider() {
+  const maxScroll = zuhauseText.scrollHeight - zuhauseText.clientHeight;
+  zuhauseSlider.value = maxScroll > 0 ? Math.round(zuhauseText.scrollTop / maxScroll * 1000) : 0;
+}
+
+zuhauseSlider.addEventListener('input', () => {
+  zuhauseText.scrollTop = Number(zuhauseSlider.value) / 1000 * (zuhauseText.scrollHeight - zuhauseText.clientHeight);
+});
+zuhauseText.addEventListener('scroll', syncZuhauseSlider);
+zuhause.addEventListener('wheel', (event) => {
+  if (zuhauseText.contains(event.target) || zuhauseSlider.contains(event.target)) return;
+  const maxScroll = zuhauseText.scrollHeight - zuhauseText.clientHeight;
+  if (event.deltaY < 0 ? zuhauseText.scrollTop > 0 : zuhauseText.scrollTop < maxScroll) {
+    event.preventDefault();
+    zuhauseText.scrollTop += event.deltaY;
+  }
+}, { passive: false });
+
+zuhausePositions.forEach(([x, y, width, height], index) => {
+  const link = document.createElement('a');
+  link.className = 'zuhause-item';
+  link.href = `#/zuhause/${index + 1}`;
+  link.setAttribute('aria-label', `Bild ${index + 1} aus Home = Zuhause öffnen`);
+  link.style.cssText = `--x:${x}px;--y:${y}px;--w:${width}px;--h:${height}px`;
+  const image = document.createElement('img');
+  image.alt = '';
+  image.addEventListener('error', () => { zuhauseError.hidden = false; });
+  image.src = `${galleries.zuhause.path}/${galleries.zuhause.files[index]}`;
+  link.append(image);
+  const showPreview = () => {
+    zuhausePreviewImage.src = image.src;
+    zuhausePreview.hidden = false;
+  };
+  link.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') showPreview();
+  });
+  link.addEventListener('pointerleave', () => {
+    if (!link.matches(':focus-visible')) zuhausePreview.hidden = true;
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) showPreview();
+  });
+  link.addEventListener('blur', () => { zuhausePreview.hidden = true; });
+  zuhauseItems.append(link);
+});
+zuhausePreviewImage.addEventListener('error', () => { zuhauseError.hidden = false; });
+
+const katalogFiles = ['seite1a.jpg', 'seite2d.jpg', 'seite3a.jpg', 'seite4a.jpg'];
+const katalogSpreads = [[null, 0], [1, 2], [3, null]];
+let katalogSpread = 0;
+let katalogTurn = null;
+let katalogTurnTimer = null;
+
+function setKatalogPage(side, pageNumber) {
+  const page = katalogPages[side];
+  page.hidden = pageNumber === null;
+  if (pageNumber === null) return;
+  const src = `assets/katalog/${katalogFiles[pageNumber]}`;
+  page.href = src;
+  page.querySelector('img').src = src;
+  page.querySelector('img').alt = `Katalogseite ${pageNumber + 1}`;
+  page.setAttribute('aria-label', `Katalogseite ${pageNumber + 1} in Originalgrösse öffnen`);
+}
+
+function showKatalogSpread(index) {
+  katalogSpread = index;
+  katalogLupe.hidden = true;
+  katalogSpreads[index].forEach((pageNumber, side) => setKatalogPage(side, pageNumber));
+  katalogPrevious.hidden = index === 0;
+  katalogNext.hidden = index === katalogSpreads.length - 1;
+  katalogHint.hidden = index !== 0;
+  katalogCount.textContent = ['Katalogseite 1 von 4', 'Katalogseiten 2 und 3 von 4', 'Katalogseite 4 von 4'][index];
+}
+
+function resetKatalogTurn() {
+  if (!katalogTurn) return;
+  clearTimeout(katalogTurnTimer);
+  katalogTurnTimer = null;
+  katalogTurn = null;
+  katalogSheet.hidden = true;
+  katalogSheet.classList.remove('is-animating');
+  showKatalogSpread(katalogSpread);
+}
+
+function startKatalogTurn(direction) {
+  const next = katalogSpread + direction;
+  if (katalogTurn || next < 0 || next >= katalogSpreads.length) return false;
+  const side = direction > 0 ? 1 : 0;
+  const front = katalogSpreads[katalogSpread][side];
+  const back = katalogSpreads[next][1 - side];
+  katalogTurn = { next, direction, angle: 0 };
+  katalogLupe.hidden = true;
+  katalogHint.hidden = true;
+  katalogSheetFront.src = `assets/katalog/${katalogFiles[front]}`;
+  katalogSheetBack.src = `assets/katalog/${katalogFiles[back]}`;
+  katalogSheet.className = `katalog-sheet ${direction > 0 ? 'forward' : 'backward'}`;
+  katalogSheet.style.transform = 'rotateY(0deg)';
+  katalogSheet.hidden = false;
+  setKatalogPage(side, katalogSpreads[next][side]);
+  return true;
+}
+
+function finishKatalogTurn(commit) {
+  if (!katalogTurn) return;
+  const turn = katalogTurn;
+  const complete = () => {
+    katalogTurnTimer = null;
+    katalogTurn = null;
+    katalogSheet.hidden = true;
+    katalogSheet.classList.remove('is-animating');
+    showKatalogSpread(commit ? turn.next : katalogSpread);
+  };
+  if (reducedMotion.matches) {
+    complete();
+    return;
+  }
+  katalogSheet.getBoundingClientRect();
+  katalogSheet.classList.add('is-animating');
+  katalogSheet.style.transform = `rotateY(${commit ? -180 * turn.direction : 0}deg)`;
+  katalogTurnTimer = setTimeout(complete, 300);
+}
+
+katalogPages.forEach((page) => {
+  const image = page.querySelector('img');
+  image.addEventListener('error', () => { katalogError.hidden = false; });
+  page.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch' || katalogTurn) return;
+    const rect = page.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width * 378;
+    const y = (event.clientY - rect.top) / rect.height * 550;
+    katalogLupe.style.left = `${(page === katalogPages[0] ? 0 : 378) + x - 211.5}px`;
+    katalogLupe.style.top = `${y}px`;
+    katalogLupe.style.backgroundImage = `url("${image.src}")`;
+    katalogLupe.style.backgroundSize = '756px 1100px';
+    katalogLupe.style.backgroundPosition = `${211.5 - x * 2}px ${-y * 2}px`;
+    katalogLupe.hidden = false;
+  });
+  page.addEventListener('pointerleave', () => { katalogLupe.hidden = true; });
+});
+[katalogSheetFront, katalogSheetBack].forEach((image) => {
+  image.addEventListener('error', () => { katalogError.hidden = false; });
+});
+[katalogPrevious, katalogNext].forEach((button) => {
+  button.addEventListener('pointerdown', (event) => {
+    const direction = button === katalogNext ? 1 : -1;
+    if (event.button !== 0 || !startKatalogTurn(direction)) return;
+    katalogTurn.pointerId = event.pointerId;
+    katalogTurn.startX = event.clientX;
+    katalogTurn.scale = katalog.getBoundingClientRect().width / 1000;
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', (event) => {
+    if (!katalogTurn || katalogTurn.pointerId !== event.pointerId) return;
+    const distance = (katalogTurn.startX - event.clientX) * katalogTurn.direction / katalogTurn.scale;
+    katalogTurn.angle = Math.max(0, Math.min(180, distance / 378 * 180));
+    if (!reducedMotion.matches) katalogSheet.style.transform = `rotateY(${-katalogTurn.angle * katalogTurn.direction}deg)`;
+  });
+  button.addEventListener('pointerup', (event) => {
+    if (!katalogTurn || katalogTurn.pointerId !== event.pointerId) return;
+    const distance = Math.abs(event.clientX - katalogTurn.startX);
+    finishKatalogTurn(distance < 5 || katalogTurn.angle >= 45);
+  });
+  button.addEventListener('pointercancel', (event) => {
+    if (katalogTurn && katalogTurn.pointerId === event.pointerId) finishKatalogTurn(false);
+  });
+  button.addEventListener('click', (event) => {
+    if (event.detail !== 0) return;
+    if (startKatalogTurn(button === katalogNext ? 1 : -1)) finishKatalogTurn(true);
+  });
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
+  if (!zuhause.hidden) {
+    const amount = { ArrowUp: -40, ArrowDown: 40, PageUp: -zuhauseText.clientHeight, PageDown: zuhauseText.clientHeight }[event.key];
+    if (amount) {
+      event.preventDefault();
+      zuhauseText.scrollTop += amount;
+    }
+  } else if (!katalog.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    if (startKatalogTurn(direction)) {
+      event.preventDefault();
+      finishKatalogTurn(true);
+    }
+  }
+});
 
 window.addEventListener('hashchange', render);
 render();
