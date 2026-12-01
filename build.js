@@ -22,7 +22,7 @@ for (const file of ['app.js', 'gallery-data.js', 'style.css', 'assets']) {
 for (const route of routes) {
   const prefix = route ? '../'.repeat(route.split('/').length) : './';
   const html = template
-    .replace(/\b(src|href)="(assets\/[^"]*|style\.css|gallery-data\.js|app\.js)"/g,
+    .replace(/(?<![\w-])(src|data-src|href)="(assets\/[^"]*|style\.css|gallery-data\.js|app\.js)"/g,
       (_, attribute, target) => `${attribute}="${prefix}${target}"`)
     .replace(/href="[^"]*" data-route="([^"]+)"/g, (_, target) => {
       const destination = target === 'start' ? prefix : `${prefix}${target}/`;

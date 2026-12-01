@@ -60,6 +60,8 @@ const routeError = document.querySelector('.route-error');
 const menu = document.querySelector('.menu');
 const stageContainer = document.querySelector('.stage-container');
 const stage = document.querySelector('.stage');
+const fullscreenToggle = document.querySelector('.fullscreen-toggle');
+const fullscreenError = document.querySelector('.fullscreen-error');
 const playButton = document.querySelector('#play');
 const person = document.querySelector('.person');
 const personText = document.querySelector('.person-text');
@@ -86,6 +88,31 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const rotatedScreen = window.matchMedia('(pointer: coarse) and (orientation: portrait)');
 const siteRoot = new URL('.', document.currentScript.src);
 
+document.addEventListener('fullscreenchange', () => {
+  fullscreenToggle.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+  fullscreenError.hidden = true;
+});
+
+fullscreenToggle.addEventListener('click', async () => {
+  fullscreenError.hidden = true;
+  if (!document.fullscreenEnabled) {
+    fullscreenError.textContent = 'Der Vollbildmodus wird von diesem Browser nicht unterstützt.';
+    fullscreenError.hidden = false;
+    return;
+  }
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch (error) {
+    console.error('Vollbildmodus konnte nicht geändert werden:', error);
+    fullscreenError.textContent = 'Der Vollbildmodus konnte nicht geändert werden.';
+    fullscreenError.hidden = false;
+  }
+});
+
 function routeUrl(route) {
   return new URL(route && route !== 'start' ? `${route}/` : '.', siteRoot).href;
 }
@@ -99,11 +126,13 @@ function setRoute(link, route) {
   link.setAttribute('href', routeUrl(route));
 }
 
-document.querySelectorAll('[src], [href]').forEach((element) => {
-  const attribute = element.hasAttribute('src') ? 'src' : 'href';
-  const value = element.getAttribute(attribute);
+document.querySelectorAll('[data-src]').forEach((element) => {
+  element.dataset.src = new URL(element.dataset.src, location.href).href;
+});
+document.querySelectorAll('[href]').forEach((element) => {
+  const value = element.getAttribute('href');
   if (/^(?:\.\.?\/)*assets\//.test(value)) {
-    element.setAttribute(attribute, new URL(value, location.href).href);
+    element.setAttribute('href', new URL(value, location.href).href);
   }
 });
 document.querySelectorAll('a[data-route]').forEach((link) => {
@@ -140,10 +169,11 @@ function normalizeLocation() {
   }
 }
 
-function navigate(route) {
+function navigate(route, replace = false) {
   const target = routeUrl(route);
   if (location.href === target) return;
-  history.pushState(null, '', target);
+  if (replace) history.replaceState(null, '', target);
+  else history.pushState(null, '', target);
   render();
 }
 
@@ -153,6 +183,12 @@ document.addEventListener('click', (event) => {
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       link.hasAttribute('download') || (link.getAttribute('target') && link.getAttribute('target') !== '_self')) return;
   event.preventDefault();
+  const section = link.closest('[data-page]');
+  const [key, number] = link.dataset.route.split('/');
+  if (event.detail === 0 && section && section.dataset.page === key &&
+      Object.hasOwn(galleries, key) && number) {
+    viewerReturnTarget = link;
+  }
   navigate(link.dataset.route);
 });
 let currentIndex = 0;
@@ -163,6 +199,7 @@ let viewerIdleTimer = null;
 let openStackItem = null;
 let stackFollowsSelection = false;
 let stackPointerActive = false;
+let viewerReturnTarget = null;
 
 function scaleStage() {
   stage.style.setProperty('--stage-scale', parseFloat(getComputedStyle(stageContainer).width) / 1000);
@@ -360,14 +397,14 @@ function stopSlideshow() {
   playButton.setAttribute('aria-pressed', 'false');
 }
 
-function changeImage(offset) {
+function changeImage(offset, replace = false) {
   const parts = routeParts();
   const number = Number(parts[1]);
   const config = Object.hasOwn(galleries, parts[0]) ? galleries[parts[0]] : null;
   if (!config || parts.length !== 2 ||
       !Number.isInteger(number) || number < 1 || number > config.files.length) return;
   currentIndex = (number - 1 + offset + config.files.length) % config.files.length;
-  navigate(`${parts[0]}/${currentIndex + 1}`);
+  navigate(`${parts[0]}/${currentIndex + 1}`, replace);
 }
 
 function render() {
@@ -388,7 +425,9 @@ function render() {
   }
 
   if (!valid) page = 'start';
+  const leavingViewer = page !== 'viewer' && !viewer.hidden;
   const enteringViewer = page === 'viewer' && (viewer.hidden || viewerGallery !== galleryKey);
+  const stackHasFocus = viewerThumbnails.contains(document.activeElement);
   const enteringKatalog = page === 'katalog' && katalog.hidden;
   const enteringFundgrube = page === 'fundgrube' && fundgrube.hidden;
   if (page === 'viewer' && viewerGallery !== galleryKey) {
@@ -426,6 +465,12 @@ function render() {
   menu.dataset.theme = page;
   routeError.hidden = valid;
   pages.forEach((section) => { section.hidden = section.dataset.page !== page; });
+  const activePage = document.querySelector(`[data-page="${page}"]`);
+  activePage.querySelectorAll('[data-src]').forEach((element) => {
+    const attribute = element.localName === 'image' ? 'href' : 'src';
+    element.setAttribute(attribute, element.dataset.src);
+    delete element.dataset.src;
+  });
   const titles = { start: 'Startseite', person: 'Zur Person', malerei: 'Malerei', grafik: 'Grafik', plastik: 'Plastik', leinwand: 'Leinwand', figurative: 'Figurative', abstrakta: 'Abstrakta', akt: 'Akt', miniaturen: 'Miniaturen', tusche: 'Tusche', kreide: 'Kreide', studien: 'Studien', portraits: 'Portraits', drucke: 'Drucke', figuren: 'Figuren', skulpturen: 'Skulpturen', relief: 'Relief', fundgrube: 'Fundgrube', zuhause: 'Home = Zuhause', memoriam: 'IN MEMORIAM', ausstellungen: 'Ausstellungen', katalog: 'Katalog', kontakt: 'Kontakt', viewer: galleryKey ? galleries[galleryKey].title : '' };
   document.title = `Helmut Lechner – ${titles[page]}`;
 
@@ -444,7 +489,11 @@ function render() {
     viewerThumbnails.querySelectorAll('a').forEach((link, index) => {
       if (index === currentIndex) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
+      link.tabIndex = index === currentIndex ? 0 : -1;
     });
+    if ((enteringViewer && viewerReturnTarget) || stackHasFocus) {
+      viewerThumbnails.children[currentIndex].focus();
+    }
   } else if (page === 'leinwand') {
     syncGallerySlider();
   } else if (page === 'figurative') {
@@ -478,6 +527,10 @@ function render() {
     syncZuhauseSlider();
   } else if (enteringKatalog) {
     showKatalogSpread(0);
+  }
+  if (leavingViewer && viewerReturnTarget) {
+    if (activePage.contains(viewerReturnTarget)) viewerReturnTarget.focus();
+    viewerReturnTarget = null;
   }
 }
 
@@ -548,8 +601,8 @@ playButton.addEventListener('click', () => {
   if (slideshowTimer !== null) return;
   viewer.classList.add('slideshow');
   playButton.setAttribute('aria-pressed', 'true');
-  changeImage(1);
-  slideshowTimer = setInterval(() => changeImage(1), 6000);
+  changeImage(1, true);
+  slideshowTimer = setInterval(() => changeImage(1, true), 6000);
 });
 
 function syncGallerySlider() {
@@ -1069,7 +1122,7 @@ aktRegions.forEach(({ hit, frame, color }, index) => {
   aktItems.append(link);
 });
 aktBackground.addEventListener('error', () => { aktError.hidden = false; });
-aktBackground.src = assetUrl('assets/backgrounds/aktgallerie.jpg');
+aktBackground.dataset.src = assetUrl('assets/backgrounds/aktgallerie.jpg');
 
 const tuscheItems = [];
 let tuscheSelection = null;
@@ -1794,7 +1847,7 @@ reliefGallery.querySelectorAll('.relief-link').forEach((link) => {
 });
 reliefGallery.querySelectorAll('image').forEach((image) => {
   image.addEventListener('error', () => { reliefError.hidden = false; }, { once: true });
-  image.setAttribute('href', assetUrl('assets/backgrounds/relief.jpg'));
+  image.dataset.src = assetUrl('assets/backgrounds/relief.jpg');
 });
 
 const fundgrubeEntries = [];
@@ -1898,7 +1951,7 @@ menu.querySelector('a[data-route="fundgrube"]').addEventListener('click', (event
 });
 const fundgrubeTitleImage = fundgrubeTitle.querySelector('img');
 fundgrubeTitleImage.addEventListener('error', () => { fundgrubeError.hidden = false; }, { once: true });
-fundgrubeTitleImage.src = assetUrl('assets/original/fundgrube-titel.jpg');
+fundgrubeTitleImage.dataset.src = assetUrl('assets/original/fundgrube-titel.jpg');
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) stopFundgrubeAnimations();
 });
@@ -1936,7 +1989,7 @@ zuhausePositions.forEach(([x, y, width, height], index) => {
   const image = document.createElement('img');
   image.alt = '';
   image.addEventListener('error', () => { zuhauseError.hidden = false; });
-  image.src = `${galleries.zuhause.path}/${galleries.zuhause.files[index]}`;
+  image.dataset.src = `${galleries.zuhause.path}/${galleries.zuhause.files[index]}`;
   link.append(image);
   const showPreview = () => {
     zuhausePreviewImage.src = image.src;

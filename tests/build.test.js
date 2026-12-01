@@ -26,7 +26,7 @@ test('build emits directly reachable routes and correct relative links', () => {
         const expected = new URL(match[2] === 'start' ? './' : `${match[2]}/`, 'https://example.test/HelmutLechner/');
         assert.equal(new URL(match[1], pageUrl).href, expected.href, `${route}: ${match[2]}`);
       }
-      for (const match of html.matchAll(/\b(?:src|href)="([^"]*(?:assets\/[^"]*|style\.css|gallery-data\.js|app\.js))"/g)) {
+      for (const match of html.matchAll(/(?<![\w-])(?:src|data-src|href)="([^"]*(?:assets\/[^"]*|style\.css|gallery-data\.js|app\.js))"/g)) {
         const url = new URL(match[1], pageUrl);
         assert.ok(url.pathname.startsWith('/HelmutLechner/'), `${route}: ${match[1]}`);
         assert.ok(fs.existsSync(path.join(output, url.pathname.slice('/HelmutLechner/'.length))), `${route}: ${match[1]}`);

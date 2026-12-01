@@ -19,6 +19,15 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.035 0.055" numOctaves="2" seed="7" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <filter id="home-symbol-distortion" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="home-text-texture">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="1" seed="4" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .15 0 0 0 .85" result="ink"/>
+        <feComposite in="ink" in2="SourceGraphic" operator="in"/>
+      </filter>
       <filter id="menu-background-distortion" x="-5%" y="-40%" width="110%" height="180%">
         <feTurbulence type="fractalNoise" baseFrequency="0.008 0.025" numOctaves="3" seed="21" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
@@ -100,77 +109,89 @@
       <div class="home-art" aria-hidden="true"></div>
       <div class="home-tiles">
         <a class="home-tile" href="person/" data-route="person" aria-label="Zur Person">
-          <img class="home-thumbnail" src="assets/navigation/zurperson_btn2.png" alt="">
-          <img class="tile-frame" src="assets/original/start-rahmen-person.svg" alt="">
-          <img class="tile-label" src="assets/original/start-titel-person.svg" alt="">
+          <img class="home-thumbnail" data-src="assets/navigation/zurperson_btn2.png" alt="">
+          <img class="tile-frame" data-src="assets/original/start-rahmen-person.svg" alt="">
+          <img class="tile-label" data-src="assets/original/start-titel-person.svg" alt="">
           <span class="visually-hidden">Zur Person</span>
         </a>
         <a class="home-tile" href="malerei/" data-route="malerei" aria-label="Malerei">
-          <img class="home-thumbnail" src="assets/navigation/malerei_btn2.png" alt="">
-          <img class="tile-frame" src="assets/original/start-rahmen-malerei.svg" alt="">
-          <img class="tile-label" src="assets/original/start-titel-malerei.svg" alt="">
+          <img class="home-thumbnail" data-src="assets/navigation/malerei_btn2.png" alt="">
+          <img class="tile-frame" data-src="assets/original/start-rahmen-malerei.svg" alt="">
+          <img class="tile-label" data-src="assets/original/start-titel-malerei.svg" alt="">
           <span class="visually-hidden">Malerei</span>
         </a>
         <a class="home-tile" href="grafik/" data-route="grafik" aria-label="Grafik">
-          <img class="home-thumbnail" src="assets/navigation/gafik_btn2.png" alt="">
-          <img class="tile-frame" src="assets/original/start-rahmen-grafik.svg" alt="">
-          <img class="tile-label" src="assets/original/start-titel-grafik.svg" alt="">
+          <img class="home-thumbnail" data-src="assets/navigation/gafik_btn2.png" alt="">
+          <img class="tile-frame" data-src="assets/original/start-rahmen-grafik.svg" alt="">
+          <img class="tile-label" data-src="assets/original/start-titel-grafik.svg" alt="">
           <span class="visually-hidden">Grafik</span>
         </a>
         <a class="home-tile" href="plastik/" data-route="plastik" aria-label="Plastik">
-          <img class="home-thumbnail" src="assets/navigation/plastik_btn2.png" alt="">
-          <img class="tile-frame" src="assets/original/start-rahmen-plastik.svg" alt="">
-          <img class="tile-label" src="assets/original/start-titel-plastik.svg" alt="">
+          <img class="home-thumbnail" data-src="assets/navigation/plastik_btn2.png" alt="">
+          <img class="tile-frame" data-src="assets/original/start-rahmen-plastik.svg" alt="">
+          <img class="tile-label" data-src="assets/original/start-titel-plastik.svg" alt="">
           <span class="visually-hidden">Plastik</span>
         </a>
       </div>
-      <img class="home-intro" src="assets/original/start-intro.svg" alt="" aria-hidden="true">
+      <img class="home-intro" data-src="assets/original/start-intro.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">Diese Seiten beherbergen das Lebenswerk des Malers, Grafikers und Bildhauers Helmut Lechner (1924-1993). Seien sie herzlich eingeladen in seiner Bilderwelt zu stöbern.</p>
       <div class="home-symbols">
         <div class="home-symbol">
-          <button type="button" aria-label="Navigationshilfe" aria-describedby="navigation-help"><img src="assets/navigation/nav4c.png" alt=""></button>
-          <img class="symbol-panel" src="assets/original/start-hilfe.svg" alt="" aria-hidden="true">
+          <button type="button" aria-label="Navigationshilfe" aria-describedby="navigation-help"><img data-src="assets/navigation/nav4c.png" alt=""></button>
+          <img class="symbol-panel" data-src="assets/original/start-hilfe.svg" alt="" aria-hidden="true">
           <span id="navigation-help" class="visually-hidden">Die Navigationsleiste erscheint, wenn sich der Mauszeiger dem oberen Rand der Seite nähert. Innerhalb der einzelnen Galerien können auch die Pfeiltasten oder das Scrollrad der Maus zur Navigation benutzt werden.</span>
         </div>
         <div class="home-symbol">
-          <button type="button" aria-label="Informationen zur Gestaltung" aria-describedby="credits"><img src="assets/navigation/info2c.png" alt=""></button>
-          <img class="symbol-panel" src="assets/original/start-info.svg" alt="" aria-hidden="true">
+          <button class="fullscreen-toggle" type="button" aria-label="Vollbildmodus" aria-pressed="false">
+            <svg class="fullscreen-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.3 9.2 3.6 3.8 9.2 3.5 9.1 5.6 5.6 5.8 5.4 9.4ZM14.8 3.6 20.3 3.9 20.5 9.3 18.4 9.4 18.3 5.9 14.7 5.7ZM3.5 14.7 5.6 14.6 5.7 18.2 9.2 18.3 9.3 20.4 3.7 20.2ZM18.4 14.7 20.5 14.8 20.2 20.3 14.8 20.4 14.7 18.3 18.2 18.2Z"></path>
+            </svg>
+            <svg class="fullscreen-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.2 3.7 10.3 3.8 10.1 10.1 3.8 10.3 3.7 8.2 8.1 8.1ZM13.8 3.8 15.9 3.7 15.9 8.2 20.3 8.1 20.2 10.3 13.9 10.2ZM3.8 13.9 10.1 13.8 10.3 20.2 8.2 20.3 8.1 15.9 3.7 16ZM13.9 13.8 20.3 14 20.2 16 15.9 15.9 15.8 20.3 13.7 20.2Z"></path>
+            </svg>
+          </button>
+          <span class="symbol-panel contact-panel fullscreen-panel" aria-hidden="true"><span class="symbol-panel-text"><span class="fullscreen-enter">Vollbildmodus einschalten</span><span class="fullscreen-exit">Vollbildmodus ausschalten</span></span></span>
+        </div>
+        <div class="home-symbol">
+          <button type="button" aria-label="Informationen zur Gestaltung" aria-describedby="credits"><img data-src="assets/navigation/info2c.png" alt=""></button>
+          <img class="symbol-panel" data-src="assets/original/start-info.svg" alt="" aria-hidden="true">
           <span id="credits" class="visually-hidden">Verantwortlich für die Gestaltung dieser Seiten sind die Enkel des Künstlers: Nina Ruh (Grafik), Nicolas Ruh (Technik).</span>
         </div>
         <div class="home-symbol">
-          <button type="button" aria-label="Copyright" aria-describedby="copyright-note"><img src="assets/navigation/copyright5.png" alt=""></button>
-          <img class="symbol-panel" src="assets/original/start-copyright.svg" alt="" aria-hidden="true">
+          <button type="button" aria-label="Copyright" aria-describedby="copyright-note"><img data-src="assets/navigation/copyright5.png" alt=""></button>
+          <img class="symbol-panel" data-src="assets/original/start-copyright.svg" alt="" aria-hidden="true">
           <span id="copyright-note" class="visually-hidden">Das Copyright für die hier gezeigten Inhalte verbleibt bei der Familie des Künstlers.</span>
         </div>
         <div class="home-symbol">
-          <a href="mailto:nicolas_ruh@hotmail.com" aria-label="E-Mail an nicolas_ruh@hotmail.com"><img src="assets/navigation/mailto1c.png" alt=""></a>
-          <span class="symbol-panel contact-panel" aria-hidden="true">nicolas_ruh@hotmail.com</span>
+          <a href="mailto:nicolas_ruh@hotmail.com" aria-label="E-Mail an nicolas_ruh@hotmail.com"><img data-src="assets/navigation/mailto1c.png" alt=""></a>
+          <span class="symbol-panel contact-panel" aria-hidden="true"><span class="symbol-panel-text">nicolas_ruh@hotmail.com</span></span>
         </div>
       </div>
+      <p class="fullscreen-error route-error" role="alert" hidden></p>
     </section>
 
     <section class="page person" data-page="person" aria-label="Zur Person" hidden>
       <input class="person-slider" type="range" min="0" max="1000" value="0" aria-label="Position im biografischen Text">
       <div class="person-text" tabindex="0" role="region" aria-label="Biografie; scrollbarer Text">
-        <img src="assets/original/person-17.svg" alt="" aria-hidden="true">
+        <img data-src="assets/original/person-17.svg" alt="" aria-hidden="true">
         <p class="visually-hidden">Helmut Lechner wurde 1924 in Ulm geboren. Aus seiner Kindheit wissen wir wenig, außer daß er schon immer von den bildenden Künsten begeistert war. Er wurde 1942, dem Jahr, in dem er sein Kunststudium an der „Ulmer Schule“ begann, eingezogen und nach Rußland geschickt. Dort ließ er seinen rechten Arm, seinen linken Zeigefinger und den Großteil seines Gehörsinnes. Er bewahrte jedoch sein Leben und seine Passion: das Malen. Selbst unter den widrigsten Umständen konnte diesen Mann nichts davon abhalten, jeden Fetzen Papier – das er als Funker bei sich tragen durfte – mit Landschaftsskizzen oder eiligen Portraits von geliebten Kameraden oder verhaßten Vorgesetzten zu bedecken.
         Genauso beeindruckend erscheinen die Zeugnisse aus den Jahren nach seiner Verwundung, in denen seine verzweifelte Suche nach dem richtigen Strich, nunmehr mit der linken Hand, zum Ausdruck kommt. Wenngleich er bis zu seinem Tod nicht mehr lernen sollte eine einzelne gerade Linie zu ziehen, so hat er andere Möglichkeiten gefunden mit seinen Handicaps umzugehen und seine künstlerischen Visionen zu verwirklichen.
         Das Malen blieb der bestimmende Faktor in seinem Leben, obwohl er nach dem Krieg als Lehrer arbeitete und auch später, als der Druck der Notwendigkeit vielleicht nicht mehr so stark war, nicht hauptberuflich Künstler wurde. „Die Kunst ist eine Hure“ pflegte er zu sagen, und er war nicht bereit sich zu verkaufen. Dennoch glauben wir, daß er mit dieser Entscheidung sein Leben lang haderte und haben uns entschlossen jetzt, über ein Jahrzehnt nach seinem Tod, das Medium des Internets zu nutzen um Helmut Lechners Kunst der interessierten Öffentlichkeit zugänglich zu machen.
         Unser Großvater war ein sehr intellektueller Mensch. Wir werden es immer bedauern, daß er sterben mußte bevor wir ihm adäquate Gesprächspartner sein konnten. Wir hätten ihn so vieles zu fragen... So bleibt uns nur sein Werk, um etwas über ihn und sein Leben zu erfahren – doch das ist ein reiches Erbe. Wir hoffe sehr, daß seine Kunst auch Ihnen etwas zu sagen hat.</p>
       </div>
       <div class="person-links" aria-label="Weitere Bereiche zur Person">
-        <a class="person-link" href="zuhause/" data-route="zuhause" style="--x:50px;--y:349px"><img src="assets/original/person-20.svg" alt="Home = Zuhause"></a>
-        <a class="person-link" href="memoriam/" data-route="memoriam" style="--x:49px;--y:389px"><img src="assets/original/person-22.svg" alt="In Memoriam"></a>
-        <a class="person-link" href="ausstellungen/" data-route="ausstellungen" style="--x:50px;--y:428px"><img src="assets/original/person-30.svg" alt="Ausstellungen"></a>
-        <a class="person-link" href="katalog/" data-route="katalog" style="--x:52px;--y:467px"><img src="assets/original/person-24.svg" alt="Katalog"></a>
-        <a class="person-link" href="kontakt/" data-route="kontakt" style="--x:56px;--y:506px"><img src="assets/original/person-26.svg" alt="Kontakt"></a>
+        <a class="person-link" href="zuhause/" data-route="zuhause" style="--x:50px;--y:349px"><img data-src="assets/original/person-20.svg" alt="Home = Zuhause"></a>
+        <a class="person-link" href="memoriam/" data-route="memoriam" style="--x:49px;--y:389px"><img data-src="assets/original/person-22.svg" alt="In Memoriam"></a>
+        <a class="person-link" href="ausstellungen/" data-route="ausstellungen" style="--x:50px;--y:428px"><img data-src="assets/original/person-30.svg" alt="Ausstellungen"></a>
+        <a class="person-link" href="katalog/" data-route="katalog" style="--x:52px;--y:467px"><img data-src="assets/original/person-24.svg" alt="Katalog"></a>
+        <a class="person-link" href="kontakt/" data-route="kontakt" style="--x:56px;--y:506px"><img data-src="assets/original/person-26.svg" alt="Kontakt"></a>
       </div>
     </section>
 
     <section class="page zuhause" data-page="zuhause" aria-label="Home = Zuhause" hidden>
-      <img class="zuhause-background" src="assets/original/zuhause-buehne.svg" alt="">
+      <img class="zuhause-background" data-src="assets/original/zuhause-buehne.svg" alt="">
       <div class="zuhause-text" tabindex="0" role="region" aria-label="Home = Zuhause; scrollbarer Text">
-        <img src="assets/original/zuhause-text.svg" alt="" aria-hidden="true">
+        <img data-src="assets/original/zuhause-text.svg" alt="" aria-hidden="true">
         <a class="visually-hidden" href="assets/zuhause/text.txt">Den vollständigen Text als Textdatei lesen</a>
       </div>
       <input class="zuhause-slider" type="range" min="0" max="1000" value="0" aria-label="Position im Text Home = Zuhause">
@@ -184,7 +205,7 @@
     </section>
 
     <section class="page ausstellungen" data-page="ausstellungen" aria-label="Ausstellungen" hidden>
-      <img src="assets/original/ausstellungen.svg" alt="" aria-hidden="true">
+      <img data-src="assets/original/ausstellungen.svg" alt="" aria-hidden="true">
       <div class="visually-hidden">
         <p>Helmut Lechner stellte zu seinen Lebzeiten relativ wenig aus; eigentlich nur, wenn jemand mit einer expliziten Bitte auf ihn zukam. Einem größeren Publikum zugänglich waren seine Werke bisher hauptsächlich in der Umgebung seines Wohnsitzes:</p>
         <p>Karlsruhe (1965), Gaggenau (1972), Rastatt (1973), Nancy (1974), Staßbourg (1974), Schloß Ettlingen (1981), Linkenheim (1982). Retrospektive: Montpellier (2000).</p>
@@ -203,41 +224,41 @@
         <button class="katalog-turn katalog-previous" type="button" aria-label="Vorherige Katalogseiten" hidden></button>
         <button class="katalog-turn katalog-next" type="button" aria-label="Nächste Katalogseiten"></button>
       </div>
-      <img class="katalog-hint" src="assets/original/katalog-blaettern.svg" alt="" aria-hidden="true">
+      <img class="katalog-hint" data-src="assets/original/katalog-blaettern.svg" alt="" aria-hidden="true">
       <p class="katalog-count visually-hidden" aria-live="polite"></p>
       <p class="katalog-error" role="alert" hidden>Eine Katalogseite konnte nicht geladen werden.</p>
     </section>
 
     <section class="page kontakt" data-page="kontakt" aria-label="Kontakt" hidden>
-      <img class="kontakt-background" src="assets/original/kontakt-buehne.svg" alt="" aria-hidden="true">
+      <img class="kontakt-background" data-src="assets/original/kontakt-buehne.svg" alt="" aria-hidden="true">
       <div class="visually-hidden">
         <p>Dies ist unser Großvater, Helmut Lechner. Gerade wegen seiner Abstraktheit trifft dieses Selbstportrait sehr genau, was wir noch von ihm in Erinnerung behalten haben, überlagert vom Eindruck seines Werkes.</p>
         <p>Falls auch Ihnen Helmut Lechners Kunst und/oder diese Webseite gefallen hat, würden wir uns riesig über eine Rückmeldung freuen. Sollten sie gar Interesse am Erwerb eines Bildes haben werden wir Ihre Anfrage gern im Kreise der Familie besprechen. Nicolas &amp; Nina Ruh</p>
       </div>
-      <a class="kontakt-mail" href="mailto:nicolas_ruh@hotmail.com"><img src="assets/original/kontakt-brief.png" alt="">nicolas_ruh@hotmail.com</a>
+      <a class="kontakt-mail" href="mailto:nicolas_ruh@hotmail.com"><img data-src="assets/original/kontakt-brief.png" alt="">nicolas_ruh@hotmail.com</a>
     </section>
 
     <section class="page painting" data-page="malerei" aria-label="Malerei" hidden>
-      <img class="painting-intro" src="assets/original/malerei-intro.svg" alt="" aria-hidden="true">
+      <img class="painting-intro" data-src="assets/original/malerei-intro.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">Helmut Lechners malerisches Schaffen zeichnet sich aus durch eine grosse Vielfalt an Maltechniken, Formaten, Farben und Stilen, wobei der Übergang zum zeichnerischen oft fliessend ist. Unter der Überschrift &quot;Malerei&quot; haben wir daher eine Auswahl seiner bunteren und eher grossformatigen Werke zusammengestellt.</p>
       <div class="painting-tiles" aria-label="Malerei-Galerien">
-        <a class="painting-tile" href="abstrakta/" data-route="abstrakta" aria-label="Abstrakta"><img class="painting-thumbnail" src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></a>
-        <a class="painting-tile painting-tile-original" href="leinwand/" data-route="leinwand" aria-label="Leinwand"><img class="tile-frame" src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
-        <a class="painting-tile" href="akt/" data-route="akt" aria-label="Akt"><img class="painting-thumbnail" src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></a>
-        <a class="painting-tile" href="miniaturen/" data-route="miniaturen" aria-label="Miniaturen"><img class="painting-thumbnail" src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></a>
-        <a class="painting-tile" href="figurative/" data-route="figurative" aria-label="Figurative"><img class="painting-thumbnail" src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></a>
+        <a class="painting-tile" href="abstrakta/" data-route="abstrakta" aria-label="Abstrakta"><img class="painting-thumbnail" data-src="assets/categories/Abstrakta033.jpg" alt=""><img class="tile-frame" data-src="assets/original/malerei-rahmen-abstrakta.svg" alt=""><img class="tile-label" data-src="assets/original/malerei-titel-abstrakta.svg" alt=""><span class="visually-hidden">Abstrakta</span></a>
+        <a class="painting-tile painting-tile-original" href="leinwand/" data-route="leinwand" aria-label="Leinwand"><img class="tile-frame" data-src="assets/original/malerei-rahmen-leinwand.svg" alt=""><img class="tile-label" data-src="assets/original/malerei-titel-leinwand.svg" alt=""><span class="visually-hidden">Leinwand</span></a>
+        <a class="painting-tile" href="akt/" data-route="akt" aria-label="Akt"><img class="painting-thumbnail" data-src="assets/categories/Akt1.jpg" alt=""><img class="tile-frame" data-src="assets/original/malerei-rahmen-akt.svg" alt=""><img class="tile-label" data-src="assets/original/malerei-titel-akt.svg" alt=""><span class="visually-hidden">Akt</span></a>
+        <a class="painting-tile" href="miniaturen/" data-route="miniaturen" aria-label="Miniaturen"><img class="painting-thumbnail" data-src="assets/categories/Miniaturen002.jpg" alt=""><img class="tile-frame" data-src="assets/original/malerei-rahmen-miniaturen.svg" alt=""><img class="tile-label" data-src="assets/original/malerei-titel-miniaturen.svg" alt=""><span class="visually-hidden">Miniaturen</span></a>
+        <a class="painting-tile" href="figurative/" data-route="figurative" aria-label="Figurative"><img class="painting-thumbnail" data-src="assets/categories/Figurative051.jpg" alt=""><img class="tile-frame" data-src="assets/original/malerei-rahmen-figurative.svg" alt=""><img class="tile-label" data-src="assets/original/malerei-titel-figurative.svg" alt=""><span class="visually-hidden">Figurative</span></a>
       </div>
     </section>
 
     <section class="page graphic" data-page="grafik" aria-label="Grafik" hidden>
-      <img class="graphic-intro" src="assets/original/grafik-26.svg" alt="" aria-hidden="true">
+      <img class="graphic-intro" data-src="assets/original/grafik-26.svg" alt="" aria-hidden="true">
       <p class="visually-hidden">In Helmut Lechners ehemaligem Atelier stapeln sich Zeichnungen aller Arten, Skizzen, Studien, Kritzeleien, sowie mehrere tausend Linoldrucke. Kein Wunder dass er selbst sich gerne als Grafiker bezeichente.</p>
       <div class="graphic-tiles" aria-label="Grafik-Galerien">
-        <a class="graphic-tile" href="studien/" data-route="studien" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" aria-label="Studien"><img class="graphic-image" src="assets/categories/grafik-10.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" src="assets/original/grafik-20.svg" alt=""></a>
-        <a class="graphic-tile" href="drucke/" data-route="drucke" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" aria-label="Drucke"><img class="graphic-image" src="assets/categories/grafik-4.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" src="assets/original/grafik-22.svg" alt=""></a>
-        <a class="graphic-tile" href="tusche/" data-route="tusche" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" aria-label="Tusche"><img class="graphic-image" src="assets/categories/grafik-13.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" src="assets/original/grafik-24.svg" alt=""></a>
-        <a class="graphic-tile" href="kreide/" data-route="kreide" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" aria-label="Kreide"><img class="graphic-image" src="assets/categories/grafik-7.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" src="assets/original/grafik-18.svg" alt=""></a>
-        <a class="graphic-tile" href="portraits/" data-route="portraits" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" aria-label="Portraits"><img class="graphic-image" src="assets/categories/grafik-27.jpg" alt=""><img class="tile-frame" src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" src="assets/original/grafik-31.svg" alt=""></a>
+        <a class="graphic-tile" href="studien/" data-route="studien" style="--x:583px;--y:169px;--w:131px;--h:105px;--ix:3px;--iy:34px;--matrix:.40866,-.1095,.10944,.4084;--lx:156px;--ly:24px" aria-label="Studien"><img class="graphic-image" data-src="assets/categories/grafik-10.jpg" alt=""><img class="tile-frame" data-src="assets/original/grafik-40.svg" alt=""><img class="graphic-label" data-src="assets/original/grafik-20.svg" alt=""></a>
+        <a class="graphic-tile" href="drucke/" data-route="drucke" style="--x:638px;--y:277px;--w:99px;--h:122px;--ix:10px;--iy:3px;--matrix:.55032,.04068,-.04501,.60907;--lx:-54px;--ly:135px" aria-label="Drucke"><img class="graphic-image" data-src="assets/categories/grafik-4.jpg" alt=""><img class="tile-frame" data-src="assets/original/grafik-38.svg" alt=""><img class="graphic-label" data-src="assets/original/grafik-22.svg" alt=""></a>
+        <a class="graphic-tile" href="tusche/" data-route="tusche" style="--x:758px;--y:320px;--w:117px;--h:126px;--ix:36px;--iy:1px;--matrix:.52055,.19484,-.19467,.52016;--lx:-40px;--ly:161px" aria-label="Tusche"><img class="graphic-image" data-src="assets/categories/grafik-13.jpg" alt=""><img class="tile-frame" data-src="assets/original/grafik-36.svg" alt=""><img class="graphic-label" data-src="assets/original/grafik-24.svg" alt=""></a>
+        <a class="graphic-tile" href="kreide/" data-route="kreide" style="--x:873px;--y:265px;--w:119px;--h:136px;--ix:4px;--iy:25px;--matrix:.61862,-.16576,.15816,.59026;--lx:-9px;--ly:137px" aria-label="Kreide"><img class="graphic-image" data-src="assets/categories/grafik-7.jpg" alt=""><img class="tile-frame" data-src="assets/original/grafik-34.svg" alt=""><img class="graphic-label" data-src="assets/original/grafik-18.svg" alt=""></a>
+        <a class="graphic-tile" href="portraits/" data-route="portraits" style="--x:633px;--y:30px;--w:98px;--h:124px;--ix:17px;--iy:2px;--matrix:.60303,.07413,-.07591,.61754;--lx:101px;--ly:68px" aria-label="Portraits"><img class="graphic-image" data-src="assets/categories/grafik-27.jpg" alt=""><img class="tile-frame" data-src="assets/original/grafik-42.svg" alt=""><img class="graphic-label" data-src="assets/original/grafik-31.svg" alt=""></a>
       </div>
     </section>
 
@@ -275,15 +296,15 @@
     <section class="page sculpture" data-page="plastik" aria-label="Plastik" hidden>
       <p class="visually-hidden">Aufgrund seiner Kriegsverletzungen fehlten Helmut Lechner die körperlichen Voraussetzungen für viele bildhauerische Techniken. Umso erstaunlicher scheint es, wie die hier versammelten Skulpturen mithilfe der verbleibenden vier Finger entstehen konnten.</p>
       <div class="sculpture-tiles" aria-label="Plastik-Galerien">
-        <a class="sculpture-tile" href="fundgrube/" data-route="fundgrube" style="--x:294px;--y:497px;--lx:-148px;--ly:-36px" aria-label="Fundgrube"><img src="assets/categories/plastik-7.png" alt=""><img class="sculpture-label" src="assets/original/plastik-26.svg" alt=""></a>
-        <a class="sculpture-tile" href="relief/" data-route="relief" style="--x:373px;--y:477px;--lx:21px;--ly:-58px" aria-label="Relief"><img src="assets/categories/plastik-10.png" alt=""><img class="sculpture-label" src="assets/original/plastik-24.svg" alt=""></a>
-        <a class="sculpture-tile" href="skulpturen/" data-route="skulpturen" style="--x:361px;--y:450px;--lx:-84px;--ly:-54px" aria-label="Skulpturen"><img src="assets/categories/plastik-13.png" alt=""><img class="sculpture-label" src="assets/original/plastik-22.svg" alt=""></a>
-        <a class="sculpture-tile" href="figuren/" data-route="figuren" style="--x:425px;--y:500px;--lx:24px;--ly:-50px" aria-label="Figuren"><img src="assets/categories/plastik-16.png" alt=""><img class="sculpture-label" src="assets/original/plastik-20.svg" alt=""></a>
+        <a class="sculpture-tile" href="fundgrube/" data-route="fundgrube" style="--x:294px;--y:497px;--lx:-148px;--ly:-36px" aria-label="Fundgrube"><img data-src="assets/categories/plastik-7.png" alt=""><img class="sculpture-label" data-src="assets/original/plastik-26.svg" alt=""></a>
+        <a class="sculpture-tile" href="relief/" data-route="relief" style="--x:373px;--y:477px;--lx:21px;--ly:-58px" aria-label="Relief"><img data-src="assets/categories/plastik-10.png" alt=""><img class="sculpture-label" data-src="assets/original/plastik-24.svg" alt=""></a>
+        <a class="sculpture-tile" href="skulpturen/" data-route="skulpturen" style="--x:361px;--y:450px;--lx:-84px;--ly:-54px" aria-label="Skulpturen"><img data-src="assets/categories/plastik-13.png" alt=""><img class="sculpture-label" data-src="assets/original/plastik-22.svg" alt=""></a>
+        <a class="sculpture-tile" href="figuren/" data-route="figuren" style="--x:425px;--y:500px;--lx:24px;--ly:-50px" aria-label="Figuren"><img data-src="assets/categories/plastik-16.png" alt=""><img class="sculpture-label" data-src="assets/original/plastik-20.svg" alt=""></a>
       </div>
     </section>
 
     <section class="page figuren" data-page="figuren" aria-label="Galerie Figuren" hidden>
-      <img class="figuren-title" src="assets/original/figuren-titel.jpg" alt="" aria-hidden="true">
+      <img class="figuren-title" data-src="assets/original/figuren-titel.jpg" alt="" aria-hidden="true">
       <div class="figuren-items" role="region" aria-label="Bildergalerie Figuren"></div>
       <div class="figuren-zoom" aria-label="Galerietiefe">
         <button type="button" data-figuren-zoom="-1" aria-label="In die Galerie hineinzoomen">+</button>
@@ -320,6 +341,12 @@
           <path id="relief-mask-11" transform="translate(453.5 42.95)" fill-rule="evenodd" d="M79.25 1.5 Q80.0 2.05 80.0 2.9 L79.85 4.05 80.0 6.1 79.85 21.05 79.6 29.25 Q80.25 30.5 80.25 32.45 L79.75 53.15 Q79.7 56.0 80.15 65.35 80.1 68.7 79.65 70.65 L79.75 75.55 80.15 81.95 80.5 88.1 80.25 94.55 79.6 98.6 79.75 98.85 80.0 99.95 Q80.0 100.9 79.5 101.3 78.65 102.05 76.25 102.05 L73.2 101.75 69.25 102.05 67.05 102.0 65.6 102.3 61.05 101.95 57.85 102.3 43.65 101.8 42.35 102.05 41.7 102.0 40.85 102.05 29.05 101.9 27.5 102.05 22.35 101.75 18.1 102.05 15.0 101.65 8.5 101.8 7.2 101.7 5.0 102.05 Q3.05 102.05 2.2 101.3 1.65 101.05 1.4 100.45 L1.25 99.35 Q1.25 98.55 1.55 98.1 L1.05 94.3 1.0 87.3 Q1.0 83.7 1.25 80.45 L0.7 79.7 0.5 78.4 Q0.5 76.6 0.75 75.35 L0.75 74.6 Q0.75 73.0 1.15 72.15 L0.75 67.45 Q0.75 65.95 1.1 64.9 L0.75 60.6 0.95 57.35 0.75 52.8 0.9 50.2 0.75 49.05 Q0.75 48.35 1.0 47.7 0.4 47.25 0.25 46.35 L0.25 44.6 0.5 36.95 Q0.5 35.7 0.8 34.7 L0.6 33.15 Q0.25 29.8 0.25 27.55 L0.75 20.1 0.25 12.15 Q0.25 11.5 0.4 10.95 L0.3 10.8 0.0 9.8 Q0.0 8.15 2.65 7.65 L3.25 7.55 3.85 7.45 17.65 6.45 24.15 5.2 Q29.75 4.15 36.5 3.9 L67.35 0.85 Q73.4 0.2 76.6 0.65 78.3 -1.0 79.25 1.5"></path>
           <path id="relief-mask-12" transform="translate(53.5 406.25)" fill-rule="evenodd" d="M80.0 22.3 L80.5 30.75 Q80.75 36.1 81.1 39.05 81.6 43.75 82.75 47.5 L84.8 54.95 Q86.75 62.45 86.75 64.15 L86.6 65.0 87.05 68.2 87.6 72.1 Q87.8 74.45 89.15 80.05 90.35 85.3 90.5 88.0 90.65 90.95 92.45 105.05 94.25 118.7 94.25 119.9 L94.25 122.75 94.25 122.9 94.5 127.75 Q94.25 132.55 96.0 141.6 96.85 146.2 98.2 157.6 L99.5 169.55 99.5 169.9 Q100.25 170.2 100.25 171.5 100.25 173.85 93.45 175.5 87.1 177.0 79.05 177.0 L75.35 177.55 70.25 178.75 65.45 179.15 Q60.7 179.55 56.65 180.5 L47.7 182.6 Q39.95 184.25 36.5 184.25 27.85 184.25 27.4 182.5 26.95 180.75 18.5 180.75 L15.55 180.3 14.25 179.85 11.7 180.3 8.5 180.75 Q3.9 180.75 1.7 179.45 0.0 178.45 0.0 177.0 L0.05 176.65 0.0 176.5 0.0 174.4 0.5 161.25 1.35 155.5 1.1 154.95 1.0 153.55 1.4 151.05 1.75 148.45 1.25 143.15 1.75 132.4 2.25 123.0 2.25 112.9 3.0 109.55 2.8 109.0 2.75 107.45 Q2.75 97.5 3.25 92.5 L3.65 91.05 3.5 90.55 3.5 88.8 Q3.5 86.4 5.25 72.45 L7.25 57.0 10.75 34.45 10.6 33.95 10.5 31.8 Q10.5 27.95 11.0 24.5 11.25 22.6 11.65 21.25 L11.25 20.75 11.0 19.75 Q11.0 17.7 13.0 17.85 L13.6 17.95 14.35 17.75 Q15.4 17.75 16.2 18.1 L17.65 18.5 18.2 14.15 18.0 13.5 Q18.0 12.65 18.65 12.15 19.3 10.95 20.8 11.45 L24.25 11.6 24.45 11.65 28.0 11.2 29.65 11.3 29.25 8.55 29.0 2.9 Q29.0 0.8 30.45 0.35 33.2 -0.6 42.4 1.1 L47.6 0.2 Q50.6 0.0 51.8 1.2 L58.8 0.65 Q64.35 0.8 67.0 2.0 68.3 3.1 69.0 6.15 69.5 8.3 69.5 10.5 L69.6 12.5 Q69.85 13.65 72.35 13.9 L75.15 14.1 Q79.1 17.35 80.0 22.3"></path>
           <path id="relief-mask-13" transform="translate(-1.0 469.25)" fill-rule="evenodd" d="M29.4 1.35 Q33.65 -0.4 43.4 0.1 47.45 0.35 53.35 2.3 60.0 4.55 60.0 6.45 L59.7 7.5 59.75 8.0 58.65 23.65 Q57.5 40.65 57.5 45.4 L56.8 57.0 56.0 70.25 Q55.9 73.85 56.4 85.1 56.35 91.05 55.15 93.25 L55.25 93.4 55.5 94.65 Q55.5 96.35 47.75 97.7 L37.75 98.75 26.85 98.5 Q15.8 98.5 8.1 93.65 3.0 90.45 2.0 87.45 1.4 86.7 1.1 85.45 0.75 84.0 0.85 81.15 L0.5 73.65 0.0 58.9 Q0.0 51.7 3.8 40.95 7.1 31.8 11.75 23.6 L16.35 14.4 Q19.35 8.75 22.9 6.0 28.4 1.75 29.4 1.35"></path>
+          <filter id="relief-edges" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="saturate" values=".45" result="muted"></feColorMatrix>
+            <feColorMatrix in="muted" type="saturate" values="0" result="gray"></feColorMatrix>
+            <feConvolveMatrix in="gray" order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" bias=".5" edgeMode="duplicate" preserveAlpha="true" result="edges"></feConvolveMatrix>
+            <feComposite in="edges" in2="muted" operator="arithmetic" k2=".8" k3="1" k4="-.4"></feComposite>
+          </filter>
           <clipPath id="relief-selected-clip"><use class="relief-clip-use" href="#relief-mask-1"></use></clipPath>
         </defs>
         <image class="relief-background" width="1000" height="590"></image>

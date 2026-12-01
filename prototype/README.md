@@ -7,7 +7,9 @@ erzeugt `build.js` im Projektverzeichnis statische Seiten für alle Galerien und
 Einzelbilder. Lokal mit Node.js ab Version 18 erstellen und über HTTP ansehen:
 
 ```sh
-node --test tests/build.test.js
+npm ci
+npx playwright install --only-shell chromium
+npm test
 node build.js
 python3 -m http.server 8000 --directory dist
 ```
@@ -15,14 +17,19 @@ python3 -m http.server 8000 --directory dist
 Danach `http://localhost:8000/` öffnen. Das Ausgabeverzeichnis `dist/` muss vor
 dem Build nicht existieren; für einen weiteren Build ein neues Ausgabeverzeichnis
 als Argument angeben oder das erzeugte `dist/` vorher entfernen. Der
-GitHub-Actions-Workflow testet und baut die Seite bei Pushes auf `main` und
-veröffentlicht `dist/` auf GitHub Pages.
+GitHub-Actions-Workflow testet Build und Browserinteraktionen und veröffentlicht
+`dist/` bei Pushes auf `main` auf GitHub Pages. Playwright und Chromium werden
+nur für die Tests benötigt, nicht für den Build oder den Betrieb der Website.
 
 Die Startseite liegt an der Projektwurzel; Galerien und Bilder haben direkt
 aufrufbare Pfade wie `fundgrube/` und `fundgrube/1/`. Bisherige Links mit
 `#/` und Aufrufe von `index.html` werden im Browser auf die sauberen Adressen
 umgestellt. Diese Umstellung und die interaktive Website benötigen JavaScript.
 Ein direkter Aufruf per `file://` wird nicht unterstützt.
+
+Auf der Startseite schaltet ein Symbol den Vollbildmodus ein oder aus, sofern
+der Browser ihn unterstützt. Symbol und Hinweis zeigen die jeweils mögliche
+Aktion. Vollbild kann auch mit Escape beendet werden.
 
 Die Bühne ist intern 1000 × 590 Pixel gross und wird proportional auf
 höchstens 85 % der Fensterbreite und 95 % der Fensterhöhe skaliert und
@@ -38,7 +45,8 @@ Kontakt umgesetzt; das Gästebuch entfällt bewusst. Auf Zur Person und Home =
 Zuhause lassen sich die Texte mit Mausrad, Pfeiltasten oder dem Schieber lesen.
 Die zehn Bilder auf Home = Zuhause zeigen bei Hover oder Tastaturfokus eine
 grössere Vorschau und öffnen den gemeinsamen Bildbetrachter. Der vollständige
-Text ist zusätzlich über einen Screenreader-Link als Textdatei verfügbar.
+Text ist zusätzlich über einen bei Tastaturfokus sichtbaren Link als Textdatei
+verfügbar.
 Im Katalog blättern Ziehen oder Klicken an der unteren Seitenecke, die
 entsprechenden Schaltflächen oder die linken und rechten Pfeiltasten. Bei
 Mausbewegung über einer Seite erscheint eine Lupe; die Seite lässt sich auch
@@ -65,8 +73,9 @@ ein Klick oder Enter öffnet sie im gemeinsamen Bildbetrachter. Skulpturen
 zeigt eine feste Collage mit 19 Werken. Hover oder
 Tastaturfokus zeigt links eine grössere Vorschau; ein Klick oder Enter öffnet
 das Werk im Bildbetrachter. Relief zeigt 13 Werke in einer festen Wandcollage.
-Bei Hover oder Tastaturfokus bleibt das gewählte Werk klar, während die Umgebung
-leicht verfremdet wird; ein Klick oder Enter öffnet den Bildbetrachter.
+Bei Hover oder Tastaturfokus bleibt das gewählte Werk unverändert, während die
+Umgebung entsättigt und ihre Kanten verstärkt werden; ein Klick oder Enter
+öffnet den Bildbetrachter.
 Fundgrube verteilt 51 Bilder zufällig um die Titelkarte. Hover oder Fokus
 vergrössert das Bild; ein Klick öffnet den Bildbetrachter. Ein Klick auf die
 Titelkarte, ein erneuter Einstieg oder die nochmalige Auswahl im Untermenü
@@ -89,10 +98,14 @@ Randzonen, Mausrad und Tastatur bewegen die Reihe. Alle fünf Galerien öffnen
 ihre jeweiligen Bilder im gemeinsamen Bildbetrachter.
 Im Bildbetrachter öffnet Hover oder Tastaturfokus eine
 Kante des Bilderstapels nach oben zur Vorschau; ein Klick darauf wählt das
-Bild. Beim Einstieg ist das ausgewählte Bild bereits aufgeklappt;
-Pfeiltasten schliessen den Stapel.
+Bild. Beim Tastatureinstieg liegt der Fokus auf dem ausgewählten Bild und
+kehrt beim Verlassen zur ursprünglichen Galerieauswahl zurück. Der Stapel
+hat einen Tab-Stopp; Pfeiltasten wählen auch dort das nächste oder vorherige
+Bild. Beim Einstieg ist das ausgewählte Bild bereits aufgeklappt.
 Rechts/oben blättert vorwärts, links/unten rückwärts. Während der Diashow ist
-der Stapel ausgeblendet. Die Steuerleiste blendet erst nach einer Interaktion
+der Stapel ausgeblendet; automatische Bildwechsel ersetzen den aktuellen
+Browser-History-Eintrag, manuelle Wechsel erzeugen weiterhin eigene Einträge.
+Die Steuerleiste blendet erst nach einer Interaktion
 und zwei Sekunden Inaktivität aus und erscheint bei Hover, Fokus oder erneuter
 Interaktion wieder.
 Informationen zu Navigation, Gestaltung und
@@ -135,9 +148,9 @@ Bewegung klappt das Bild ohne Übergang auf.
 In Figuren sind die im Original zufälligen Positionen deterministisch
 angenähert. Die Tiefenbewegung wird zeitbasiert nachgebildet und erfolgt bei
 reduzierter Bewegung ohne Übergang.
-Relief verwendet die originalen Trefferformen; der pixelbasierte
-Hintergrundeffekt ist durch einen CSS-Filter angenähert und erfolgt bei
-reduzierter Bewegung ohne Übergang.
+Relief verwendet die originalen Trefferformen und einen SVG-Faltungsfilter,
+der bei Auswahl die Kanten der leicht entsättigten Umgebung verstärkt. Der
+Effekt wird unmittelbar ein- und ausgeschaltet.
 In Fundgrube sind die zufälligen Positionen und das Freiräumen der Titelkarte
 an das Original angelehnt. Die verdrängten Bilder beschleunigen und bremsen
 danach sanft ab; bei reduzierter Bewegung entfallen die Animationen.

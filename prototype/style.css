@@ -298,6 +298,17 @@ button, a { cursor: pointer; }
   background: transparent;
 }
 .home-symbol button img, .home-symbol a img { width: 25px; height: 25px; object-fit: contain; }
+.home-symbol button svg {
+  width: 25px;
+  height: 25px;
+  fill: #f9d54a;
+  filter: url(#home-symbol-distortion);
+  transform: rotate(4deg);
+}
+.fullscreen-toggle[aria-pressed="false"] .fullscreen-exit,
+.fullscreen-toggle[aria-pressed="true"] .fullscreen-enter,
+.fullscreen-toggle[aria-pressed="false"] + .fullscreen-panel .fullscreen-exit,
+.fullscreen-toggle[aria-pressed="true"] + .fullscreen-panel .fullscreen-enter { display: none; }
 .home-symbol .symbol-panel {
   display: none;
   position: absolute;
@@ -309,14 +320,18 @@ button, a { cursor: pointer; }
   pointer-events: none;
 }
 .home-symbol .contact-panel {
-  width: 208.5px;
+  width: max-content;
+  min-width: 208.5px;
   height: 27.9px;
+  padding: 0 8px;
   background: url("assets/original/start-kontakt-hintergrund.svg") center / 100% 100% no-repeat;
   color: #000;
-  text-align: center;
-  font: 13px/27.9px "Courier New", monospace;
+  text-align: left;
+  font: 14px/27.9px "Courier New", monospace;
 }
-.home-symbol:hover .symbol-panel, .home-symbol:focus-within .symbol-panel { display: block; }
+.home-symbol .fullscreen-panel { padding: 0 12px; }
+.symbol-panel-text { display: inline-block; filter: url(#home-text-texture); }
+.home-symbol:hover .symbol-panel, .home-symbol:has(:focus-visible) .symbol-panel { display: block; }
 
 .painting { background: url("assets/backgrounds/MalereiCmpr.jpg") center / 100% 100% no-repeat; }
 .painting-intro {
@@ -427,6 +442,21 @@ button, a { cursor: pointer; }
 }
 .zuhause-text::-webkit-scrollbar { display: none; }
 .zuhause-text > img { display: block; width: 580px; height: auto; }
+.zuhause-text a.visually-hidden:focus-visible {
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 6px 8px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: #fff;
+  color: #222;
+  font: 14px sans-serif;
+}
 .zuhause-slider {
   position: absolute;
   left: 740px;
@@ -818,8 +848,7 @@ button, a { cursor: pointer; }
 .relief { overflow: hidden; background: #515151; }
 .relief-gallery { display: block; width: 100%; height: 100%; }
 .relief-background, .relief-selected { pointer-events: none; }
-.relief-background { transition: filter .35s ease; }
-.relief.has-selection .relief-background { filter: blur(.7px) contrast(1.04); }
+.relief.has-selection .relief-background { filter: url(#relief-edges); }
 .relief-selected { visibility: hidden; }
 .relief.has-selection .relief-selected { visibility: visible; }
 .relief-link { cursor: pointer; }
@@ -827,7 +856,6 @@ button, a { cursor: pointer; }
 .relief-link:focus-visible { outline: none; }
 .relief-link:focus-visible use { stroke: #772412; stroke-width: 3px; vector-effect: non-scaling-stroke; }
 .relief-error { position: absolute; bottom: 0; left: 0; margin: 0; padding: 6px; background: #fff; color: #900; font: 14px sans-serif; }
-@media (prefers-reduced-motion: reduce) { .relief-background { transition: none; } }
 
 .fundgrube { background: #fff; overflow: hidden; }
 .fundgrube-items { position: absolute; inset: 0; visibility: hidden; }

@@ -22,8 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test build
-        run: node --test tests/build.test.js
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install browser
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Test build and interactions
+        run: npm test
       - name: Build site
         run: node build.js
       - uses: actions/configure-pages@v5

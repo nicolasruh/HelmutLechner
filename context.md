@@ -34,6 +34,16 @@ vom Original.
   Die Startseite liegt an der Projektwurzel. JavaScript normalisiert alte
   `#/`-Links und `index.html` auf die neuen Adressen und übernimmt die
   Navigation samt Browser-History.
+- Ein Symbol auf der Startseite schaltet per Browser-Fullscreen-API den
+  Vollbildmodus ein und aus. Escape beendet ihn ebenfalls; bei fehlender
+  Unterstützung oder einem Fehler erscheint ein Hinweis.
+- Statische Seitenbilder werden erst beim Aufruf des jeweiligen Bereichs
+  geladen. Automatische Diashow-Schritte ersetzen den History-Eintrag;
+  manuelle Bildwechsel bleiben einzeln über die Browser-History erreichbar.
+  Beim Tastatureinstieg in den Bildbetrachter folgt der Fokus dem gewählten
+  Stapelbild und kehrt zur ursprünglichen Galerieauswahl zurück. Der Stapel
+  hat nur einen Tab-Stopp und wird mit den Pfeiltasten bedient.
+  Build und Browserinteraktionen werden mit `npm test` geprüft.
 - [Ruffle-Vorschau](ruffle-preview/README.md): lokale Vergleichsversion des
   Originals, nach Anleitung mit `python3 server.py` starten. Ruffle ist eine
   hilfreiche Referenz, aber nicht notwendigerweise exakt wie Flash Player.
@@ -252,9 +262,9 @@ vom Original.
   Film festgelegten Positionen und Grössen. Die Vorschau erscheint auch bei
   Tastaturfokus; Schatten sind mit CSS angenähert.
 - Relief verwendet den Originalhintergrund und die aus dem Film exportierten
-  Maskenformen für Auswahl und Trefferflächen. Eine leichte Weichzeichnung und
-  Kontraständerung nähern die pixelbasierte Verfremdung des Originals an;
-  Tastaturfokus entspricht Hover, reduzierte Bewegung deaktiviert den Übergang.
+  Maskenformen für Auswahl und Trefferflächen. Bei Hover oder Tastaturfokus
+  verstärkt ein SVG-Faltungsfilter die Kanten der leicht entsättigten Umgebung;
+  das gewählte Werk bleibt unverändert. Der Effekt schaltet unmittelbar um.
 - Fundgrube verwendet die Originalbilder und die aus dem Film exportierte
   Titelkarte. Zufällige Platzierung, Drehung und Freiräumen der Karte sind an
   den Originalcode angelehnt; verdrängte Bilder beschleunigen und bremsen
